@@ -9,9 +9,8 @@
 
 namespace lodestone::level::types {
     template <typename T>
+    requires std::is_scalar_v<std::remove_cvref_t<T>>
     struct Vec2 {
-        static_assert(std::is_arithmetic_v<T>, "typeof T must be numeric"); // Waiter! I want one Vec2<std::string, std::string> please.
-
         T x{}, y{};
 
         constexpr Vec2(const T x, const T z) : x(x), y(z) {}

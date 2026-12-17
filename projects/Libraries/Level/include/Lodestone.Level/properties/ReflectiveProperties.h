@@ -13,6 +13,8 @@
 
 namespace lodestone::level::properties {
     class ReflectiveProperties {
+    protected:
+        constexpr ReflectiveProperties() = default;
       public:
 #define ADD_FIELD_PROPERTY(n, f)                                                  \
     case n##_hash:                                                             \

@@ -13,7 +13,9 @@ namespace lodestone::conversion::io::types {
     public:
         virtual ~ReadableAdapter() = default;
 
-        struct ReallyAny : pro::facade_builder::build {};
+        struct ReallyAny : pro::facade_builder
+        ::support_relocation<pro::constraint_level::nontrivial>
+        ::build {};
 
         virtual pro::proxy<ReallyAny> baseRead(void *options) const = 0;
     };

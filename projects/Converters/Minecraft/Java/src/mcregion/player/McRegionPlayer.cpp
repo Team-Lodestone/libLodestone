@@ -55,7 +55,7 @@ namespace lodestone::minecraft::java::mcregion::player {
 
     const lodestone::common::registry::Identifier *
     McRegionPlayer::getType() const {
-        return &identifiers::MCREGION_CHUNK_IO;
+        return &identifiers::MCREGION_PLAYER_IO;
     }
 
     std::unique_ptr<level::properties::AbstractProperty>
