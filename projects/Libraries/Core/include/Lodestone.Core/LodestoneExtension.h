@@ -15,6 +15,8 @@ namespace lodestone::core {
         // CHANGING VTABLE ORDER MAY BREAK OLDER LIBRARY BUILDS.
         virtual constexpr common::registry::Identifier getIdentifier() const = 0;
         virtual constexpr common::util::Semver getVersion() const = 0;
+
+        virtual void initialize() = 0;
     };
 } // namespace lodestone::core
 

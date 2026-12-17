@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION VERSION 3.30)
 project(Lodestone.Minecraft.Java VERSION 1.2.6)
 set(PROJECT_VERSION_DEV) # used for dev versions, otherwise blank
 
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 23)
 
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
@@ -86,6 +86,8 @@ set(FILES
         include/Lodestone.Minecraft.Java/conversion/alpha/AlphaLevelDataIo.h
         src/indev/McLevelLevelDataIo.cpp
         include/Lodestone.Minecraft.Java/conversion/indev/McLevelLevelDataIo.h
+        include/Lodestone.Minecraft.Java/registrar/ClassicBlockRuleRegistrar.h
+        include/Lodestone.Minecraft.Java/registrar/PreClassicBlockRuleRegistrar.h
 )
 
 if (NOT TARGET JavaObjectStreams)

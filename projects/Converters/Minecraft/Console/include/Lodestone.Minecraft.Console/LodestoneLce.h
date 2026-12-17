@@ -32,6 +32,8 @@ namespace lodestone::minecraft::console {
 
         static LodestoneLCE *getInstance();
 
+        void initialize() override;
+
         lodestone::common::registry::Identifier getIdentifier() const override;
         lodestone::common::util::Semver getVersion() const override;
     };
