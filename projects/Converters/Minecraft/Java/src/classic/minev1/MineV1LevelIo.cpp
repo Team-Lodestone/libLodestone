@@ -21,8 +21,13 @@ namespace lodestone::minecraft::java::classic::minev1 {
         bio::stream::BinaryInputStream bis(options.input);
 
         std::unique_ptr<level::FiniteLevel> l =
-            std::make_unique<level::FiniteLevel>(level::types::Bounds2i{
-                {0, 0}, {level::coords::ChunkCoordinates::blockToChunkCoord(WIDTH) - 1, level::coords::ChunkCoordinates::blockToChunkCoord(DEPTH) - 1}});
+                std::make_unique<level::FiniteLevel>(level::types::Bounds2i{
+                    {0, 0},
+                    {
+                        level::coords::ChunkCoordinates::blockToChunkCoord(WIDTH) - 1,
+                        level::coords::ChunkCoordinates::blockToChunkCoord(DEPTH) - 1
+                    }
+                });
 
         const std::unique_ptr<lodestone::conversion::block::version::BlockIO>
             io = LodestoneJava::getInstance()->m_blockIo.getIo(options.version);

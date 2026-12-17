@@ -26,19 +26,15 @@ namespace lodestone::minecraft::java::classic::minev2 {
         const int depth = bis.readBE<uint16_t>();
         const int height = bis.readBE<uint16_t>();
 
-        std::unique_ptr<level::FiniteLevel> l =
-            std::make_unique<level::FiniteLevel>(level::types::Bounds2i{
-                {0, 0},
-                {
-                    lodestone::common::util::Math::ceilDiv(level::coords::ChunkCoordinates::blockToChunkCoord(width) - 1,
-                                                           level::coords::ChunkCoordinates::blockToChunkCoord(lodestone::common::constants::CHUNK_WIDTH)),
-                    lodestone::common::util::Math::ceilDiv(level::coords::ChunkCoordinates::blockToChunkCoord(depth) - 1,
-                                                           level::coords::ChunkCoordinates::blockToChunkCoord(lodestone::common::constants::CHUNK_DEPTH))
-                }
-            });
+        const int chunksX = lodestone::common::util::Math::ceilDiv(width, lodestone::common::constants::CHUNK_WIDTH);
+        const int chunksZ = lodestone::common::util::Math::ceilDiv(depth, lodestone::common::constants::CHUNK_DEPTH);
 
         const std::unique_ptr<lodestone::conversion::block::version::BlockIO>
             bio = LodestoneJava::getInstance()->m_blockIo.getIo(options.version);
+        auto l = std::make_unique<level::FiniteLevel>(level::types::Bounds2i{
+            {0, 0},
+            {std::max(0, chunksX - 1), std::max(0, chunksZ - 1)}
+        });
 
         for (int y = 0; y < height; y++) {
             for (int z = 0; z < depth; z++) {
