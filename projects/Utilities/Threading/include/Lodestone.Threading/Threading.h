@@ -28,7 +28,7 @@
 #elif LODESTONE_THREADING_TYPE == THREADING_TYPE_OPENMP
 #   define THREADING_HEADER <omp.h>
 #elif LODESTONE_THREADING_TYPE == THREADING_TYPE_STL
-#   define THREADING_HEADER <algorithm>
+#   define THREADING_HEADER <execution>
 #else
     //useless, just need it here lmao
 #   define THREADING_HEADER <vector>

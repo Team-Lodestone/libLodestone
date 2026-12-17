@@ -13,14 +13,14 @@ namespace lodestone::minecraft::common {
     r.registerBlockIfNonExistent(n, new level::block::Block(n, m, d))
 
     void LodestoneMinecraftCommon::initBlocks() {
-        static bool blocksInitialized = false;
+        static std::atomic<bool> blocksInitialized = false;
         if (blocksInitialized)
             return;
 
         blocksInitialized = true;
 
         level::block::BlockRegistry &r =
-            level::block::BlockRegistry::getInstance();
+                level::block::BlockRegistry::getInstance();
 
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::STONE, materials::STONE, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::GRASS_BLOCK, materials::GRASS, nullptr);
@@ -33,65 +33,42 @@ namespace lodestone::minecraft::common {
                                materials::PLANT, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::BEDROCK,
                                materials::STONE, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::FLOWING_WATER,
-                               materials::WATER, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::WATER,
-                               materials::WATER, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::FLOWING_LAVA,
-                               materials::FIRE, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::FLOWING_WATER, materials::WATER, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::WATER, materials::WATER, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::WATER_SPAWNER, materials::WATER, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::FLOWING_LAVA, materials::FIRE, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::LAVA_SPAWNER, materials::FIRE, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::LAVA, materials::FIRE, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::SAND,
                                materials::SAND, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::GRAVEL,
                                materials::STONE, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::GOLD_ORE,
-                               materials::STONE, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::IRON_ORE,
-                               materials::STONE, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::COAL_ORE,
-                               materials::STONE, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::OAK_LOG,
-                               materials::WOOD, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::OAK_LEAVES,
-                               materials::PLANT, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::SPONGE,
-                               materials::COLOR_YELLOW, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::GLASS,
-                               materials::NONE, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::RED_WOOL,
-                               materials::COLOR_RED, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::ORANGE_WOOL,
-                               materials::COLOR_ORANGE, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::YELLOW_WOOL,
-                               materials::COLOR_YELLOW, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::CHARTREUSE_WOOL,
-                               materials::COLOR_LIGHT_GREEN, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::LIME_WOOL,
-                               materials::COLOR_LIGHT_GREEN, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::SPRING_GREEN_WOOL,
-                               materials::COLOR_CYAN, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::CYAN_WOOL,
-                               materials::COLOR_CYAN, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::CAPRI_WOOL,
-                               materials::COLOR_CYAN, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::LIGHT_BLUE_WOOL,
-                               materials::COLOR_LIGHT_BLUE, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::ULTRAMARINE_WOOL,
-                               materials::COLOR_BLUE, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::PURPLE_WOOL,
-                               materials::COLOR_PURPLE, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::VIOLET_WOOL,
-                               materials::COLOR_PURPLE, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::MAGENTA_WOOL,
-                               materials::COLOR_PINK, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::PINK_WOOL,
-                               materials::COLOR_PINK, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::GRAY_WOOL,
-                               materials::COLOR_GRAY, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::LIGHT_GRAY_WOOL,
-                               materials::COLOR_LIGHT_GRAY, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::WHITE_WOOL,
-                               materials::WOOL, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::GOLD_ORE, materials::STONE, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::IRON_ORE, materials::STONE, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::COAL_ORE, materials::STONE, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::DIAMOND_ORE, materials::STONE, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::OAK_LOG, materials::WOOD, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::OAK_LEAVES, materials::PLANT, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::SPONGE, materials::COLOR_YELLOW, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::GLASS, materials::NONE, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::RED_WOOL, materials::COLOR_RED, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::ORANGE_WOOL, materials::COLOR_ORANGE, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::YELLOW_WOOL, materials::COLOR_YELLOW, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::CHARTREUSE_WOOL, materials::COLOR_LIGHT_GREEN, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::LIME_WOOL, materials::COLOR_LIGHT_GREEN, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::SPRING_GREEN_WOOL, materials::COLOR_CYAN, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::GREEN_WOOL, materials::COLOR_GREEN, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::CYAN_WOOL, materials::COLOR_CYAN, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::CAPRI_WOOL, materials::COLOR_CYAN, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::LIGHT_BLUE_WOOL, materials::COLOR_LIGHT_BLUE, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::ULTRAMARINE_WOOL, materials::COLOR_BLUE, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::PURPLE_WOOL, materials::COLOR_PURPLE, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::VIOLET_WOOL, materials::COLOR_PURPLE, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::MAGENTA_WOOL, materials::COLOR_PINK, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::PINK_WOOL, materials::COLOR_PINK, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::GRAY_WOOL, materials::COLOR_GRAY, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::LIGHT_GRAY_WOOL, materials::COLOR_LIGHT_GRAY, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::WHITE_WOOL, materials::WOOL, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::DANDELION,
                                materials::COLOR_YELLOW, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::POPPY,
@@ -106,8 +83,8 @@ namespace lodestone::minecraft::common {
                                materials::METAL, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::DOUBLE_SMOOTH_STONE_SLAB,
                                materials::STONE, nullptr);
-        MC_REGISTER_BLOCK_FUNC(&block::Blocks::SMOOTH_STONE_SLAB,
-                               materials::STONE, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::SMOOTH_STONE_SLAB, materials::STONE, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::COBBLESTONE_SLAB, materials::STONE, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::BRICKS,
                                materials::COLOR_RED, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::TNT,

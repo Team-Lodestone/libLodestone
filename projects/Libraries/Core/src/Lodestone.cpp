@@ -15,6 +15,7 @@ namespace lodestone::core {
             throw std::runtime_error(
                 "Tried to register extension with id that already exists.");
 
+        ext->initialize();
         m_extensions.emplace(id, ext);
     }
 

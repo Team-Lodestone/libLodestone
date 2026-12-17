@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION VERSION 3.30)
 project(Lodestone.Conversion)
 
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 23)
 
 OPTION(USE_FALLBACK_BLOCK "Use fallback block when conversion of a block fails" ON)
 
