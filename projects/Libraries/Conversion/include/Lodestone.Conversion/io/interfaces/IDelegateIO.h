@@ -12,6 +12,11 @@
 #include "Lodestone.Conversion/io/options/fs/FilesystemPathOptions.h"
 
 namespace lodestone::conversion::io::interfaces {
+    enum class SaveType {
+        Level,
+        World
+    };
+
     class IDelegateIO : virtual public IObjectIO {
     public:
         // TODO: This is weird af
@@ -29,6 +34,18 @@ namespace lodestone::conversion::io::interfaces {
                                 const options::versioned::VersionedOptions &version,
                                 const std::unique_ptr<level::world::World> &world) const
         = 0;
+
+        [[nodiscard]] virtual std::unique_ptr<level::Level> readLevel(
+            const options::fs::FilesystemPathOptions &filesystem,
+            const options::versioned::VersionedOptions &version
+        ) const = 0;
+
+        virtual void writeLevel(const options::fs::FilesystemPathOptions &filesystem,
+                                const options::versioned::VersionedOptions &version,
+                                const std::unique_ptr<level::Level> &level) const
+        = 0;
+
+        [[nodiscard]] virtual SaveType getSaveType(const options::versioned::VersionedOptions &version) const = 0;
     };
 }
 

@@ -6,17 +6,16 @@
 
 #include <Lodestone.Conversion/io/options/fs/FilesystemPathOptions.h>
 #include <Lodestone.Conversion/io/options/versioned/VersionedOptions.h>
-#include <Lodestone.Conversion/registry/Registries.h>
 #include <Lodestone.Minecraft.Common/conversion/io/options/OptionPresets.h>
 #include "Lodestone.Minecraft.Java/io/JavaIOVersionResolver.h"
 
 // TODO: Make these detect version and return false if unsupported.
 bool lodestone::minecraft::java::io::JavaIODelegate::canReadWorld(const std::filesystem::path &path) {
-    return true;
+    return std::filesystem::is_directory(path);
 }
 
 bool lodestone::minecraft::java::io::JavaIODelegate::canReadLevel(const std::filesystem::path &path) {
-    return true;
+    return std::filesystem::is_regular_file(path);
 }
 
 std::unique_ptr<lodestone::level::world::World>
@@ -56,4 +55,55 @@ void lodestone::minecraft::java::io::JavaIODelegate::writeWorld(
         throw std::runtime_error("No readable world format for version");
 
     return worldIo->write(writeOptions, *world);
+}
+
+std::unique_ptr<lodestone::level::Level> lodestone::minecraft::java::io::JavaIODelegate::readLevel(
+    const conversion::io::options::fs::FilesystemPathOptions &filesystem,
+    const conversion::io::options::versioned::VersionedOptions &version) const {
+    const auto levelVersion = static_cast<Version>(version.version);
+
+    const auto &levelIo = resolveLevelIo(levelVersion);
+
+    const options::JavaReadOptions readOptions = {
+        .path = filesystem.path,
+        .version = levelVersion,
+    };
+
+    if (!levelIo || !levelIo->read)
+        throw std::runtime_error("No readable world format for version");
+
+    return levelIo->read(readOptions);
+}
+
+void lodestone::minecraft::java::io::JavaIODelegate::writeLevel(
+    const conversion::io::options::fs::FilesystemPathOptions &filesystem,
+    const conversion::io::options::versioned::VersionedOptions &version,
+    const std::unique_ptr<level::Level> &level) const {
+    const auto levelVersion = static_cast<Version>(version.version);
+
+    const auto &levelIo = resolveLevelIo(levelVersion);
+
+    const options::JavaWriteOptions writeOptions = {
+        .path = filesystem.path,
+        .version = levelVersion,
+    };
+
+    if (!levelIo || !levelIo->read)
+        throw std::runtime_error("No readable world format for version");
+
+    return levelIo->write(writeOptions, *level);
+}
+
+lodestone::conversion::io::interfaces::SaveType lodestone::minecraft::java::io::JavaIODelegate::getSaveType(
+    const conversion::io::options::versioned::VersionedOptions &version) const {
+
+    auto versionIo = version.version;
+
+    const auto &levelIo = resolveLevelIo(static_cast<Version>(versionIo));
+
+    if (const auto &worldIo = resolveWorldIo(static_cast<Version>(versionIo)); !worldIo) {
+        return levelIo->type;
+    } else {
+        return worldIo->type;
+    }
 }

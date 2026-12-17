@@ -18,6 +18,7 @@
 #include "Lodestone.Minecraft.Java/Identifiers.h"
 #include "Lodestone.Minecraft.Java/Version.h"
 #include "Lodestone.Minecraft.Java/conversion/alpha/AlphaWorldIo.h"
+#include "Lodestone.Minecraft.Java/conversion/anvil/jungle/JungleAnvilWorldIo.h"
 #include "Lodestone.Minecraft.Java/conversion/classic/minev1/MineV1LevelIo.h"
 #include "Lodestone.Minecraft.Java/conversion/classic/minev2/MineV2LevelIo.h"
 #include "Lodestone.Minecraft.Java/conversion/indev/McLevelLevelIo.h"
@@ -52,6 +53,8 @@ namespace lodestone::minecraft::java::io {
 
         std::vector<VersionRange> ranges;
 
+        conversion::io::interfaces::SaveType type;
+
         std::function<
             std::unique_ptr<level::world::World>(
                 const options::JavaReadOptions &
@@ -79,6 +82,8 @@ namespace lodestone::minecraft::java::io {
 
         std::vector<VersionRange> ranges;
 
+        conversion::io::interfaces::SaveType type;
+
         std::function<
             std::unique_ptr<level::Level>(
                 const options::JavaReadOptions &
@@ -87,7 +92,7 @@ namespace lodestone::minecraft::java::io {
 
         std::function<void(
             const options::JavaWriteOptions &,
-            const level::Level &
+            level::Level &
         )> write;
 
         [[nodiscard]]
@@ -111,6 +116,7 @@ namespace lodestone::minecraft::java::io {
                     {.first = Version::inf20100607, .last = Version::inf20100618},
                     {.first = Version::inf20100625_1917, .last = Version::inf20100629}
                 },
+                .type = conversion::io::interfaces::SaveType::World,
 
                 .read = [](const options::JavaReadOptions &options) {
                     const auto *io =
@@ -120,7 +126,7 @@ namespace lodestone::minecraft::java::io {
                             );
 
                     if (!io)
-                        throw std::runtime_error("Infdev WorldIO unavailable");
+                        throw std::runtime_error("Infdev/Alpha WorldIO unavailable");
 
                     return io->read(
                         common::conversion::io::options::OptionPresets::CommonFilesystemOptions{
@@ -141,7 +147,7 @@ namespace lodestone::minecraft::java::io {
                             );
 
                     if (!io)
-                        throw std::runtime_error("Infdev WorldIO unavailable");
+                        throw std::runtime_error("Infdev/Alpha WorldIO unavailable");
 
                     return io->write(&wld,
                                      common::conversion::io::options::OptionPresets::CommonFilesystemOptions{
@@ -161,6 +167,7 @@ namespace lodestone::minecraft::java::io {
                 .ranges = {
                     {.first = Version::inf20100624, .last = Version::inf20100624}
                 },
+                .type = conversion::io::interfaces::SaveType::World,
 
                 .read = [](const options::JavaReadOptions &options) {
                     const auto *io =
@@ -211,6 +218,7 @@ namespace lodestone::minecraft::java::io {
                 .ranges = {
                     {.first = Version::a1_0_1, .last = Version::a1_2_0}
                 },
+                .type = conversion::io::interfaces::SaveType::World,
 
                 .read = [](const options::JavaReadOptions &options) {
                     const auto *io =
@@ -260,8 +268,9 @@ namespace lodestone::minecraft::java::io {
             {
                 .identifier = &identifiers::MCREGION_WORLD_IO,
                 .ranges = {
-                    {.first = Version::b1_3, .last = Version::r1_2_1}
+                    {.first = Version::b1_3, .last = Version::r1_1}
                 },
+                .type = conversion::io::interfaces::SaveType::World,
 
                 .read = [](const options::JavaReadOptions &options) {
                     const auto *io =
@@ -305,6 +314,57 @@ namespace lodestone::minecraft::java::io {
                                          }
                                      });
                 }
+            },
+            // Anvil Jungle (r1.1+)
+            {
+                .identifier = &identifiers::ANVIL_JUNGLE_WORLD_IO,
+                .ranges = {
+                    {.first = Version::r1_1, .last = Version::r1_2_1}
+                },
+                .type = conversion::io::interfaces::SaveType::World,
+
+                .read = [](const options::JavaReadOptions &options) {
+                    const auto *io =
+                            conversion::registry::WorldIORegistry::getInstance()
+                            .getAs<const anvil::jungle::world::JungleAnvilWorldIo>(
+                                identifiers::ANVIL_JUNGLE_WORLD_IO
+                            );
+
+                    if (!io)
+                        throw std::runtime_error("Anvil WorldIO unavailable");
+
+                    return io->read(
+                        common::conversion::io::options::OptionPresets::CommonFilesystemOptions{
+                            conversion::io::options::fs::FilesystemPathOptions{
+                                options.path
+                            },
+                            conversion::io::options::versioned::VersionedOptions{
+                                static_cast<int>(options.version)
+                            }
+                        }
+                    );
+                },
+
+                .write = [](const options::JavaWriteOptions &options, level::world::World &wld) {
+                    const auto *io =
+                            conversion::registry::WorldIORegistry::getInstance()
+                            .getAs<const anvil::jungle::world::JungleAnvilWorldIo>(
+                                identifiers::ANVIL_JUNGLE_WORLD_IO
+                            );
+
+                    if (!io)
+                        throw std::runtime_error("Anvil WorldIO unavailable");
+
+                    return io->write(&wld,
+                                     common::conversion::io::options::OptionPresets::CommonFilesystemOptions{
+                                         conversion::io::options::fs::FilesystemPathOptions{
+                                             options.path
+                                         },
+                                         conversion::io::options::versioned::VersionedOptions{
+                                             static_cast<int>(options.version)
+                                         }
+                                     });
+                }
             }
         };
 
@@ -326,8 +386,9 @@ namespace lodestone::minecraft::java::io {
             {
                 .identifier = &identifiers::MINEV1_LEVEL_IO,
                 .ranges = {
-                    {.first = Version::rd132211, .last = Version::c0_0_12a_03}
+                        {.first = Version::rd132211, .last = Version::c0_0_12a_03}
                 },
+                .type = conversion::io::interfaces::SaveType::Level,
 
                 .read = [](const options::JavaReadOptions &options) {
                     const auto *io =
@@ -352,6 +413,23 @@ namespace lodestone::minecraft::java::io {
                             }
                         }
                     );
+                },
+                .write = [](const options::JavaWriteOptions &options, level::Level& level) {
+                    const auto *io =
+                            conversion::registry::LevelIORegistry::getInstance()
+                            .getAs<const classic::minev1::MineV1LevelIo>(
+                            identifiers::MINEV1_LEVEL_IO
+                            );
+
+                    std::ofstream os(options.path, std::ios::binary);
+                    io->write(&level, common::conversion::io::options::OptionPresets::CommonWriteOptions {
+                        conversion::io::options::fs::file::FileWriterOptions {
+                            os
+                        },
+                        conversion::io::options::versioned::VersionedOptions {
+                            static_cast<int>(options.version)
+                        }
+                    });
                 }
             },
 
@@ -361,6 +439,7 @@ namespace lodestone::minecraft::java::io {
                 .ranges = {
                     {.first = Version::c0_0_13a, .last = Version::c0_0_13a_03}
                 },
+                .type = conversion::io::interfaces::SaveType::Level,
 
                 .read = [](const options::JavaReadOptions &options) {
                     const auto *io =
@@ -385,6 +464,9 @@ namespace lodestone::minecraft::java::io {
                             }
                         }
                     );
+                },
+                .write = [](const options::JavaWriteOptions &options, level::Level& level) {
+                    throw std::runtime_error("Not implemented!");
                 }
             },
 
@@ -405,6 +487,7 @@ namespace lodestone::minecraft::java::io {
                 .ranges = {
                     {.first = Version::in20091223_1457, .last = Version::in20100219}
                 },
+                .type = conversion::io::interfaces::SaveType::Level,
 
                 .read = [](const options::JavaReadOptions &options) {
                     const auto *io =
@@ -429,6 +512,9 @@ namespace lodestone::minecraft::java::io {
                             }
                         }
                     );
+                },
+                .write = [](const options::JavaWriteOptions &options, level::Level& level) {
+                    throw new std::runtime_error("McLevel LevelIO unavailable");
                 }
             }
         };

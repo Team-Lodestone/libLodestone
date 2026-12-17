@@ -143,6 +143,7 @@ namespace lodestone::minecraft::java {
     X(b1_9_pr6)
 
 #define ENUM_RELEASE_STAGE(X) \
+    X(r1_1) /*FORMAT CHANGE*/ \
     X(r1_2_1)
 
 #define ENUM_FLATTENED_STAGE(X)

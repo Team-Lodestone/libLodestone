@@ -40,6 +40,18 @@ namespace lodestone::minecraft::java::io {
         void writeWorld(const conversion::io::options::fs::FilesystemPathOptions &filesystem,
                         const conversion::io::options::versioned::
                         VersionedOptions &version, const std::unique_ptr<level::world::World> &world) const override;
+
+        std::unique_ptr<level::Level> readLevel(
+            const conversion::io::options::fs::FilesystemPathOptions &filesystem,
+            const conversion::io::options::versioned::VersionedOptions &version
+        ) const override;
+
+        void writeLevel(const conversion::io::options::fs::FilesystemPathOptions &filesystem,
+                        const conversion::io::options::versioned::
+                        VersionedOptions &version, const std::unique_ptr<level::Level> &level) const override;
+
+
+        conversion::io::interfaces::SaveType getSaveType(const conversion::io::options::versioned::VersionedOptions &version) const override;
     };
 }
 
