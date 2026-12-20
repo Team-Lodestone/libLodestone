@@ -68,7 +68,7 @@ namespace lodestone::tests::test {
                           static_cast<int>(minecraft::java::Version::b1_3)
                       }
                   });
-        util::Visualizer visualizer;
+        viewer::Visualizer visualizer;
         visualizer.createMap(util::OUTPUT_FOLDER, wld);
 
         return tfw::test::result::TestResult(true, wld->toString());
