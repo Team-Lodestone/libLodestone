@@ -26,12 +26,14 @@ namespace lodestone::tests::test {
         auto &mgr = tfw::TestFramework::getInstance()->testManager();
 
         mgr.addTest(READ_INFDEV_624_WORLD4, "Read Infdev 624 World4 (Zero)", readWorld4);
-        mgr.addTest(WRITE_INFDEV_624_SUPERFLAT_WORLD_ZERO, "Write Infdev 624 Superflat World (Zero)", writeSuperflatWorldZero);
+        mgr.addTest(WRITE_INFDEV_624_SUPERFLAT_WORLD_ZERO, "Write Infdev 624 Superflat World (Zero)",
+                    writeSuperflatWorldZero);
     }
 
     tfw::test::result::TestResult Infdev624Tests::readWorld4(tfw::test::logging::loggers::ITestLogger &logger) {
         const std::string name("World4");
-        const std::filesystem::path inputFile(util::INPUT_FOLDER / "infdev" / "inf-20100624" / "worlds" / (name + ".zip"));
+        const std::filesystem::path inputFile(
+            util::INPUT_FOLDER / "infdev" / "inf-20100624" / "worlds" / (name + ".zip"));
 
         // Remove and extract to temporary directory
         const std::filesystem::path temp_dir = std::filesystem::temp_directory_path() / name;
@@ -40,23 +42,26 @@ namespace lodestone::tests::test {
 
         logger << "Input: " << temp_dir << std::endl;
 
-        const auto *inputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const minecraft::java::infdev::world::InfdevWorldIo>(minecraft::java::identifiers::INF_624_WORLD_IO);
-        const auto w = inputIo->read(minecraft::common::conversion::io::options::OptionPresets::CommonFilesystemOptions {
-            conversion::io::options::fs::FilesystemPathOptions {
+        const auto *inputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const
+            minecraft::java::infdev::world::InfdevWorldIo>(minecraft::java::identifiers::INF_624_WORLD_IO);
+        const auto w = inputIo->read(minecraft::common::conversion::io::options::OptionPresets::CommonFilesystemOptions{
+            conversion::io::options::fs::FilesystemPathOptions{
                 temp_dir
             },
-            conversion::io::options::versioned::VersionedOptions {
+            conversion::io::options::versioned::VersionedOptions{
                 static_cast<int>(minecraft::java::Version::inf20100624)
             }
         });
         return tfw::test::result::TestResult(true, w->toString());
     }
 
-    tfw::test::result::TestResult Infdev624Tests::writeSuperflatWorldZero(tfw::test::logging::loggers::ITestLogger &logger) {
+    tfw::test::result::TestResult Infdev624Tests::writeSuperflatWorldZero(
+        tfw::test::logging::loggers::ITestLogger &logger) {
         const auto wld = std::make_unique<level::world::World>();
         auto defaultLvl = std::make_unique<level::Level>();
 
-        const std::filesystem::path outputFolder(util::OUTPUT_FOLDER / "converted" / "infdev" / "20100624" / "worlds" / "SuperflatWorld");
+        const std::filesystem::path outputFolder(
+            util::OUTPUT_FOLDER / "converted" / "infdev" / "20100624" / "worlds" / "SuperflatWorld");
 
         constexpr int bounds = 1024;
         for (int x = -bounds; x < bounds; x++) {
@@ -77,15 +82,17 @@ namespace lodestone::tests::test {
         }
         wld->addLevel(level::world::World::Dimension::OVERWORLD, std::move(defaultLvl));
 
-        const auto *outputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const minecraft::java::infdev::world::InfdevWorldIo>(minecraft::java::identifiers::INF_624_WORLD_IO);
-        outputIo->write(wld.get(), lodestone::minecraft::common::conversion::io::options::OptionPresets::CommonFilesystemOptions{
-                      lodestone::conversion::io::options::fs::FilesystemPathOptions{
-                          outputFolder
-                      },
-                      conversion::io::options::versioned::VersionedOptions{
-                          static_cast<int>(minecraft::java::Version::inf20100624)
-                      }
-                  });
+        const auto *outputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const
+            minecraft::java::infdev::world::InfdevWorldIo>(minecraft::java::identifiers::INF_624_WORLD_IO);
+        outputIo->write(
+            wld.get(), lodestone::minecraft::common::conversion::io::options::OptionPresets::CommonFilesystemOptions{
+                lodestone::conversion::io::options::fs::FilesystemPathOptions{
+                    outputFolder
+                },
+                conversion::io::options::versioned::VersionedOptions{
+                    static_cast<int>(minecraft::java::Version::inf20100624)
+                }
+            });
 
         return tfw::test::result::TestResult(true, wld->toString());
     }

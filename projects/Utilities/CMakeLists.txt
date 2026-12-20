@@ -15,12 +15,10 @@ endif()
 
 unset(LODESTONE_UTILITIES_BUILD_TESTS CACHE)
 
-if (BUILD_VIEWER STREQUAL "ON")
-    add_subdirectory(Viewer)
-    list(APPEND LODESTONE_UTILITIES_PROJECTS
-            Lodestone.Viewer
-    )
-endif()
+add_subdirectory(Viewer)
+list(APPEND LODESTONE_UTILITIES_PROJECTS
+        Lodestone.Viewer
+)
 
 add_subdirectory(Threading)
 list(APPEND LODESTONE_UTILITIES_PROJECTS

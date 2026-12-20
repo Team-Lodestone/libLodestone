@@ -10,8 +10,6 @@ set(FILES
         include/Lodestone.Tests/util.h
         include/Lodestone.Tests/LodestoneTests.h
         include/Lodestone.Tests/test/Test.h
-        src/util/Visualizer.cpp
-        include/Lodestone.Tests/util/Visualizer.h
         include/Lodestone.Tests/tests/AlphaTests.h
         src/tests/AlphaTests.cpp
         src/tests/ReleaseTests.cpp
@@ -112,7 +110,7 @@ target_include_directories(Lodestone.Tests
 )
 
 target_link_libraries(Lodestone.Tests PRIVATE Lodestone.Level nbt++ bio-cpp20 tfw)
-target_link_libraries(Lodestone.Tests PRIVATE Lodestone.Minecraft.Java Lodestone.Conversion)
+target_link_libraries(Lodestone.Tests PRIVATE Lodestone.Minecraft.Java Lodestone.Conversion Lodestone.Viewer)
 
 get_filename_component(INPUT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/TestResources/input" ABSOLUTE)
 get_filename_component(OUTPUT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/TestResources/output" ABSOLUTE)

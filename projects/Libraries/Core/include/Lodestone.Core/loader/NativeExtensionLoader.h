@@ -10,13 +10,15 @@
  */
 #ifndef LODESTONE_NATIVEPLUGINLOADER_H
 #define LODESTONE_NATIVEPLUGINLOADER_H
+#include <utility>
+
 #include "Lodestone.Core/loader/ExtensionLoader.h"
 
 namespace lodestone::core::loader {
   class NativeExtensionLoader : public ExtensionLoader {
   public:
-    explicit NativeExtensionLoader(const std::filesystem::path &extensionsDirectory, core::Lodestone *core)
-      : ExtensionLoader(core), m_extensionsDirectory(extensionsDirectory) {
+    explicit NativeExtensionLoader(std::filesystem::path extensionsDirectory, Lodestone *core)
+      : ExtensionLoader(core), m_extensionsDirectory(std::move(extensionsDirectory)) {
     }
 
     void load() override;

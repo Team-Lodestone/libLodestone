@@ -19,7 +19,8 @@ namespace lodestone::tests::test {
     }
 
 
-    tfw::test::result::TestResult ReleaseTests::readSnowReleaseWorldZero(tfw::test::logging::loggers::ITestLogger &logger) {
+    tfw::test::result::TestResult ReleaseTests::readSnowReleaseWorldZero(
+        tfw::test::logging::loggers::ITestLogger &logger) {
         const std::string name("SnowReleaseWorldZero");
         const std::filesystem::path inputFile(util::INPUT_FOLDER / "release" / "r1.2.5" / "worlds" / (name + ".zip"));
 
@@ -29,15 +30,18 @@ namespace lodestone::tests::test {
 
         logger << "Input: " << temp_dir << std::endl;
 
-        const auto *inputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const minecraft::java::anvil::jungle::world::JungleAnvilWorldIo>(minecraft::java::identifiers::ANVIL_JUNGLE_WORLD_IO);
-        const auto wld = inputIo->read(minecraft::common::conversion::io::options::OptionPresets::CommonFilesystemOptions {
-            conversion::io::options::fs::FilesystemPathOptions {
-                temp_dir
-            },
-            conversion::io::options::versioned::VersionedOptions {
-                static_cast<int>(minecraft::java::Version::r1_2_1)
-            }
-        });
+        const auto *inputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const
+            minecraft::java::anvil::jungle::world::JungleAnvilWorldIo>(
+            minecraft::java::identifiers::ANVIL_JUNGLE_WORLD_IO);
+        const auto wld = inputIo->read(
+            minecraft::common::conversion::io::options::OptionPresets::CommonFilesystemOptions{
+                conversion::io::options::fs::FilesystemPathOptions{
+                    temp_dir
+                },
+                conversion::io::options::versioned::VersionedOptions{
+                    static_cast<int>(minecraft::java::Version::r1_2_1)
+                }
+            });
 
         return tfw::test::result::TestResult(true, wld->toString());
     }

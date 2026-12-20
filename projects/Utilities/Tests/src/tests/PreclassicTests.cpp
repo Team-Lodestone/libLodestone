@@ -21,7 +21,8 @@ namespace lodestone::tests::test {
         mgr.addTest(READ_PRECLASSIC_WORLD_ZERO, "Read Preclassic World (Zero)", readPreclassicWorldZero);
     }
 
-    tfw::test::result::TestResult PreclassicTests::readPreclassicWorldZero(tfw::test::logging::loggers::ITestLogger &logger) {
+    tfw::test::result::TestResult PreclassicTests::readPreclassicWorldZero(
+        tfw::test::logging::loggers::ITestLogger &logger) {
         const std::string name = "PreclassicWorldZero.dat";
         const std::filesystem::path inputFile = util::INPUT_FOLDER / "preclassic" / "rd-132211" / "worlds" / name;
 
@@ -34,7 +35,8 @@ namespace lodestone::tests::test {
         std::ifstream strm(inputFile, std::ios::binary);
         zlib::izlibstream zstrm(strm);
 
-        const auto *inputIo = conversion::registry::LevelIORegistry::getInstance().getAs<const minecraft::java::classic::minev1::MineV1LevelIo>(minecraft::java::identifiers::MINEV1_LEVEL_IO);
+        const auto *inputIo = conversion::registry::LevelIORegistry::getInstance().getAs<const
+            minecraft::java::classic::minev1::MineV1LevelIo>(minecraft::java::identifiers::MINEV1_LEVEL_IO);
 
         auto lvl = inputIo->read(minecraft::common::conversion::io::options::OptionPresets::CommonReadOptions{
             conversion::io::options::fs::file::FileReaderOptions{
