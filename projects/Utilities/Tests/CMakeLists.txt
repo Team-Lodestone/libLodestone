@@ -33,6 +33,8 @@ set(FILES
         src/util/ZipUtils.cpp
         src/tests/conversion/ConversionTests.cpp
         include/Lodestone.Tests/tests/conversion/ConversionTests.h
+        src/tests/ParserTests.cpp
+        include/Lodestone.Tests/tests/ParserTests.h
 )
 
 # NBT
