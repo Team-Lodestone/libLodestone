@@ -1,9 +1,9 @@
 //
 // Created by DexrnZacAttack on 11/2/25 using zPc-i2.
 //
-#include "Lodestone.Conversion/block/data/NumericBlockData.h"
+#include "Lodestone.Minecraft.Java/block/data/NumericBlockData.h"
 
-namespace lodestone::conversion::block::data {
+namespace lodestone::minecraft::java::block::data {
     const void *NumericBlockData::getIdPtr() const {
         return static_cast<const void *>(&m_id);
     }

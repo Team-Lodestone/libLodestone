@@ -5,11 +5,11 @@
 #define LODESTONE_NUMERICBLOCKDATA_H
 #include <cstdint>
 
-#include "Lodestone.Conversion/block/data/AbstractBlockData.h"
+#include <Lodestone.Conversion/block/data/AbstractBlockData.h>
 #include <Lodestone.Common/registry/Identifier.h>
 
-namespace lodestone::conversion::block::data {
-    class NumericBlockData final : public AbstractBlockData {
+namespace lodestone::minecraft::java::block::data {
+    class NumericBlockData final : public conversion::block::data::AbstractBlockData {
       public:
         constexpr NumericBlockData(const uint8_t id, const uint8_t data)
             : m_id(id), m_data(data) {}

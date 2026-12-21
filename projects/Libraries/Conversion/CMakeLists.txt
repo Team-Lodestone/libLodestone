@@ -9,17 +9,9 @@ set(FILES
         include/Lodestone.Conversion/block/VersionedBlockIO.h
         include/Lodestone.Conversion/block/BlockIO.h
         src/block/BlockIO.cpp
-        include/Lodestone.Conversion/block/data/NumericBlockData.h
-        include/Lodestone.Conversion/block/data/ClassicBlockData.h
-        src/block/data/ClassicBlockData.cpp
-        include/Lodestone.Conversion/block/data/FlattenedBlockData.h
-        src/block/data/FlattenedBlockData.cpp
         include/Lodestone.Conversion/block/data/AbstractBlockData.h
-        src/block/data/NumericBlockData.cpp
         src/block/VersionedBlockIO.cpp
         include/Lodestone.Conversion/Identifiers.h
-        src/block/data/ExtendedNumericBlockData.cpp
-        include/Lodestone.Conversion/block/data/ExtendedNumericBlockData.h
         include/Lodestone.Conversion/registry/SimpleRegistry.h
         include/Lodestone.Conversion/registry/SimpleRegistry.tpp
         include/Lodestone.Conversion/io/AbstractObjectIo.h

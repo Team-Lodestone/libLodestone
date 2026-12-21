@@ -1,9 +1,9 @@
 //
 // Created by DexrnZacAttack on 11/23/25 using zPc-i2.
 //
-#include "Lodestone.Conversion/block/data/ExtendedNumericBlockData.h"
+#include "Lodestone.Minecraft.Java/block/data/ExtendedNumericBlockData.h"
 
-namespace lodestone::conversion::block::data {
+namespace lodestone::minecraft::java::block::data {
     const void *ExtendedNumericBlockData::getIdPtr() const { return &m_id; }
 
     const void *ExtendedNumericBlockData::getDataPtr() const { return &m_data; }

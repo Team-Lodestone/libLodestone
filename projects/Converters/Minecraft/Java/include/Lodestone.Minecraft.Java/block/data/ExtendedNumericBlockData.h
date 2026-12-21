@@ -3,13 +3,13 @@
 //
 #ifndef LODESTONE_EXTENDEDNUMERICBLOCKDATA_H
 #define LODESTONE_EXTENDEDNUMERICBLOCKDATA_H
-#include "Lodestone.Conversion/block/data/AbstractBlockData.h"
+#include <Lodestone.Conversion/block/data/AbstractBlockData.h>
 
-namespace lodestone::conversion::block::data {
+namespace lodestone::minecraft::java::block::data {
     // Early anvil added block id support for ids ranging from 0-4096, this was
     // determined by an extra 4 bits stored in parallel with each section's
     // block array
-    class ExtendedNumericBlockData : public AbstractBlockData {
+    class ExtendedNumericBlockData : public conversion::block::data::AbstractBlockData {
       public:
         constexpr ExtendedNumericBlockData(const uint16_t id,
                                            const uint8_t data)

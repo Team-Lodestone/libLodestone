@@ -5,13 +5,13 @@
 #define LODESTONE_CLASSICBLOCKDATA_H
 #include <variant>
 
-#include "Lodestone.Conversion/block/data/AbstractBlockData.h"
+#include <Lodestone.Conversion/block/data/AbstractBlockData.h>
 
 #include <Lodestone.Common/registry/Identifier.h>
 #include <cstdint>
 
-namespace lodestone::conversion::block::data {
-    class ClassicBlockData final : public AbstractBlockData {
+namespace lodestone::minecraft::java::block::data {
+    class ClassicBlockData final : public conversion::block::data::AbstractBlockData {
       public:
         explicit constexpr ClassicBlockData(const uint8_t id) : m_id(id) {}
 

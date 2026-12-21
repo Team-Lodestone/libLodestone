@@ -5,11 +5,11 @@
 #define LODESTONE_FLATTENEDBLOCKDATA_H
 #include <variant>
 
-#include "Lodestone.Conversion/block/data/AbstractBlockData.h"
+#include <Lodestone.Conversion/block/data/AbstractBlockData.h>
 #include <Lodestone.Common/registry/Identifier.h>
 
-namespace lodestone::conversion::block::data {
-    class FlattenedBlockData final : public AbstractBlockData {
+namespace lodestone::minecraft::java::block::data {
+    class FlattenedBlockData final : public conversion::block::data::AbstractBlockData {
       public:
         explicit constexpr FlattenedBlockData(const std::string &id)
             : m_id(id) {}
