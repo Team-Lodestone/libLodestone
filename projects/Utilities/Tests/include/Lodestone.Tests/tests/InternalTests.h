@@ -4,12 +4,13 @@
 
 #ifndef LODESTONE_INTERNALTESTS_H
 #define LODESTONE_INTERNALTESTS_H
-#include "Lodestone.Tests/test/Test.h"
+
+#include <TestFramework/TestFramework.h>
 
 namespace lodestone::tests::test {
-    class InternalTests : public Test {
+    class InternalTests : public tfw::test::suite::ITestSuite {
     public:
-        static void add();
+        void registerMethods(tfw::test::ITestRegistrar &reg) override;
     };
 } // lodestone::tests::test
 

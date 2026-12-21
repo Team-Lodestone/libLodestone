@@ -4,16 +4,16 @@
 
 #ifndef LODESTONE_CLASSICTESTS_H
 #define LODESTONE_CLASSICTESTS_H
-#include <TestFramework/TestFramework.h>
-#include "Lodestone.Tests/test/Test.h"
 
+#include <TestFramework/TestFramework.h>
 
 namespace lodestone::tests::test {
-    class ClassicTests : public Test {
+    class ClassicTests : public tfw::test::suite::ITestSuite {
     public:
-        static void add();
+        void registerMethods(tfw::test::ITestRegistrar &reg) override;
 
         static tfw::test::result::TestResult readClassicWorldZero(tfw::test::logging::loggers::ITestLogger &logger);
+        static tfw::test::result::TestResult readMinecraftArchitectWorld(tfw::test::logging::loggers::ITestLogger &logger);
     };
 } // lodestone::tests::test
 

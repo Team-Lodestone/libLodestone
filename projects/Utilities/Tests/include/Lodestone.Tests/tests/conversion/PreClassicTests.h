@@ -4,14 +4,13 @@
 
 #ifndef LODESTONE_PRECLASSICTESTS_H
 #define LODESTONE_PRECLASSICTESTS_H
-#include "Lodestone.Tests/test/Test.h"
 
 #include <TestFramework/TestFramework.h>
 
 namespace lodestone::tests::test {
-    class PreclassicTests : public Test {
+    class PreClassicTests : public tfw::test::suite::ITestSuite {
     public:
-        static void add();
+        void registerMethods(tfw::test::ITestRegistrar &reg) override;
 
         static tfw::test::result::TestResult readPreclassicWorldZero(tfw::test::logging::loggers::ITestLogger &logger);
     };

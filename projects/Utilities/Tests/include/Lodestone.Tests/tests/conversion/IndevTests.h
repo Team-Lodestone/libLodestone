@@ -4,13 +4,12 @@
 
 #ifndef LODESTONE_INDEVTESTS_H
 #define LODESTONE_INDEVTESTS_H
-#include "Lodestone.Tests/test/Test.h"
 #include <TestFramework/TestFramework.h>
 
 namespace lodestone::tests::test {
-    class IndevTests : public Test {
+    class IndevTests : public tfw::test::suite::ITestSuite {
     public:
-        static void add();
+        void registerMethods(tfw::test::ITestRegistrar &reg) override;
 
         static tfw::test::result::TestResult readHugeFloatingWorld(tfw::test::logging::loggers::ITestLogger &logger);
 

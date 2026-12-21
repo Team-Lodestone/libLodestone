@@ -4,14 +4,13 @@
 
 #ifndef LODESTONE_RELEASETESTS_H
 #define LODESTONE_RELEASETESTS_H
-#include "Lodestone.Tests/test/Test.h"
 
 #include <TestFramework/TestFramework.h>
 
 namespace lodestone::tests::test {
-    class ReleaseTests : public Test {
+    class ReleaseTests : public tfw::test::suite::ITestSuite {
     public:
-        static void add();
+        void registerMethods(tfw::test::ITestRegistrar &reg) override;
 
         static tfw::test::result::TestResult readSnowReleaseWorldZero(tfw::test::logging::loggers::ITestLogger &logger);
     };

@@ -5,13 +5,12 @@
 #ifndef LODESTONE_ALPHATESTS_H
 #define LODESTONE_ALPHATESTS_H
 
-#include "Lodestone.Tests/test/Test.h"
 #include <TestFramework/TestFramework.h>
 
 namespace lodestone::tests::test {
-    class AlphaTests : public Test {
+    class AlphaTests : public tfw::test::suite::ITestSuite {
     public:
-        static void add();
+        void registerMethods(tfw::test::ITestRegistrar &reg) override;
 
         static tfw::test::result::TestResult readSnowWorldZero(tfw::test::logging::loggers::ITestLogger &logger);
         static tfw::test::result::TestResult readNetherWorldZero(tfw::test::logging::loggers::ITestLogger &logger);

@@ -4,14 +4,13 @@
 
 #ifndef LODESTONE_INFDEV624TESTS_H
 #define LODESTONE_INFDEV624TESTS_H
-#include <TestFramework/test/result/TestResult.h>
-#include "Lodestone.Tests/test/Test.h"
-#include <TestFramework/test/logging/loggers/ITestLogger.h>
+
+#include <TestFramework/TestFramework.h>
 
 namespace lodestone::tests::test {
-    class Infdev624Tests : public Test {
+    class Infdev624Tests : public tfw::test::suite::ITestSuite {
     public:
-        static void add();
+        void registerMethods(tfw::test::ITestRegistrar &reg) override;
 
         static tfw::test::result::TestResult readWorld4(tfw::test::logging::loggers::ITestLogger &logger);
 

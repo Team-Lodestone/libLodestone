@@ -9,27 +9,30 @@ set(FILES
         src/LodestoneTests.cpp
         include/Lodestone.Tests/util.h
         include/Lodestone.Tests/LodestoneTests.h
-        include/Lodestone.Tests/test/Test.h
-        include/Lodestone.Tests/tests/AlphaTests.h
-        src/tests/AlphaTests.cpp
-        src/tests/ReleaseTests.cpp
-        src/tests/InfdevTests.cpp
-        src/tests/Infdev624Tests.cpp
-        src/tests/IndevTests.cpp
-        src/tests/ClassicTests.cpp
-        src/tests/PreclassicTests.cpp
-        src/tests/BetaTests.cpp
-        include/Lodestone.Tests/tests/BetaTests.h
-        include/Lodestone.Tests/tests/ClassicTests.h
-        include/Lodestone.Tests/tests/PreclassicTests.h
-        include/Lodestone.Tests/tests/ReleaseTests.h
-        include/Lodestone.Tests/tests/Infdev624Tests.h
-        include/Lodestone.Tests/tests/InfdevTests.h
-        include/Lodestone.Tests/tests/IndevTests.h
+        src/util/Visualizer.cpp
+        include/Lodestone.Tests/util/Visualizer.h
+        include/Lodestone.Tests/tests/conversion/AlphaTests.h
+        src/tests/conversion/AlphaTests.cpp
+        src/tests/conversion/ReleaseTests.cpp
+        src/tests/conversion/InfdevTests.cpp
+        src/tests/conversion/Infdev624Tests.cpp
+        src/tests/conversion/IndevTests.cpp
+        src/tests/conversion/ClassicTests.cpp
+        src/tests/conversion/PreClassicTests.cpp
+        src/tests/conversion/BetaTests.cpp
+        include/Lodestone.Tests/tests/conversion/BetaTests.h
+        include/Lodestone.Tests/tests/conversion/ClassicTests.h
+        include/Lodestone.Tests/tests/conversion/PreClassicTests.h
+        include/Lodestone.Tests/tests/conversion/ReleaseTests.h
+        include/Lodestone.Tests/tests/conversion/Infdev624Tests.h
+        include/Lodestone.Tests/tests/conversion/InfdevTests.h
+        include/Lodestone.Tests/tests/conversion/IndevTests.h
         include/Lodestone.Tests/tests/InternalTests.h
         src/tests/InternalTests.cpp
         include/Lodestone.Tests/util/ZipUtils.h
         src/util/ZipUtils.cpp
+        src/tests/conversion/ConversionTests.cpp
+        include/Lodestone.Tests/tests/conversion/ConversionTests.h
 )
 
 # NBT
@@ -49,7 +52,7 @@ if (NOT TARGET tfw)
     FetchContent_Declare(
             tfw
             GIT_REPOSITORY https://codeberg.org/Dexrn/tfw.git
-            GIT_TAG 1.2.3
+            GIT_TAG 78073f4e65173298da938f25693b75ff735132d0 #test suite beta
             GIT_SHALLOW TRUE
     )
     FetchContent_MakeAvailable(tfw)
@@ -143,6 +146,7 @@ target_compile_definitions(Lodestone.Tests PRIVATE
 
         # Classic tests
         READ_CLASSIC_WORLD_ZERO=false
+        READ_CLASSIC_WORLD_MCA=false
 
         # Indev tests
         READ_INDEV_HUGE_FLOATING=false
@@ -153,7 +157,7 @@ target_compile_definitions(Lodestone.Tests PRIVATE
         WRITE_INFDEV_624_SUPERFLAT_WORLD_ZERO=false
 
         # Infdev/Alpha tests
-        READ_SNOW_WORLD_ZERO=true
+        READ_SNOW_WORLD_ZERO=false
         READ_NETHER_WORLD_ZERO=false
 
         # Beta tests
@@ -162,6 +166,9 @@ target_compile_definitions(Lodestone.Tests PRIVATE
 
         # Release tests
         READ_SNOW_RELEASE_WORLD_ZERO=false
+
+        #miscellaneous tests
+        FLATTENED_BLOCKSTATE_TESTS=true
 )
 
 setupLinter(Lodestone.Tests)
