@@ -3,12 +3,12 @@
 //
 #ifndef LODESTONE_FILEREADEROPTIONS_H
 #define LODESTONE_FILEREADEROPTIONS_H
-#include <iosfwd>
+#include <istream>
 
 #include "Lodestone.Conversion/io/options/OptionsBuilder.h"
 
 namespace lodestone::conversion::io::options::fs::file {
-    struct FileReaderOptions : IOptions {
+    struct FileReaderOptions : virtual IOptions {
         std::istream &input;
 
         FileReaderOptions(std::istream &input) : input(input) {}

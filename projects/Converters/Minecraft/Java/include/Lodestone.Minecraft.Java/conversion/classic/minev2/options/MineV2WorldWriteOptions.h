@@ -10,7 +10,7 @@
 #include <Lodestone.Conversion/io/options/OptionsBuilder.h>
 
 namespace lodestone::minecraft::java::classic::minev2::options {
-    struct MineV2WorldWriteOptions : conversion::io::options::IOptions {
+    struct MineV2WorldWriteOptions : virtual conversion::io::options::IOptions {
         lodestone::common::registry::Identifier level = lodestone::level::world::World::Dimension::OVERWORLD;
 
         explicit MineV2WorldWriteOptions(const lodestone::common::registry::Identifier &level);

@@ -14,9 +14,7 @@
 #include <Lodestone.Conversion/io/options/versioned/VersionedOptions.h>
 
 namespace lodestone::minecraft::common::conversion::io::options {
-    class OptionPresets {
-        OptionPresets() = delete;
-    public:
+    namespace presets {
         // I/O
         using CommonReadOptions = lodestone::conversion::io::options::OptionsBuilder<
             lodestone::conversion::io::options::fs::file::FileReaderOptions,
