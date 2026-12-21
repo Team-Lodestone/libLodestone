@@ -6,7 +6,7 @@
 #include "Lodestone.Level/block/instance/ImmutableBlockInstance.h"
 
 namespace lodestone::level::chunk::section {
-    const common::storage::palette::PalletizedStorage<block::instance::BlockInstance> ImmutableSection::EMPTY_BLOCK_STORAGE = common::storage::palette::PalletizedStorage<block::instance::BlockInstance>(0, *block::instance::ImmutableBlockInstance::getInstance());
+    const common::storage::palette::PalletizedStorage<block::instance::BlockInstance> ImmutableSection::EMPTY_BLOCK_STORAGE = common::storage::palette::PalletizedStorage<block::instance::BlockInstance>(0, block::BlockRegistry::s_defaultBlock);
 
     ImmutableSection *ImmutableSection::getInstance() {
         static ImmutableSection s_instance;

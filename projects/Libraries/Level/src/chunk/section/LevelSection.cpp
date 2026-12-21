@@ -37,8 +37,7 @@ namespace lodestone::level::chunk::section {
 
     const block::instance::BlockInstance &
     LevelSection::getBlock(const int localX, const int localY, const int localZ) const {
-        return m_blockStorage.getValue(INDEX_YZX(localX, localY, localZ, common::constants::CHUNK_WIDTH,
-                                  common::constants::CHUNK_DEPTH));
+        return m_blockStorage[INDEX_YZX(localX, localY, localZ, common::constants::CHUNK_WIDTH, common::constants::CHUNK_DEPTH)];
     }
 
     const common::storage::palette::PalletizedStorage<block::instance::BlockInstance> &LevelSection::getBlockStorage() {
@@ -54,9 +53,7 @@ namespace lodestone::level::chunk::section {
             throw std::runtime_error(
                 "attempted to set with instance of null block");
 
-        m_blockStorage.setValue(INDEX_YZX(localX, localY, localZ, common::constants::CHUNK_WIDTH,
-                          common::constants::CHUNK_DEPTH), std::move(block));
-
+        m_blockStorage.setValue(INDEX_YZX(localX, localY, localZ, common::constants::CHUNK_WIDTH, common::constants::CHUNK_DEPTH), std::move(block));
         m_modificationCount++;
     }
 } // namespace lodestone::level::chunk::section

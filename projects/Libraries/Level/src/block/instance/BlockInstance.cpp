@@ -8,8 +8,6 @@ namespace lodestone::level::block::instance {
     const map_t<common::registry::Identifier, level::properties::AbstractProperty *>
         BlockInstance::EMPTY_PROPERTIES{};
 
-    BlockInstance::~BlockInstance() { delete m_properties; }
-
     const map_t<common::registry::Identifier, level::properties::AbstractProperty *> &
     BlockInstance::getProperties() const {
         if (!m_properties)

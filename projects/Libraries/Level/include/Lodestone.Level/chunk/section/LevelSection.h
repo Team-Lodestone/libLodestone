@@ -6,10 +6,11 @@
 
 #include <Lodestone.Common/Constants.h>
 
-#include <Lodestone.Common/storage/palette/PalletizedStorage.h>
 #include "Lodestone.Level/block/instance/BlockInstance.h"
 #include "Lodestone.Level/block/instance/ImmutableBlockInstance.h"
 #include "Lodestone.Level/chunk/section/Section.h"
+#include <Lodestone.Common/storage/palette/PalletizedStorage.h>
+
 #include <Lodestone.Common/storage/bits/BitStorage.h>
 
 namespace lodestone::level::chunk::section {
@@ -38,8 +39,9 @@ namespace lodestone::level::chunk::section {
         uint64_t getModificationCount() override;
 
     private:
-        common::storage::palette::PalletizedStorage<block::instance::BlockInstance> m_blockStorage = common::storage::palette::PalletizedStorage<
-            block::instance::BlockInstance>(TOTAL_SECTION_3D_SIZE, *block::instance::ImmutableBlockInstance::getInstance());
+        common::storage::palette::PalletizedStorage<block::instance::BlockInstance> m_blockStorage {
+            TOTAL_SECTION_3D_SIZE, block::BlockRegistry::s_defaultBlock
+        };
         // TODO: we could also calculate lighting for blocks, could have a map
         // of xyz -> Block specifically for light blocks
 

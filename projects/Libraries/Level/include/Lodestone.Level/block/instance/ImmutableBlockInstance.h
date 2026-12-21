@@ -14,6 +14,9 @@ namespace lodestone::level::block::instance {
       public:
         static ImmutableBlockInstance *getInstance();
 
+        ImmutableBlockInstance(const ImmutableBlockInstance&) = delete;
+        ImmutableBlockInstance& operator=(const ImmutableBlockInstance&) = delete;
+
         bool hasProperty(const common::registry::Identifier &id) const override;
 
         const level::properties::AbstractProperty *
