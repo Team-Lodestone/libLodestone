@@ -26,12 +26,14 @@
 #include <libnbt++/nbt_tags.h>
 #include <Lodestone.Threading/Threading.h>
 #include THREADING_HEADER
+#include "Lodestone.Minecraft.Java/Version.h"
+
 #include <format>
 
 #include <fstream>
 
 namespace lodestone::minecraft::java::anvil::jungle::world {
-    std::unique_ptr<level::world::World> JungleAnvilWorldIo::read(const common::conversion::io::options::OptionPresets::CommonFilesystemOptions &options)
+    lodestone::common::safety::Result<std::unique_ptr<level::world::World>> JungleAnvilWorldIo::read(const ReadOptions &options)
         const {
         if (!std::filesystem::exists(options.path))
             throw std::system_error(std::make_error_code(std::errc::no_such_file_or_directory), options.path.string());
@@ -110,24 +112,18 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
                 nbt::io::stream_reader nbt(strm);
                 auto [nm, root] = nbt.read_compound();
 
-                std::unique_ptr<level::entity::Player> r =
-                    pio->read(common::conversion::io::options::OptionPresets::CommonNbtFilesystemReadOptions {
-                        common::conversion::io::options::OptionPresets::CommonNbtReadOptions {
-                            common::conversion::io::options::NbtReaderOptions {
-                                *root
+                auto res =
+                    pio->read(mcregion::player::McRegionNbtPlayerIO::ReadOptions {
+                            CommonNbtReadOptions {
+                                *root,
+          options.version
                             },
-                            conversion::io::options::versioned::VersionedOptions {
-                                options.version
-                            }
-                        },
-                        conversion::io::options::fs::FilesystemPathOptions {
                             f
-                        }
                     }); // todo return value?
 
-                LOG_DEBUG(r->toString());
+                LOG_DEBUG(res->toString());
 
-                world->addPlayer(std::move(r), false);
+                world->addPlayer(std::move(*res), false);
                 ifs.close();
                  }
             }
@@ -159,12 +155,12 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
 
                     std::ifstream ifs(item, std::ifstream::binary);
 
-                    std::unique_ptr<lodestone::minecraft::common::region::Region> r =
-                        io->read(common::conversion::io::options::OptionPresets::CommonChunkReadOptions {
+                    auto res =
+                        io->read(CommonChunkReadOptions {
                             common::conversion::io::options::ChunkOptions {
                                 coords
                             },
-                            common::conversion::io::options::OptionPresets::CommonReadOptions {
+                            CommonReadOptions {
                                 lodestone::conversion::io::options::fs::file::FileReaderOptions {
                                     ifs
                                 },
@@ -174,9 +170,9 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
                             }
                         }); // todo return value?
 
-                    LOG_DEBUG(r->toString());
+                    LOG_DEBUG(res->toString());
 
-                    dim->merge(std::move(r));
+                    dim->merge(std::move(*res));
                     ifs.close();
                 THREADED_LOOP_END();
 
@@ -214,7 +210,7 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
         return world;
     }
 
-    void JungleAnvilWorldIo::write(level::world::World *w, const common::conversion::io::options::OptionPresets::CommonFilesystemOptions &options)
+    lodestone::common::safety::Status<> JungleAnvilWorldIo::write(level::world::World *w, const WriteOptions &options)
         const {
                 if (!std::filesystem::exists(options.path))
             std::filesystem::create_directories(options.path);
@@ -304,16 +300,16 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
                 for (int rz = bounds.min.z >> 5; rz <= bounds.max.z >> 5; rz++) {
                     std::ofstream o(r / std::format("r.{}.{}.mca", rx, rz));
 
-                    io->write(lvl.get(), common::conversion::io::options::OptionPresets::CommonChunkWriteOptions {
+                    io->write(lvl.get(), CommonChunkWriteOptions {
                                   common::conversion::io::options::ChunkOptions {
                                           {rx, rz}
                                   },
-                                  common::conversion::io::options::OptionPresets::CommonWriteOptions {
+                                  CommonWriteOptions {
                                       lodestone::conversion::io::options::fs::file::FileWriterOptions {
                                           o
                                       },
                                       lodestone::conversion::io::options::versioned::VersionedOptions {
-                                      options.version
+                                        options.version
                                       }
                                   }
                     });
@@ -328,5 +324,7 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
         // player to put in level.dat too!
         // TODO for block states we might be able to make registry that maps
         // fields to bits in data byte per block
+
+        return {};
     }
 } // namespace lodestone::minecraft::java::anvil::jungle::world

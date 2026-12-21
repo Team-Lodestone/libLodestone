@@ -2,6 +2,8 @@
 // Created by DexrnZacAttack on 11/2/25 using zPc-i2.
 //
 #include "Lodestone.Minecraft.Java/block/data/ClassicBlockData.h"
+#include "Lodestone.Minecraft.Java/Identifiers.h"
+
 
 namespace lodestone::minecraft::java::block::data {
     const void *ClassicBlockData::getIdPtr() const { return &m_id; }

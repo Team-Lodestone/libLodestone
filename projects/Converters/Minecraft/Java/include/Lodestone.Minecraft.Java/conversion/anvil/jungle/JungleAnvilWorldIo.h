@@ -10,30 +10,35 @@
 
 #include <Lodestone.Minecraft.Common/Identifiers.h>
 
+#include "Lodestone.Minecraft.Java/Identifiers.h"
+#include "Lodestone.Minecraft.Java/Version.h"
+#include "Lodestone.Minecraft.Java/conversion/anvil/jungle/JungleAnvilChunkIo.h"
+#include "Lodestone.Minecraft.Java/conversion/anvil/jungle/JungleAnvilRegionIo.h"
+#include "Lodestone.Minecraft.Java/conversion/mcregion/McRegionPlayerIo.h"
 #include <Lodestone.Conversion/Identifiers.h>
 #include <Lodestone.Conversion/io/ObjectIOs.h>
 #include <Lodestone.Conversion/registry/Registries.h>
 #include <Lodestone.Conversion/registry/RegistryRelations.h>
 #include <Lodestone.Minecraft.Common/conversion/io/options/OptionPresets.h>
-#include "Lodestone.Minecraft.Java/Identifiers.h"
-#include "Lodestone.Minecraft.Java/conversion/anvil/jungle/JungleAnvilChunkIo.h"
-#include "Lodestone.Minecraft.Java/conversion/anvil/jungle/JungleAnvilRegionIo.h"
-#include "Lodestone.Minecraft.Java/conversion/mcregion/McRegionPlayerIo.h"
 
 #include <filesystem>
 
 namespace lodestone::minecraft::java::anvil::jungle::world {
+    using namespace common::conversion::io::options::presets;
+    using namespace conversion::io::options;
+    using namespace lodestone::common::safety;
+    using namespace conversion::registry;
 
-    class JungleAnvilWorldIo : public conversion::io::WorldIO<&identifiers::ANVIL_JUNGLE_WORLD_IO, const common::conversion::io::options::OptionPresets::CommonFilesystemOptions, const common::conversion::io::options::OptionPresets::CommonFilesystemOptions>,
-    public conversion::registry::RegistryIdentifierRelations<
-        conversion::registry::RegistryIdentifierRelation<&identifiers::NBT_PLAYER_IO, const mcregion::player::McRegionNbtPlayerIO, &identifiers::MCREGION_NBT_PLAYER_IO, conversion::registry::PlayerIORegistry>, // TODO we don't have a jungle anvil player type yet
-        conversion::registry::RegistryIdentifierRelation<&identifiers::NBT_CHUNK_IO, const chunk::JungleAnvilChunkIO, &identifiers::ANVIL_JUNGLE_NBT_CHUNK_IO, conversion::registry::ChunkIORegistry>,
-            conversion::registry::RegistryIdentifierRelation<&lodestone::conversion::identifiers::CHUNK_IO, const chunk::JungleAnvilChunkIO, &identifiers::ANVIL_JUNGLE_CHUNK_IO, conversion::registry::ChunkIORegistry>,
-            conversion::registry::RegistryIdentifierRelation<&lodestone::minecraft::common::identifiers::io::REGION_IO, const region::JungleAnvilRegionIO, &identifiers::ANVIL_JUNGLE_REGION_IO, conversion::registry::RegionIORegistry>
+    class JungleAnvilWorldIo : public conversion::io::WorldIO<&identifiers::ANVIL_JUNGLE_WORLD_IO, const CommonFilesystemOptions, const CommonFilesystemOptions>,
+    public RegistryIdentifierRelations<
+        RegistryIdentifierRelation<&identifiers::NBT_PLAYER_IO, const mcregion::player::McRegionNbtPlayerIO, &identifiers::MCREGION_NBT_PLAYER_IO, PlayerIORegistry>, // TODO we don't have a jungle anvil player type yet
+        RegistryIdentifierRelation<&identifiers::NBT_CHUNK_IO, const chunk::JungleAnvilChunkIO, &identifiers::ANVIL_JUNGLE_NBT_CHUNK_IO, ChunkIORegistry>,
+            RegistryIdentifierRelation<&conversion::identifiers::CHUNK_IO, const chunk::JungleAnvilChunkIO, &identifiers::ANVIL_JUNGLE_CHUNK_IO, ChunkIORegistry>,
+            RegistryIdentifierRelation<&common::identifiers::io::REGION_IO, const region::JungleAnvilRegionIO, &identifiers::ANVIL_JUNGLE_REGION_IO, RegionIORegistry>
         > {
       public:
-        std::unique_ptr<level::world::World> read(const common::conversion::io::options::OptionPresets::CommonFilesystemOptions &options) const override;
-        void write(level::world::World *w, const common::conversion::io::options::OptionPresets::CommonFilesystemOptions &options) const override;
+        Result<std::unique_ptr<level::world::World>> read(const ReadOptions &options) const override;
+        Status<> write(level::world::World *w, const WriteOptions &options) const override;
     };
 
 } // namespace lodestone::minecraft::java::anvil::jungle::world

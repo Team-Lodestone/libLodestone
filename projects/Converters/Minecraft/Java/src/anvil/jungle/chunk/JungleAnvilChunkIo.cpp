@@ -7,12 +7,12 @@
 #include "Lodestone.Minecraft.Java/LodestoneJava.h"
 #include "Lodestone.Minecraft.Java/anvil/jungle/JungleAnvilChunk.h"
 #include "Lodestone.Minecraft.Java/mcregion/McRegionChunk.h"
+#include "Lodestone.Minecraft.Java/block/data/ExtendedNumericBlockData.h"
 #include <Lodestone.Common/Indexing.h>
-#include <Lodestone.Conversion/block/data/ExtendedNumericBlockData.h>
 
 namespace lodestone::minecraft::java::anvil::jungle::chunk {
-    std::unique_ptr<level::chunk::Chunk>
-    JungleAnvilNbtChunkIO::read(const common::conversion::io::options::OptionPresets::CommonNbtReadOptions &options) const {
+    lodestone::common::safety::Result<std::unique_ptr<level::chunk::Chunk>>
+    JungleAnvilNbtChunkIO::read(const CommonNbtReadOptions &options) const {
         const int32_t x = options.input["xPos"].get().as<nbt::tag_int>().get();
         const int32_t z = options.input["zPos"].get().as<nbt::tag_int>().get();
         const int64_t lastUpdate =
@@ -24,7 +24,7 @@ namespace lodestone::minecraft::java::anvil::jungle::chunk {
             std::make_unique<JungleAnvilChunk>(level::types::Vec2i(x, z),
                                                lastUpdate);
 
-        const std::unique_ptr<lodestone::conversion::block::version::BlockIO>
+        const auto
             io = LodestoneJava::getInstance()->m_blockIo.getIo(options.version);
 
         for (auto &s : sections) {
@@ -76,7 +76,7 @@ namespace lodestone::minecraft::java::anvil::jungle::chunk {
 
                         level::block::instance::BlockInstance b =
                             io->convertBlockToInternal(
-                                lodestone::conversion::block::data::
+                                lodestone::minecraft::java::block::data::
                                     ExtendedNumericBlockData(
                                         bb,
                                         0)); // TODO metadata (maybe MetadataIO
@@ -104,11 +104,11 @@ namespace lodestone::minecraft::java::anvil::jungle::chunk {
         return c;
     }
 
-    void
-    JungleAnvilNbtChunkIO::write(level::chunk::Chunk *chunk,const common::conversion::io::options::OptionPresets::NbtOutputWriteOptions<const common::conversion::io::options::OptionPresets::CommonChunkOptions> &options) const {
+    lodestone::common::safety::Status<>
+    JungleAnvilNbtChunkIO::write(level::chunk::Chunk *chunk,const NbtOutputWriteOptions<const CommonChunkOptions> &options) const {
         nbt::tag_compound root, level;
 
-        const std::unique_ptr<lodestone::conversion::block::version::BlockIO>
+        const auto
             bio = LodestoneJava::getInstance()->m_blockIo.getIo(options.version);
 
         constexpr int sectionSize3D = JungleAnvilChunkIO::CHUNK_WIDTH * JungleAnvilChunkIO::SECTION_HEIGHT * JungleAnvilChunkIO::CHUNK_DEPTH;
@@ -129,6 +129,8 @@ namespace lodestone::minecraft::java::anvil::jungle::chunk {
 
         nbt::tag_list sections;
         sections.reserve(chunk->getSectionCount());
+
+        //TODO block cache
 
         for (int sy = 0; sy < chunk->getSectionCount(); sy++) {
             nbt::tag_compound section;
@@ -158,11 +160,12 @@ namespace lodestone::minecraft::java::anvil::jungle::chunk {
                                 uint8_t id = 0;
                                 uint8_t dat = 0;
 
-                                if (const lodestone::conversion::block::data::ExtendedNumericBlockData *bl =
-                                            bio->convertBlockFromInternal(&b)->as<lodestone::conversion::block::data::ExtendedNumericBlockData>()) {
-                                    id = bl->getId();
-                                    dat = bl->getData();
-                                            }
+                                if (const auto bb = bio->convertBlockFromInternal(&b)) {
+                                    if (const auto *bl = bb->as<lodestone::minecraft::java::block::data::ExtendedNumericBlockData>()) {
+                                        id = bl->getId();
+                                        dat = bl->getData();
+                                    }
+                                }
 
                                 blocks[idx] = id;
 
@@ -211,8 +214,8 @@ namespace lodestone::minecraft::java::anvil::jungle::chunk {
         options.output = root;
     }
 
-    std::unique_ptr<lodestone::level::chunk::Chunk>
-    JungleAnvilChunkIO::read(const common::conversion::io::options::OptionPresets::CommonReadOptions &options) const {
+    lodestone::common::safety::Result<std::unique_ptr<level::chunk::Chunk>>
+    JungleAnvilChunkIO::read(const CommonReadOptions &options) const {
         auto streamReader = nbt::io::stream_reader(options.input, endian::big);
 
         auto [name, root] = streamReader.read_compound();
@@ -220,8 +223,7 @@ namespace lodestone::minecraft::java::anvil::jungle::chunk {
             root.get()->at("Level").as<nbt::tag_compound>();
 
         const JungleAnvilNbtChunkIO *io = this->getAsByRelation<const JungleAnvilNbtChunkIO, &identifiers::NBT_CHUNK_IO>();
-        return io->read(common::conversion::io::options::OptionPresets::CommonNbtReadOptions {
-            common::conversion::io::options::NbtReaderOptions {
+        return io->read(CommonNbtReadOptions {common::conversion::io::options::NbtReaderOptions {
                 level,
             },
             conversion::io::options::versioned::VersionedOptions {
@@ -230,11 +232,11 @@ namespace lodestone::minecraft::java::anvil::jungle::chunk {
         });
     }
 
-    void JungleAnvilChunkIO::write(level::chunk::Chunk *chunk, const common::conversion::io::options::OptionPresets::CommonChunkWriteOptions &options) const {
+    lodestone::common::safety::Status<> JungleAnvilChunkIO::write(level::chunk::Chunk *chunk, const CommonChunkWriteOptions &options) const {
         nbt::io::stream_writer w = nbt::io::stream_writer(options.output, endian::big);
 
         const JungleAnvilNbtChunkIO *io = this->getAsByRelation<const JungleAnvilNbtChunkIO, &identifiers::NBT_CHUNK_IO>();
-        io->writeToNbtStreamWriter(chunk, "", w, common::conversion::io::options::OptionPresets::CommonChunkOptions {
+        return io->writeToNbtStreamWriter(chunk, "", w, CommonChunkOptions {
             common::conversion::io::options::ChunkOptions {
                 options.coords
             },

@@ -2,6 +2,9 @@
 // Created by DexrnZacAttack on 11/2/25 using zPc-i2.
 //
 #include "Lodestone.Minecraft.Java/block/data/FlattenedBlockData.h"
+#include "Lodestone.Minecraft.Java/Identifiers.h"
+
+#include <Lodestone.Common/registry/Identifier.h>
 
 namespace lodestone::minecraft::java::block::data {
     const void *FlattenedBlockData::getIdPtr() const { return &m_id; }

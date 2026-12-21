@@ -17,23 +17,23 @@
 namespace lodestone::minecraft::java::conversion::mcregion {
     class McRegionNbtLevelDataIO;
 
-    class McRegionLevelDataIO : public common::conversion::io::LevelDataIO<&identifiers::MCREGION_PLAYER_IO, const common::conversion::io::options::OptionPresets::CommonPlayerReadOptions, const lodestone::minecraft::common::conversion::io::options::OptionPresets::CommonWriteOptions>,
+    class McRegionLevelDataIO : public common::conversion::io::LevelDataIO<&identifiers::MCREGION_LEVEL_DATA_IO, const CommonPlayerReadOptions, const lodestone::minecraft::CommonWriteOptions>,
     public lodestone::conversion::registry::RegistryIdentifierRelations<
         lodestone::conversion::registry::RegistryIdentifierRelation<&identifiers::NBT_LEVEL_DATA_IO, const McRegionNbtLevelDataIO, &identifiers::MCREGION_NBT_PLAYER_IO, conversion::registry::LevelDataIORegistry>
     >
     {
     public:
-        std::unique_ptr<common::world::data::LevelData> read(const common::conversion::io::options::OptionPresets::CommonPlayerReadOptions &options) const override;
-        void write(common::world::data::LevelData *ld, const lodestone::minecraft::common::conversion::io::options::OptionPresets::CommonWriteOptions &options) const override;
+        std::unique_ptr<common::world::data::LevelData> read(const CommonPlayerReadOptions &options) const override;
+        lodestone::common::safety::Status<> write(common::world::data::LevelData *ld, const lodestone::minecraft::CommonWriteOptions &options) const override;
     };
 
-    class McRegionNbtLevelDataIO : public common::conversion::io::NbtLevelDataIO<&identifiers::MCREGION_NBT_LEVEL_DATA_IO, const common::conversion::io::options::OptionPresets::CommonNbtFilesystemReadOptions, const lodestone::conversion::io::options::EmptyOptions>,
+    class McRegionNbtLevelDataIO : public common::conversion::io::NbtLevelDataIO<&identifiers::MCREGION_NBT_LEVEL_DATA_IO, const CommonNbtFilesystemReadOptions, const lodestone::conversion::io::options::EmptyOptions>,
     public lodestone::conversion::registry::RegistryIdentifierRelations<
         lodestone::conversion::registry::RegistryIdentifierRelation<&identifiers::LEVEL_DATA_IO, const McRegionLevelDataIO, &identifiers::MCREGION_LEVEL_DATA_IO, conversion::registry::LevelDataIORegistry>
     > {
     public:
-        std::unique_ptr<common::world::data::LevelData> read(const common::conversion::io::options::OptionPresets::CommonNbtFilesystemReadOptions &options) const override;
-        void write(common::world::data::LevelData *ld,const common::conversion::io::options::OptionPresets::NbtOutputWriteOptions<const lodestone::conversion::io::options::EmptyOptions> &options) const override;
+        std::unique_ptr<common::world::data::LevelData> read(const CommonNbtFilesystemReadOptions &options) const override;
+        lodestone::common::safety::Status<> write(common::world::data::LevelData *ld,const NbtOutputWriteOptions<const lodestone::conversion::io::options::EmptyOptions> &options) const override;
     };
 }
 

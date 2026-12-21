@@ -31,7 +31,7 @@
 #include <Lodestone.Common/util/Logging.h>
 
 namespace lodestone::minecraft::java::mcregion::world {
-    std::unique_ptr<lodestone::level::world::World> McRegionWorldIo::read(const common::conversion::io::options::OptionPresets::CommonFilesystemOptions &options)
+    lodestone::common::safety::Result<std::unique_ptr<level::world::World>> McRegionWorldIo::read(const ReadOptions &options)
         const {
         if (!std::filesystem::exists(options.path))
             throw std::system_error(std::make_error_code(std::errc::no_such_file_or_directory), options.path.string());
@@ -112,10 +112,9 @@ namespace lodestone::minecraft::java::mcregion::world {
                 nbt::io::stream_reader nbt(strm);
                 auto [nm, root] = nbt.read_compound();
 
-                std::unique_ptr<level::entity::Player> r =
-                    pio->read(common::conversion::io::options::OptionPresets::CommonNbtFilesystemReadOptions {
-                        common::conversion::io::options::OptionPresets::CommonNbtReadOptions {
-                            common::conversion::io::options::NbtReaderOptions {
+                auto res =
+                    pio->read(CommonNbtFilesystemReadOptions {
+                        CommonNbtReadOptions {common::conversion::io::options::NbtReaderOptions {
                                 *root
                             },
                             conversion::io::options::versioned::VersionedOptions {
@@ -127,9 +126,10 @@ namespace lodestone::minecraft::java::mcregion::world {
                         }
                     }); // todo return value?
 
-                LOG_DEBUG(r->toString());
 
-                world->addPlayer(std::move(r), false);
+                LOG_DEBUG(*res->toString());
+
+                world->addPlayer(std::move(*res), false);
                 ifs.close();
             }
         }
@@ -160,12 +160,12 @@ namespace lodestone::minecraft::java::mcregion::world {
 
                     std::ifstream ifs(item, std::ifstream::binary);
 
-                    std::unique_ptr<lodestone::minecraft::common::region::Region> r =
-                        io->read(common::conversion::io::options::OptionPresets::CommonChunkReadOptions {
+                    auto res =
+                        io->read(CommonChunkReadOptions {
                             common::conversion::io::options::ChunkOptions {
                                 coords
                             },
-                            common::conversion::io::options::OptionPresets::CommonReadOptions {
+                            CommonReadOptions {
                                 lodestone::conversion::io::options::fs::file::FileReaderOptions {
                                     ifs
                                 },
@@ -175,9 +175,9 @@ namespace lodestone::minecraft::java::mcregion::world {
                             }
                         }); // todo return value?
 
-                    LOG_DEBUG(r->toString());
+                    LOG_DEBUG(res->toString());
 
-                    dim->merge(std::move(r));
+                    dim->merge(std::move(*res));
                     ifs.close();
                 THREADED_LOOP_END();
 
@@ -212,7 +212,7 @@ namespace lodestone::minecraft::java::mcregion::world {
         return world;
     }
 
-    void McRegionWorldIo::write(level::world::World *w, const common::conversion::io::options::OptionPresets::CommonFilesystemOptions &options)
+    lodestone::common::safety::Status<> McRegionWorldIo::write(level::world::World *w, const WriteOptions &options)
         const {
         if (!std::filesystem::exists(options.path))
             std::filesystem::create_directories(options.path);
@@ -272,24 +272,26 @@ namespace lodestone::minecraft::java::mcregion::world {
             const auto& players = w->getPlayers();
             if (players.empty()) {
                 // Create default player object with Y set to highest block of the mid-point.
-                level::entity::Player *player = new player::McRegionPlayer("Player");
+                player::McRegionPlayer player("Player");
 
                 // Might be a good idea to refactor this to not use getBlockBounds
                 // Also a good idea to let the player set this in settings...
                 auto bounds = w->getDefaultLevel()->getBlockBounds();
-                player->position.x = (bounds.max.x - bounds.min.x) / 2;
-                player->position.z = (bounds.max.z - bounds.min.z) / 2;
+                player.position.x = (bounds.max.x - bounds.min.x) / 2;
+                player.position.z = (bounds.max.z - bounds.min.z) / 2;
 
-                player->position.y = w->getDefaultLevel()->getHeightAt(player->position.x, player->position.z) + 1;
+                player.position.y = w->getDefaultLevel()->getHeightAt(player.position.x, player.position.z) + 1;
 
-                playerIO->write(player, common::conversion::io::options::OptionPresets::NbtOutputWriteOptions<const conversion::io::options::EmptyOptions>{
-                    conversion::io::options::EmptyOptions{}, common::conversion::io::options::NbtOutputOptions{
+                playerIO->write(&player, NbtOutputWriteOptions<const conversion::io::options::EmptyOptions>{
+                    conversion::io::options::EmptyOptions{},
+                                                                                                           common::conversion::io::options::NbtOutputOptions{
                         data
                 }});
             } else {
                 const auto player = players.begin()->second.get();
-                playerIO->write(player, common::conversion::io::options::OptionPresets::NbtOutputWriteOptions<const conversion::io::options::EmptyOptions>{
-                                    conversion::io::options::EmptyOptions{}, common::conversion::io::options::NbtOutputOptions{
+                playerIO->write(player, NbtOutputWriteOptions<const conversion::io::options::EmptyOptions>{
+                                    conversion::io::options::EmptyOptions{},
+                                                                                                           common::conversion::io::options::NbtOutputOptions{
                     data
                 }});
             }
@@ -329,11 +331,11 @@ namespace lodestone::minecraft::java::mcregion::world {
                     std::ofstream o(r / ("r." + std::to_string(rx) + "." +
                                          std::to_string(rz) + ".mcr"));
 
-                    io->write(lvl.get(), common::conversion::io::options::OptionPresets::CommonChunkWriteOptions {
+                    io->write(lvl.get(), CommonChunkWriteOptions {
                                   common::conversion::io::options::ChunkOptions {
                                           {rx, rz}
                                   },
-                                  common::conversion::io::options::OptionPresets::CommonWriteOptions {
+                                  CommonWriteOptions {
                                       lodestone::conversion::io::options::fs::file::FileWriterOptions {
                                           o
                                       },
@@ -347,5 +349,7 @@ namespace lodestone::minecraft::java::mcregion::world {
                 }
             }
         }
+
+        return {};//TODO error handling
     }
 } // namespace lodestone::minecraft::java::mcregion::world

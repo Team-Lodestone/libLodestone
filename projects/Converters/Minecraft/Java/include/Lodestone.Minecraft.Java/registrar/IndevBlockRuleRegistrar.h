@@ -8,11 +8,11 @@
 #include <Lodestone.Minecraft.Common/block/Blocks.h>
 #include <Lodestone.Minecraft.Common/pipeline/BlockPipelineRuleFactory.h>
 
-#include <Lodestone.Minecraft.Common/block/data/NumericBlockData.h>
+#include "Lodestone.Minecraft.Java/block/data/NumericBlockData.h"
 #include <Lodestone.Minecraft.Common/registrar/BlockRuleRegistrar.h>
 
 template <>
-class LODESTONE_INSTANTIATE_BLOCKREGISTRAR(lodestone::minecraft::common::block::data::NumericBlockData, lodestone::minecraft::java::IndevStage, lodestone::minecraft::java::JavaBlockConversionPipeline) {
+class LODESTONE_INSTANTIATE_BLOCKREGISTRAR(lodestone::minecraft::java::block::data::NumericBlockData, lodestone::minecraft::java::IndevStage, lodestone::minecraft::java::JavaBlockConversionPipeline) {
   public:
     static void doRegisterAll(java::JavaBlockConversionPipeline &pipeline) {
         using Blocks = block::Blocks;
@@ -87,7 +87,7 @@ class LODESTONE_INSTANTIATE_BLOCKREGISTRAR(lodestone::minecraft::common::block::
 }; // namespace lodestone
 
 namespace lodestone::minecraft::java::registrar {
-    using IndevBlockRuleRegistrar = common::registrar::BlockRuleRegistrar<lodestone::minecraft::common::block::data::NumericBlockData, IndevStage, JavaBlockConversionPipeline>;
+    using IndevBlockRuleRegistrar = common::registrar::BlockRuleRegistrar<lodestone::minecraft::java::block::data::NumericBlockData, IndevStage, JavaBlockConversionPipeline>;
 }
 
 #endif // LODESTONE_INDEVBLOCKRULEREGISTRAR_H

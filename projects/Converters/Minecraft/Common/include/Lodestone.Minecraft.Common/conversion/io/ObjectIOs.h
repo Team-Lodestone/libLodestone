@@ -40,13 +40,13 @@ namespace lodestone::minecraft::common::conversion::io {
     template <const lodestone::common::registry::Identifier *I, typename R, typename W, typename RO, typename WO>
     requires lodestone::common::util::concepts::void_or_derived_from_v<lodestone::conversion::io::options::IOptions, RO>
           && lodestone::common::util::concepts::void_or_derived_from_v<lodestone::conversion::io::options::IOptions, WO>
-    class NbtIO : public lodestone::conversion::io::AbstractObjectIO<I, R, W, RO, const options::OptionPresets::NbtOutputWriteOptions<WO>, void> {
+    class NbtIO : public lodestone::conversion::io::AbstractObjectIO<I, R, W, RO, const options::presets::NbtOutputWriteOptions<WO>, void> {
     public:
 
         nbt::tag_compound tagFromWritten(W obj, WO &options) const {
             nbt::tag_compound c;
 
-            options::OptionPresets::NbtOutputWriteOptions<WO> h {
+            options::presets::NbtOutputWriteOptions<WO> h {
                 options,
                 options::NbtOutputOptions {
                     c
@@ -58,8 +58,14 @@ namespace lodestone::minecraft::common::conversion::io {
             return c;
         };
 
-        void writeToNbtStreamWriter(W obj, const std::string& key, nbt::io::stream_writer &writer, WO &options) const {
-            writer.write_tag(key, this->tagFromWritten(obj, options));
+        lodestone::common::safety::Status<> writeToNbtStreamWriter(W obj, const std::string& key, nbt::io::stream_writer &writer, WO &options) const {
+            try {
+                writer.write_tag(key, this->tagFromWritten(obj, options));
+            } catch (const std::exception &e) {
+                return std::unexpected(std::make_shared<std::runtime_error>(e.what()));//TODO GENUINELY THIS IS STUPID
+            }
+
+            return {};
         }
     };
 

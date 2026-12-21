@@ -37,6 +37,7 @@ set(FILES
         include/Lodestone.Common/util/Casts.h
         src/util/IHasDerivedTypes.cpp
         include/Lodestone.Common/util/IHasDerivedTypes.h
+        include/Lodestone.Common/safety/Safety.h
 )
 
 if (BUILD_SHARED_LIBS)

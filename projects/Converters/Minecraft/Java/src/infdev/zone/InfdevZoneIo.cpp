@@ -24,8 +24,8 @@
 #include "Lodestone.Minecraft.Java/infdev/InfdevChunk.h"
 
 namespace lodestone::minecraft::java::infdev::zone {
-    std::unique_ptr<level::Level> InfdevZoneIo::read(
-        const common::conversion::io::options::OptionPresets::CommonChunkReadOptions &options) const {
+    lodestone::common::safety::Result<std::unique_ptr<level::Level>> InfdevZoneIo::read(
+        const CommonChunkReadOptions &options) const {
         auto bis = bio::stream::BinaryInputStream(options.input);
 
         auto zone = std::make_unique<InfdevZone>(options.coords);
@@ -55,15 +55,19 @@ namespace lodestone::minecraft::java::infdev::zone {
             const uint64_t readPos = InfdevZone::getSlotOffset(slot);
             bis.seek(readPos);
 
-            auto c = CAST_UNIQUE_PTR(chunk::InfdevChunk,
-                                     chunkIo->read(common::conversion::io::options::OptionPresets::CommonReadOptions {
-                                         conversion::io::options::fs::file::FileReaderOptions {
-                                         options.input,
-                                         },
-                                         conversion::io::options::versioned::VersionedOptions {
-                                         options.version
-                                         }
-                                         }));
+            auto res = chunkIo->read(CommonReadOptions {
+                                                                                                        conversion::io::options::fs::file::FileReaderOptions {
+                                                                                                            options.input,
+                                                                                                        },
+                                                                                                        conversion::io::options::versioned::VersionedOptions {
+                                                                                                            options.version
+                                                                                                        }
+                                                                                                    });
+            if (!res) {
+                continue;//TODO we need to glob up errors
+            }
+
+            auto c = lodestone::common::util::casts::static_unique_pointer_cast<chunk::InfdevChunk>(std::move(*res));
             if (c != nullptr) {
                 zone->addChunk(std::move(c));
             } else {
@@ -74,8 +78,8 @@ namespace lodestone::minecraft::java::infdev::zone {
         return zone;
     }
 
-    void InfdevZoneIo::write(level::Level *c,
-                             const common::conversion::io::options::OptionPresets::CommonChunkWriteOptions &options)
+    lodestone::common::safety::Status<> InfdevZoneIo::write(level::Level *c,
+                             const CommonChunkWriteOptions &options)
     const {
         bio::stream::BinaryOutputStream bos(options.output);
         const level::types::Vec2i zoneCoordinates = options.coords;
@@ -84,7 +88,7 @@ namespace lodestone::minecraft::java::infdev::zone {
         bos.writeBE<uint32_t>(EXPECTED_MAGIC);
         bos.writeBE<uint16_t>(EXPECTED_VERSION);
 
-        const int idx = bos.getOffset();
+        const int idx = bos.position();
 
         // Write chunk data
         auto *chunkIo = this->getAsByRelation<const InfdevChunkIO, &conversion::identifiers::CHUNK_IO>();
@@ -106,11 +110,11 @@ namespace lodestone::minecraft::java::infdev::zone {
 
                     const uint64_t writePos = InfdevZone::getSlotOffset(slots[slotIdx]);
                     bos.seek(writePos);
-                    chunkIo->write(ch, common::conversion::io::options::OptionPresets::CommonChunkWriteOptions{
+                    chunkIo->write(ch, CommonChunkWriteOptions{
                                        common::conversion::io::options::ChunkOptions{
                                            {cx, cz}
                                        },
-                                       common::conversion::io::options::OptionPresets::CommonWriteOptions{
+                                       CommonWriteOptions{
                                            conversion::io::options::fs::file::FileWriterOptions{
                                                bos.getStream(),
                                            },

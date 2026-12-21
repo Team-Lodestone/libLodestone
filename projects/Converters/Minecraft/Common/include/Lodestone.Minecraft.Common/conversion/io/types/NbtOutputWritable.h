@@ -8,7 +8,7 @@
 
 namespace lodestone::minecraft::common::conversion::io::types {
     template <typename W, typename WO>
-    class NbtOutputWritable : public lodestone::conversion::io::types::Writable<W, const options::OptionPresets::NbtOutputWriteOptions<WO>> {
+    class NbtOutputWritable : public lodestone::conversion::io::types::Writable<W, const options::presets::NbtOutputWriteOptions<WO>> {
     };
 }
 

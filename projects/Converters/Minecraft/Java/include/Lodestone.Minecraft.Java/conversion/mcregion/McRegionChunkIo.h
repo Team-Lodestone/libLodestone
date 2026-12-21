@@ -8,15 +8,18 @@
 
 #include <libnbt++/tag_compound.h>
 
+#include "Lodestone.Minecraft.Java/Identifiers.h"
+#include "Lodestone.Minecraft.Java/Version.h"
 #include <Lodestone.Conversion/registry/Registries.h>
 #include <Lodestone.Minecraft.Common/conversion/io/ObjectIOs.h>
 #include <Lodestone.Minecraft.Common/conversion/io/options/OptionPresets.h>
-#include "Lodestone.Minecraft.Java/Identifiers.h"
 
 namespace lodestone::minecraft::java::mcregion::chunk {
+    using namespace common::conversion::io::options::presets;
+
     class McRegionNbtChunkIO;
 
-    class McRegionChunkIO : public conversion::io::ChunkIO<&identifiers::MCREGION_CHUNK_IO, const common::conversion::io::options::OptionPresets::CommonReadOptions, const common::conversion::io::options::OptionPresets::CommonChunkWriteOptions>,
+    class McRegionChunkIO : public conversion::io::ChunkIO<&identifiers::MCREGION_CHUNK_IO, const CommonReadOptions, const CommonChunkWriteOptions>,
     public conversion::registry::RegistryIdentifierRelations<
         conversion::registry::RegistryIdentifierRelation<&identifiers::NBT_CHUNK_IO, const McRegionNbtChunkIO, &identifiers::MCREGION_NBT_CHUNK_IO, conversion::registry::ChunkIORegistry>
     > {
@@ -25,17 +28,17 @@ namespace lodestone::minecraft::java::mcregion::chunk {
         static constexpr int CHUNK_DEPTH = 16;
         static constexpr int CHUNK_HEIGHT = 128;
 
-        std::unique_ptr<level::chunk::Chunk> read(const common::conversion::io::options::OptionPresets::CommonReadOptions &options) const override;
-        void write(level::chunk::Chunk *c, const common::conversion::io::options::OptionPresets::CommonChunkWriteOptions &options) const override;
+        lodestone::common::safety::Result<std::unique_ptr<level::chunk::Chunk>> read(const ReadOptions &options) const override;
+        lodestone::common::safety::Status<> write(level::chunk::Chunk *c, const WriteOptions &options) const override;
     };
 
-    class McRegionNbtChunkIO : public common::conversion::io::NbtChunkIO<&identifiers::MCREGION_NBT_CHUNK_IO, const common::conversion::io::options::OptionPresets::CommonNbtReadOptions, const common::conversion::io::options::OptionPresets::CommonChunkOptions>,
+    class McRegionNbtChunkIO : public common::conversion::io::NbtChunkIO<&identifiers::MCREGION_NBT_CHUNK_IO, const CommonNbtReadOptions, const CommonChunkOptions>,
     public conversion::registry::RegistryIdentifierRelations<
         conversion::registry::RegistryIdentifierRelation<&conversion::identifiers::CHUNK_IO, const McRegionChunkIO, &identifiers::MCREGION_CHUNK_IO, conversion::registry::ChunkIORegistry>
     > {
     public:
-        std::unique_ptr<level::chunk::Chunk> read(const common::conversion::io::options::OptionPresets::CommonNbtReadOptions &options) const override;
-        void write(level::chunk::Chunk *c, const common::conversion::io::options::OptionPresets::NbtOutputWriteOptions<const common::conversion::io::options::OptionPresets::CommonChunkOptions> &options) const override;
+        lodestone::common::safety::Result<std::unique_ptr<level::chunk::Chunk>> read(const ReadOptions &options) const override;
+        lodestone::common::safety::Status<> write(level::chunk::Chunk *c, const WriteOptions &options) const override;
     };
 } // namespace lodestone::minecraft::java::mcregion::chunk
 

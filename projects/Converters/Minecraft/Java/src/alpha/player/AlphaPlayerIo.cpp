@@ -14,8 +14,8 @@
 #include "Lodestone.Minecraft.Java/mcregion/McRegionPlayer.h"
 
 namespace lodestone::minecraft::java::alpha::player {
-    std::unique_ptr<level::entity::Player>
-    AlphaNbtPlayerIO::read(const common::conversion::io::options::OptionPresets::CommonNbtFilesystemReadOptions &options) const {
+    lodestone::common::safety::Result<std::unique_ptr<level::entity::Player>>
+    AlphaNbtPlayerIO::read(const CommonNbtFilesystemReadOptions &options) const {
         std::unique_ptr<AlphaPlayer> p =
             std::make_unique<AlphaPlayer>(options.path.stem().string());
 
@@ -50,10 +50,10 @@ namespace lodestone::minecraft::java::alpha::player {
 
         // TODO inventory
 
-        return p;
+        return std::move(p);
     }
 
-    void AlphaNbtPlayerIO::write(level::entity::Player *plr,const common::conversion::io::options::OptionPresets::NbtOutputWriteOptions<const conversion::io::options::versioned::VersionedOptions> &options) const {
+    lodestone::common::safety::Status<> AlphaNbtPlayerIO::write(level::entity::Player *plr,const NbtOutputWriteOptions<const conversion::io::options::versioned::VersionedOptions> &options) const {
         const level::types::Vec3d &pos =
             plr->position;
         options.output["Pos"] = nbt::tag_list({pos.x, pos.y, pos.z});
@@ -121,16 +121,15 @@ namespace lodestone::minecraft::java::alpha::player {
         options.output["OnGround"] = plr->isOnGround();
     }
 
-    std::unique_ptr<level::entity::Player>
-    AlphaPlayerIO::read(const common::conversion::io::options::OptionPresets::CommonPlayerReadOptions &options) const {
+    lodestone::common::safety::Result<std::unique_ptr<level::entity::Player>>
+    AlphaPlayerIO::read(const CommonPlayerReadOptions &options) const {
         auto streamReader = nbt::io::stream_reader(options.input, endian::big);
 
         auto [key, value] = streamReader.read_compound();
 
         const AlphaNbtPlayerIO *io = this->getAsByRelation<const AlphaNbtPlayerIO, &identifiers::NBT_PLAYER_IO>();
-        return io->read(common::conversion::io::options::OptionPresets::CommonNbtFilesystemReadOptions {
-            common::conversion::io::options::OptionPresets::CommonNbtReadOptions {
-                common::conversion::io::options::NbtReaderOptions {
+        return io->read(CommonNbtFilesystemReadOptions {
+            CommonNbtReadOptions {common::conversion::io::options::NbtReaderOptions {
                     *value
                 },
                 conversion::io::options::versioned::VersionedOptions {
@@ -143,11 +142,11 @@ namespace lodestone::minecraft::java::alpha::player {
         });
     }
 
-    void AlphaPlayerIO::write(level::entity::Player *p, const common::conversion::io::options::OptionPresets::CommonWriteOptions &options) const {
+    lodestone::common::safety::Status<> AlphaPlayerIO::write(level::entity::Player *p, const CommonWriteOptions &options) const {
         nbt::io::stream_writer w = nbt::io::stream_writer(options.output, endian::big);
 
         const AlphaNbtPlayerIO *io = this->getAsByRelation<const AlphaNbtPlayerIO, &identifiers::NBT_PLAYER_IO>();
-        io->writeToNbtStreamWriter(p, "", w, conversion::io::options::versioned::VersionedOptions {
+        return io->writeToNbtStreamWriter(p, "", w, conversion::io::options::versioned::VersionedOptions {
             options.version
         });
     }

@@ -21,8 +21,8 @@
 namespace lodestone::minecraft::java::anvil::jungle::region {
     // The format is the same as the McRegion one since they never actually
     // changed the container format
-    std::unique_ptr<common::region::Region>
-    JungleAnvilRegionIO::read(const common::conversion::io::options::OptionPresets::CommonChunkReadOptions &options) const {
+    lodestone::common::safety::Result<std::unique_ptr<common::region::Region>>
+    JungleAnvilRegionIO::read(const CommonChunkReadOptions &options) const {
         bio::stream::BinaryInputStream bis(options.input);
 
         auto chunkIo = this->getAsByRelation<const chunk::JungleAnvilChunkIO, &lodestone::conversion::identifiers::CHUNK_IO>();
@@ -33,11 +33,11 @@ namespace lodestone::minecraft::java::anvil::jungle::region {
         std::vector<common::region::RegionChunkIndice> locations;
         locations.reserve(CHUNK_COUNT);
 
-        uint8_t *locs = new uint8_t[CHUNK_COUNT * 4];
-        bis.readInto(locs, CHUNK_COUNT * 4);
+        bio::container::FixedArray<uint8_t> locs = bio::container::FixedArray<uint8_t>(CHUNK_COUNT * 4);
+        bis.readInto(locs.startPtr(), CHUNK_COUNT * 4);
 
-        uint8_t *timestamps = new uint8_t[CHUNK_COUNT * 4];
-        bis.readInto(timestamps, CHUNK_COUNT * 4);
+        bio::container::FixedArray<uint8_t> timestamps = bio::container::FixedArray<uint8_t>(CHUNK_COUNT * 4);
+        bis.readInto(timestamps.startPtr(), CHUNK_COUNT * 4);
 
         bio::buffer::BinaryBuffer locBuf(locs);
         bio::buffer::BinaryBuffer timeBuf(timestamps);
@@ -51,9 +51,6 @@ namespace lodestone::minecraft::java::anvil::jungle::region {
             if (sz != 0 && offset != 0)
                 locations.push_back({offset, sz, timestamp});
         }
-
-        delete[] timestamps;
-        delete[] locs;
 
         for (const auto loc : locations) {
             bis.seek(loc.offset * SECTOR_SIZE);
@@ -69,15 +66,20 @@ namespace lodestone::minecraft::java::anvil::jungle::region {
             case common::region::GZIP:
             case common::region::ZLIB: {
                 zlib::izlibstream strm(bis.getStream());
-                std::unique_ptr<chunk::JungleAnvilChunk> c = CAST_UNIQUE_PTR(
-                    chunk::JungleAnvilChunk, chunkIo->read(common::conversion::io::options::OptionPresets::CommonReadOptions {
+
+                auto res = chunkIo->read(CommonReadOptions {
                         lodestone::conversion::io::options::fs::file::FileReaderOptions {
                             strm
                         },
                         conversion::io::options::versioned::VersionedOptions {
                             options.version
                         }
-                    }));
+                    });
+                if (!res)
+                    continue;
+
+                std::unique_ptr<chunk::JungleAnvilChunk> c = lodestone::common::util::casts::static_unique_pointer_cast<
+                    chunk::JungleAnvilChunk>(std::move(*res));
 
                 region->addChunk(std::move(c));
 
@@ -98,7 +100,7 @@ namespace lodestone::minecraft::java::anvil::jungle::region {
         return region;
     }
 
-    void JungleAnvilRegionIO::write(lodestone::level::Level *c, const common::conversion::io::options::OptionPresets::CommonChunkWriteOptions &options) const {
+    lodestone::common::safety::Status<> JungleAnvilRegionIO::write(lodestone::level::Level *c, const CommonChunkWriteOptions &options) const {
         bio::stream::BinaryOutputStream bos(options.output);
 
         auto *chunkIo = this->getAsByRelation<const chunk::JungleAnvilChunkIO, &lodestone::conversion::identifiers::CHUNK_IO>();
@@ -122,18 +124,18 @@ namespace lodestone::minecraft::java::anvil::jungle::region {
                     continue;
 
                 // get the position BEFORE we write the chunk
-                const size_t s = bos.getOffset();
+                const size_t s = bos.position();
 
                 bos.writeLE<int32_t>(0);             // size (temp)
                 bos.writeByte(common::region::ZLIB); // compression
 
                 // create z stream
                 zlib::ozlibstream zs(bos.getStream());
-                chunkIo->write(ch, common::conversion::io::options::OptionPresets::CommonChunkWriteOptions {
+                chunkIo->write(ch, CommonChunkWriteOptions {
                                    common::conversion::io::options::ChunkOptions {
                                            {cx, cz}
                                    },
-                                    common::conversion::io::options::OptionPresets::CommonWriteOptions {
+                                    CommonWriteOptions {
                                         conversion::io::options::fs::file::FileWriterOptions {
                                             zs
                                         },
@@ -145,7 +147,7 @@ namespace lodestone::minecraft::java::anvil::jungle::region {
                 zs.close();
 
                 // get it after, and get total bytes written
-                const size_t se = bos.getOffset();
+                const size_t se = bos.position();
                 const size_t sz = se - s;
 
                 // and then we calculate some sector shit,
@@ -156,7 +158,7 @@ namespace lodestone::minecraft::java::anvil::jungle::region {
                 bos.fill(0, sc * SECTOR_SIZE - sz);
 
                 // get last position (needed to continue writing)
-                const size_t sa = bos.getOffset();
+                const size_t sa = bos.position();
 
                 // write compressed size
                 bos.seek(s);

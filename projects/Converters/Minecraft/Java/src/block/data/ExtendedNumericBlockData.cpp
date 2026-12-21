@@ -2,6 +2,7 @@
 // Created by DexrnZacAttack on 11/23/25 using zPc-i2.
 //
 #include "Lodestone.Minecraft.Java/block/data/ExtendedNumericBlockData.h"
+#include "Lodestone.Minecraft.Java/Identifiers.h"
 
 namespace lodestone::minecraft::java::block::data {
     const void *ExtendedNumericBlockData::getIdPtr() const { return &m_id; }

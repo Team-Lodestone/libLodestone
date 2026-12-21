@@ -20,18 +20,25 @@
 #include <filesystem>
 
 namespace lodestone::minecraft::java::mcregion::world {
+    using namespace common::conversion::io::options::presets;
+    using namespace conversion::io::options;
+    using namespace lodestone::common::safety;
+    using namespace conversion::registry;
+
     class McRegionWorldIo
-        : public conversion::io::WorldIO<&identifiers::MCREGION_WORLD_IO, const common::conversion::io::options::OptionPresets::CommonFilesystemOptions, const common::conversion::io::options::OptionPresets::CommonFilesystemOptions>,
-    public conversion::registry::RegistryIdentifierRelations< // allows us to do getByRelation<&identifiers::NBT_CHUNK_IO>() to get McRegionNbtChunkIO
-        conversion::registry::RegistryIdentifierRelation<&identifiers::NBT_PLAYER_IO, const player::McRegionNbtPlayerIO, &identifiers::MCREGION_NBT_PLAYER_IO, conversion::registry::PlayerIORegistry>, // TODO we don't have a jungle anvil player type yet
-        conversion::registry::RegistryIdentifierRelation<&identifiers::NBT_CHUNK_IO, const chunk::McRegionNbtChunkIO, &identifiers::MCREGION_NBT_CHUNK_IO, conversion::registry::ChunkIORegistry>,
-        conversion::registry::RegistryIdentifierRelation<&lodestone::conversion::identifiers::CHUNK_IO, const chunk::McRegionChunkIO, &identifiers::MCREGION_CHUNK_IO, conversion::registry::ChunkIORegistry>,
-        conversion::registry::RegistryIdentifierRelation<&lodestone::minecraft::common::identifiers::io::REGION_IO, const region::McRegionRegionIO, &identifiers::MCREGION_REGION_IO, conversion::registry::RegionIORegistry>
+        : public conversion::io::WorldIO<&identifiers::MCREGION_WORLD_IO, const CommonFilesystemOptions, const CommonFilesystemOptions>,
+    public RegistryIdentifierRelations< // allows us to do getByRelation<&identifiers::NBT_CHUNK_IO>() to get McRegionNbtChunkIO
+        RegistryIdentifierRelation<&identifiers::NBT_PLAYER_IO, const player::McRegionNbtPlayerIO, &identifiers::MCREGION_NBT_PLAYER_IO, PlayerIORegistry>, // TODO we don't have a jungle anvil player type yet
+        RegistryIdentifierRelation<&identifiers::NBT_CHUNK_IO, const chunk::McRegionNbtChunkIO, &identifiers::MCREGION_NBT_CHUNK_IO, ChunkIORegistry>,
+        RegistryIdentifierRelation<&conversion::identifiers::CHUNK_IO, const chunk::McRegionChunkIO, &identifiers::MCREGION_CHUNK_IO, ChunkIORegistry>,
+        RegistryIdentifierRelation<&common::identifiers::io::REGION_IO, const region::McRegionRegionIO, &identifiers::MCREGION_REGION_IO, RegionIORegistry>
     > {
       public:
-        std::unique_ptr<lodestone::level::world::World>
-        read(const common::conversion::io::options::OptionPresets::CommonFilesystemOptions &options) const override;
-        void write(lodestone::level::world::World *w, const common::conversion::io::options::OptionPresets::CommonFilesystemOptions &options) const override;
+        using ReadOptions = CommonFilesystemOptions;
+        using WriteOptions = CommonFilesystemOptions;
+
+        Result<std::unique_ptr<level::world::World>> read(const ReadOptions &options) const override;
+        Status<> write(level::world::World *w, const WriteOptions &options) const override;
     };
 } // namespace lodestone::minecraft::java::mcregion::world
 

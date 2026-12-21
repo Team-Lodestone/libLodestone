@@ -18,26 +18,30 @@ namespace lodestone::common::registry {
 
       public:
         constexpr Identifier(const char *_namespace, const char *path) noexcept
-            : m_namespace(_namespace), m_path(path) {};
+            : m_namespace(_namespace), m_path(path) {}
 
-        constexpr const char *getPath() const noexcept { return m_path; }
+        constexpr std::string_view getPath() const noexcept { return m_path; }
 
-        constexpr std::string_view getPathView() const noexcept { return m_path; }
+        constexpr std::string_view getNamespace() const noexcept { return m_namespace; }
 
-        constexpr const char *getNamespace() const noexcept { return m_namespace; }
+        constexpr std::string getString() const {
+            const std::string_view ns = getNamespace();
+            const std::string_view path = getPath();
 
-        constexpr std::string_view getNamespaceView() const noexcept { return m_namespace; }
+            std::string res;
+            res.reserve(ns.size() + 1 + path.size());
 
-        constexpr std::string getString() const noexcept {
-            return std::string(m_namespace) + ":" + m_path;
+            res.append(ns);
+            res.push_back(':');
+            res.append(path);
+            return res;
         }
 
         constexpr std::string toString() const override { return getString(); };
 
-        constexpr bool operator==(const Identifier &rhs) const noexcept {
-            return util::Util::strcmpConstexpr(this->m_path, rhs.m_path) &&
-                   util::Util::strcmpConstexpr(this->m_namespace,
-                                               rhs.m_namespace);
+        constexpr bool operator==(const Identifier& rhs) const noexcept {
+            return std::string_view{m_path} == rhs.m_path &&
+                   std::string_view{m_namespace} == rhs.m_namespace;
         }
 
         constexpr operator std::string() const noexcept {
@@ -45,24 +49,28 @@ namespace lodestone::common::registry {
         }
 
         constexpr friend std::ostream &
-        operator<<(std::ostream &os, const Identifier &s) noexcept {
+        operator<<(std::ostream &os, const Identifier &s) {
             os << s.getString();
             return os;
         }
 
       private:
-        const char *m_namespace;
-        const char *m_path;
+        std::string_view m_namespace;
+        std::string_view m_path;
     };
 } // namespace lodestone::common::registry
 
 template <>
 struct std::formatter<lodestone::common::registry::Identifier>
     : formatter<string> {
-    std::format_context::iterator
+    static std::format_context::iterator
     format(const lodestone::common::registry::Identifier &s,
-           format_context &c) const {
-        return formatter<string>::format(s.getString(), c);
+           format_context &c) {
+        return std::format_to(
+            c.out(),
+            "{}:{}",
+            s.getNamespace(),
+            s.getPath());
     }
 };
 

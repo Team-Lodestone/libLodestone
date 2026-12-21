@@ -13,8 +13,6 @@
 #include "Lodestone.Level/item/block/BlockItem.h"
 
 namespace lodestone::level::block {
-    class BlockState;
-
     class Block : public common::string::StringSerializable {
       public:
         constexpr Block(const common::registry::Identifier *id,

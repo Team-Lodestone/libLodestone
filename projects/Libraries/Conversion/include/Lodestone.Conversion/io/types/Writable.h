@@ -8,9 +8,11 @@ namespace lodestone::conversion::io::types {
     template <typename W, typename WO = void, typename WR = void>
     class Writable {
     public:
+        using WriteOptions = WO;
+
         virtual ~Writable() = default;
 
-        virtual WR write(W obj, WO& options) const = 0;
+        virtual lodestone::common::safety::Result<WR> write(W obj, WO& options) const = 0;
     };
 }
 

@@ -7,11 +7,11 @@
 #include "Lodestone.Minecraft.Java/Version.h"
 #include <Lodestone.Minecraft.Common/block/Blocks.h>
 
-#include <Lodestone.Minecraft.Common/block/data/NumericBlockData.h>
+#include "Lodestone.Minecraft.Java/block/data/NumericBlockData.h"
 #include <Lodestone.Minecraft.Common/registrar/BlockRuleRegistrar.h>
 
 template <>
-class LODESTONE_INSTANTIATE_BLOCKREGISTRAR(lodestone::minecraft::common::block::data::NumericBlockData, lodestone::minecraft::java::AlphaStage, lodestone::minecraft::java::JavaBlockConversionPipeline) {
+class LODESTONE_INSTANTIATE_BLOCKREGISTRAR(lodestone::minecraft::java::block::data::NumericBlockData, lodestone::minecraft::java::AlphaStage, lodestone::minecraft::java::JavaBlockConversionPipeline) {
   public:
     static void doRegisterAll(java::JavaBlockConversionPipeline &pipeline) {
         using Blocks = block::Blocks;
@@ -44,7 +44,7 @@ class LODESTONE_INSTANTIATE_BLOCKREGISTRAR(lodestone::minecraft::common::block::
 }; // namespace lodestone
 
 namespace lodestone::minecraft::java::registrar {
-    using AlphaBlockRuleRegistrar = common::registrar::BlockRuleRegistrar<lodestone::minecraft::common::block::data::NumericBlockData, AlphaStage, JavaBlockConversionPipeline>;
+    using AlphaBlockRuleRegistrar = common::registrar::BlockRuleRegistrar<lodestone::minecraft::java::block::data::NumericBlockData, AlphaStage, JavaBlockConversionPipeline>;
 }
 
 #endif // LODESTONE_ALPHABLOCKRULEREGISTRAR_H
