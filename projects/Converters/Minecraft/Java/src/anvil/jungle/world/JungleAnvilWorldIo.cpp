@@ -300,7 +300,7 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
                 for (int rz = bounds.min.z >> 5; rz <= bounds.max.z >> 5; rz++) {
                     std::ofstream o(r / std::format("r.{}.{}.mca", rx, rz));
 
-                    io->write(lvl.get(), CommonChunkWriteOptions {
+                    auto result = io->write(lvl.get(), CommonChunkWriteOptions {
                                   common::conversion::io::options::ChunkOptions {
                                           {rx, rz}
                                   },
@@ -313,6 +313,9 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
                                       }
                                   }
                     });
+                    if (!result) {
+                        LOG_ERROR(std::format("Failed to write region for: {}, {}", rx, rz));
+                    }
 
                     o.close();
                 }

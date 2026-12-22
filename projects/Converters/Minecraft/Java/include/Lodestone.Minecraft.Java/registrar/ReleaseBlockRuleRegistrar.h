@@ -6,15 +6,14 @@
 #define LODESTONE_RELEASEBLOCKRULEREGISTRAR_H
 #include "Lodestone.Minecraft.Java/Version.h"
 #include <Lodestone.Minecraft.Common/block/Blocks.h>
-#include <Lodestone.Minecraft.Common/pipeline/BlockPipelineRuleFactory.h>
 
 #include "Lodestone.Minecraft.Java/block/data/ExtendedNumericBlockData.h"
 #include <Lodestone.Minecraft.Common/registrar/BlockRuleRegistrar.h>
 
 template <>
-class LODESTONE_INSTANTIATE_BLOCKREGISTRAR(lodestone::minecraft::java::block::data::ExtendedNumericBlockData, lodestone::minecraft::java::ReleaseStage, lodestone::minecraft::java::JavaBlockConversionPipeline) {
+class LODESTONE_INSTANTIATE_BLOCKREGISTRAR(lodestone::minecraft::java::block::data::ExtendedNumericBlockData, lodestone::minecraft::java::ReleaseStage, lodestone::conversion::block::version::VersionedBlockIO) {
   public:
-    static void doRegisterAll(java::JavaBlockConversionPipeline &pipeline) {
+    static void doRegisterAll(lodestone::conversion::block::version::VersionedBlockIO &pipeline) {
         using Blocks = block::Blocks;
         using Range = level::types::EnumRange<java::ReleaseStage>;
         using enum java::ReleaseStage;
@@ -188,7 +187,7 @@ class LODESTONE_INSTANTIATE_BLOCKREGISTRAR(lodestone::minecraft::java::block::da
 }; // namespace lodestone
 
 namespace lodestone::minecraft::java::registrar {
-    using ReleaseBlockRuleRegistrar = common::registrar::BlockRuleRegistrar<lodestone::minecraft::java::block::data::ExtendedNumericBlockData, ReleaseStage, JavaBlockConversionPipeline>;
+    using ReleaseBlockRuleRegistrar = common::registrar::BlockRuleRegistrar<lodestone::minecraft::java::block::data::ExtendedNumericBlockData, ReleaseStage, conversion::block::version::VersionedBlockIO>;
 }
 
 #endif // LODESTONE_RELEASEBLOCKRULEREGISTRAR_H

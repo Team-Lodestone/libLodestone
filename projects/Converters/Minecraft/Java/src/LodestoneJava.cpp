@@ -5,7 +5,6 @@
 #include "Lodestone.Minecraft.Java/LodestoneJava.h"
 
 #include "Lodestone.Minecraft.Java/conversion/classic/minev2/MineV2LevelIo.h"
-#include <Lodestone.Conversion/block/data/ExtendedNumericBlockData.h>
 
 #include <Lodestone.Core/Lodestone.h>
 
@@ -26,8 +25,6 @@
 #include "Lodestone.Minecraft.Java/conversion/mcregion/McRegionPlayerIo.h"
 #include "Lodestone.Minecraft.Java/conversion/mcregion/McRegionRegionIo.h"
 #include "Lodestone.Minecraft.Java/conversion/mcregion/McRegionWorldIo.h"
-#include <Lodestone.Conversion/block/data/ClassicBlockData.h>
-#include <Lodestone.Conversion/block/data/NumericBlockData.h>
 
 #include <Lodestone.Conversion/registry/Registries.h>
 #include <Lodestone.Minecraft.Common/conversion/registry/Registries.h>
@@ -109,13 +106,13 @@ namespace lodestone::minecraft::java {
     void LodestoneJava::initBlocks() {
         common::LodestoneMinecraftCommon::initBlocks();
 
-        registrar::PreClassicBlockRuleRegistrar::doRegisterAll(m_blockPipeline);
-        registrar::ClassicBlockRuleRegistrar::doRegisterAll(m_blockPipeline);
-        registrar::IndevBlockRuleRegistrar::doRegisterAll(m_blockPipeline);
-        registrar::InfdevBlockRuleRegistrar::doRegisterAll(m_blockPipeline);
-        registrar::AlphaBlockRuleRegistrar::doRegisterAll(m_blockPipeline);
-        registrar::BetaBlockRuleRegistrar::doRegisterAll(m_blockPipeline);
-        registrar::ReleaseBlockRuleRegistrar::doRegisterAll(m_blockPipeline);
+        registrar::PreClassicBlockRuleRegistrar::doRegisterAll(m_blockIo);
+        registrar::ClassicBlockRuleRegistrar::doRegisterAll(m_blockIo);
+        registrar::IndevBlockRuleRegistrar::doRegisterAll(m_blockIo);
+        registrar::InfdevBlockRuleRegistrar::doRegisterAll(m_blockIo);
+        registrar::AlphaBlockRuleRegistrar::doRegisterAll(m_blockIo);
+        registrar::BetaBlockRuleRegistrar::doRegisterAll(m_blockIo);
+        registrar::ReleaseBlockRuleRegistrar::doRegisterAll(m_blockIo);
     }
 
     void LodestoneJava::initItems() { common::LodestoneMinecraftCommon::initItems(); }

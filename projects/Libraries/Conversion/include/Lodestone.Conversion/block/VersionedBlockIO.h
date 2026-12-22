@@ -18,6 +18,8 @@
 namespace lodestone::conversion::block::version {
     class LODESTONE_API VersionedBlockIO {
       public:
+        using Scope = uint32_t;
+
         constexpr void
         registerBlock(const uint32_t version,
                       const lodestone::common::registry::Identifier *internal,

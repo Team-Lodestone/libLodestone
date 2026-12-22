@@ -5,8 +5,8 @@
 #define LODESTONE_FLATTENEDBLOCKDATA_H
 #include <variant>
 
-#include "Lodestone.Common/registry/Identifier.h"
-#include "Lodestone.Common/safety/Safety.h"
+#include <Lodestone.Common/registry/Identifier.h>
+#include <Lodestone.Common/safety/Safety.h>
 #include "Lodestone.Minecraft.Java/Identifiers.h"
 
 #include <Lodestone.Conversion/block/data/AbstractBlockData.h>

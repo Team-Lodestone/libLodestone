@@ -5,7 +5,7 @@
 #define LODESTONE_NUMERICBLOCKDATA_H
 #include <cstdint>
 
-#include "Lodestone.Common/registry/Identifier.h"
+#include <Lodestone.Common/registry/Identifier.h>
 #include "Lodestone.Minecraft.Java/Identifiers.h"
 #include <Lodestone.Conversion/block/data/AbstractBlockData.h>
 

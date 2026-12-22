@@ -14,8 +14,9 @@
 #include <Lodestone.Minecraft.Java/conversion/mcregion/McRegionWorldIo.h>
 
 #include <Lodestone.Minecraft.Java/conversion/classic/minev1/MineV1LevelIo.h>
-#include "Lodestone.Tests/util.h"
+
 #include <Lodestone.Viewer/Visualizer.h>
+#include "Lodestone.Tests/util.h"
 
 namespace lodestone::tests::test {
     void IndevTests::registerMethods(tfw::test::ITestRegistrar &reg) {
@@ -62,8 +63,10 @@ conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraf
         if (!res)
             return util::constructResult(res);
 
-        util::Visualizer visualizer;
-        visualizer.createMap(wld);
+        if (res.has_value()) {
+            viewer::Visualizer visualizer;
+            visualizer.createMap(outputFolder, wld);
+        }
 
         return tfw::test::result::TestResult(true, wld->toString());
     }

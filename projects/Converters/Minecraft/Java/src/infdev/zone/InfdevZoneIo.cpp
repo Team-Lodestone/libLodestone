@@ -88,7 +88,7 @@ namespace lodestone::minecraft::java::infdev::zone {
         bos.writeBE<uint32_t>(EXPECTED_MAGIC);
         bos.writeBE<uint16_t>(EXPECTED_VERSION);
 
-        const int idx = bos.position();
+        const int idx = bos.getOffset();
 
         // Write chunk data
         auto *chunkIo = this->getAsByRelation<const InfdevChunkIO, &conversion::identifiers::CHUNK_IO>();
@@ -110,7 +110,7 @@ namespace lodestone::minecraft::java::infdev::zone {
 
                     const uint64_t writePos = InfdevZone::getSlotOffset(slots[slotIdx]);
                     bos.seek(writePos);
-                    chunkIo->write(ch, CommonChunkWriteOptions{
+                    auto status = chunkIo->write(ch, CommonChunkWriteOptions{
                                        common::conversion::io::options::ChunkOptions{
                                            {cx, cz}
                                        },
@@ -123,6 +123,10 @@ namespace lodestone::minecraft::java::infdev::zone {
                                            }
                                        }
                                    });
+
+                    if (!status) {
+                        LOG_ERROR(std::format("Failed to write chunk for coordinates: {}, {}", x, z));
+                    }
                 }
             }
         }
@@ -134,5 +138,7 @@ namespace lodestone::minecraft::java::infdev::zone {
         for (const int slot : slots) {
             bos.writeBE<int16_t>(slot);
         }
+
+        return {};
     }
 }

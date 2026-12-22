@@ -7,7 +7,7 @@
 
 #include <Lodestone.Conversion/block/data/AbstractBlockData.h>
 
-#include "Lodestone.Common/registry/Identifier.h"
+#include <Lodestone.Common/registry/Identifier.h>
 #include "Lodestone.Minecraft.Java/Identifiers.h"
 
 #include <cstdint>

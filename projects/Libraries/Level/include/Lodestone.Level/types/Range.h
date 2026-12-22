@@ -13,7 +13,15 @@ namespace lodestone::level::types {
     requires std::three_way_comparable<std::remove_cvref_t<T>>
     struct Range {
     private:
-        T m_start = 0, m_end = std::numeric_limits<T>::max();
+        static constexpr T openEnd() {
+            if constexpr (std::is_enum_v<T>) {
+                return static_cast<T>(std::numeric_limits<std::underlying_type_t<T>>::max());
+            } else {
+                return std::numeric_limits<T>::max();
+            }
+        }
+
+        T m_start = 0, m_end = openEnd();
     public:
 
         constexpr Range(T start, T end) : m_start(start), m_end(end) {
@@ -69,6 +77,10 @@ namespace lodestone::level::types {
 
         T end() const {
             return m_end;
+        }
+
+        constexpr bool hasEnd() const {
+            return m_end != openEnd();
         }
 
         constexpr bool contains(T value) const {

@@ -6,6 +6,7 @@
 
 #include <vector>
 #include <cstdint>
+#include <string>
 
 // NOLINTBEGIN(readability-identifier-naming)
 //shut up

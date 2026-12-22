@@ -8,15 +8,14 @@
 
 #include "Lodestone.Minecraft.Java/Version.h"
 #include <Lodestone.Minecraft.Common/block/Blocks.h>
-#include <Lodestone.Minecraft.Common/pipeline/BlockPipelineRuleFactory.h>
 
 #include "Lodestone.Minecraft.Java/block/data/ClassicBlockData.h"
 #include <Lodestone.Minecraft.Common/registrar/BlockRuleRegistrar.h>
 
 template <>
-class LODESTONE_INSTANTIATE_BLOCKREGISTRAR(lodestone::minecraft::java::block::data::ClassicBlockData, lodestone::minecraft::java::ClassicStage, lodestone::minecraft::java::JavaBlockConversionPipeline) {
+class LODESTONE_INSTANTIATE_BLOCKREGISTRAR(lodestone::minecraft::java::block::data::ClassicBlockData, lodestone::minecraft::java::ClassicStage, lodestone::conversion::block::version::VersionedBlockIO) {
   public:
-    static void doRegisterAll(java::JavaBlockConversionPipeline &pipeline) {
+    static void doRegisterAll(lodestone::conversion::block::version::VersionedBlockIO &pipeline) {
         using Blocks = block::Blocks;
         using Range = level::types::EnumRange<java::ClassicStage>;
         using enum java::ClassicStage;
@@ -81,7 +80,7 @@ class LODESTONE_INSTANTIATE_BLOCKREGISTRAR(lodestone::minecraft::java::block::da
 }; // namespace lodestone
 
 namespace lodestone::minecraft::java::registrar {
-    using ClassicBlockRuleRegistrar = common::registrar::BlockRuleRegistrar<lodestone::minecraft::java::block::data::ClassicBlockData, ClassicStage, JavaBlockConversionPipeline>;
+    using ClassicBlockRuleRegistrar = common::registrar::BlockRuleRegistrar<lodestone::minecraft::java::block::data::ClassicBlockData, ClassicStage, conversion::block::version::VersionedBlockIO>;
 }
 
 #endif // LODESTONE_CLASSICBLOCKRULEREGISTRAR_H

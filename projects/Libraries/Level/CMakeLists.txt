@@ -81,6 +81,8 @@ set(FILES
         include/Lodestone.Level/coords/ChunkCoordinates.h
         src/coords/SectionCoordinates.cpp
         include/Lodestone.Level/coords/SectionCoordinates.h
+
+        include/Lodestone.Level/types/Range.h
 )
 
 # if (CMAKE_BUILD_TYPE STREQUAL "Debug")

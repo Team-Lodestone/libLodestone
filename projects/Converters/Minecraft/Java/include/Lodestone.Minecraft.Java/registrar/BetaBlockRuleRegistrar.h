@@ -6,15 +6,16 @@
 #define LODESTONE_BETABLOCKRULEREGISTRAR_H
 #include "Lodestone.Minecraft.Java/Version.h"
 #include <Lodestone.Minecraft.Common/block/Blocks.h>
-#include <Lodestone.Minecraft.Common/pipeline/BlockPipelineRuleFactory.h>
 
 #include "Lodestone.Minecraft.Java/block/data/NumericBlockData.h"
 #include <Lodestone.Minecraft.Common/registrar/BlockRuleRegistrar.h>
 
+#include <Lodestone.Level/types/Range.h>
+
 template <>
-class LODESTONE_INSTANTIATE_BLOCKREGISTRAR(lodestone::minecraft::java::block::data::NumericBlockData, lodestone::minecraft::java::BetaStage, lodestone::minecraft::java::JavaBlockConversionPipeline) {
+class LODESTONE_INSTANTIATE_BLOCKREGISTRAR(lodestone::minecraft::java::block::data::NumericBlockData, lodestone::minecraft::java::BetaStage, lodestone::conversion::block::version::VersionedBlockIO) {
   public:
-    static void doRegisterAll(java::JavaBlockConversionPipeline &pipeline) {
+    static void doRegisterAll(lodestone::conversion::block::version::VersionedBlockIO &pipeline) {
         using Blocks = block::Blocks;
         using Range = level::types::EnumRange<java::BetaStage>;
         using enum java::BetaStage;
@@ -109,7 +110,7 @@ class LODESTONE_INSTANTIATE_BLOCKREGISTRAR(lodestone::minecraft::java::block::da
 }; // namespace lodestone
 
 namespace lodestone::minecraft::java::registrar {
-    using BetaBlockRuleRegistrar = common::registrar::BlockRuleRegistrar<lodestone::minecraft::java::block::data::NumericBlockData, BetaStage, JavaBlockConversionPipeline>;
+    using BetaBlockRuleRegistrar = common::registrar::BlockRuleRegistrar<lodestone::minecraft::java::block::data::NumericBlockData, BetaStage, conversion::block::version::VersionedBlockIO>;
 }
 
 #endif // LODESTONE_BETABLOCKRULEREGISTRAR_H
