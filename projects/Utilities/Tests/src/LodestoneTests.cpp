@@ -2,6 +2,9 @@
 // Created by DexrnZacAttack on 10/14/25 using zPc-i2.
 //
 
+#include <TestFramework/ui/headless/HeadlessUserInterface.h>
+#include <TestFramework/ui/tui/TerminalUserInterface.h>
+
 #include <Lodestone.Common/util/Logging.h>
 
 #include <BinaryIO/Exports.h>
@@ -33,7 +36,11 @@ int main(const int argc, char **argv) {
     std::filesystem::create_directories(lodestone::tests::util::INPUT_FOLDER);
     std::filesystem::create_directories(lodestone::tests::util::OUTPUT_FOLDER);
 
-    const auto tfw = tfw::TestFramework::initFromArgs(argc, argv);
+    tfw::ui::util::UserInterfaceRegistry registry;
+    registry.addDefault<tfw::ui::headless::HeadlessUserInterface>();
+    registry.add<tfw::ui::tui::TerminalUserInterface>();
+
+    const auto tfw = tfw::TestFramework::initFromArgs(argc, argv, registry);
     auto &mgr = tfw->testManager();
 
     mgr.addSuite<lodestone::tests::tests::ConversionTests>();

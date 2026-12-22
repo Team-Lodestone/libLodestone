@@ -56,7 +56,7 @@ if (NOT TARGET tfw)
     FetchContent_Declare(
             tfw
             GIT_REPOSITORY https://codeberg.org/Dexrn/tfw.git
-            GIT_TAG 78073f4e65173298da938f25693b75ff735132d0 #test suite beta
+            GIT_TAG cfd33c2c8e3a294c666fa6fd8b31c919dd8822b3 #test suite beta
             GIT_SHALLOW TRUE
     )
     FetchContent_MakeAvailable(tfw)
@@ -116,8 +116,8 @@ target_include_directories(Lodestone.Tests
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 )
 
-target_link_libraries(Lodestone.Tests PRIVATE Lodestone.Level nbt++ bio-cpp20 tfw)
-target_link_libraries(Lodestone.Tests PRIVATE Lodestone.Minecraft.Java Lodestone.Conversion Lodestone.Viewer)
+target_link_libraries(Lodestone.Tests PRIVATE Lodestone.Level nbt++ bio-cpp20 tfw tfw::ui::headless tfw::ui::tui)
+target_link_libraries(Lodestone.Tests PRIVATE Lodestone.Minecraft.Java Lodestone.Conversion)
 
 get_filename_component(INPUT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/TestResources/input" ABSOLUTE)
 get_filename_component(OUTPUT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/TestResources/output" ABSOLUTE)
