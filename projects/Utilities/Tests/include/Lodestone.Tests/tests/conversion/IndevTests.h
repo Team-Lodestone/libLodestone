@@ -4,6 +4,8 @@
 
 #ifndef LODESTONE_INDEVTESTS_H
 #define LODESTONE_INDEVTESTS_H
+#include "Lodestone.Tests/util.h"
+
 #include <TestFramework/TestFramework.h>
 
 namespace lodestone::tests::test {
@@ -11,9 +13,8 @@ namespace lodestone::tests::test {
     public:
         void registerMethods(tfw::test::ITestRegistrar &reg) override;
 
-        static tfw::test::result::TestResult readHugeFloatingWorld(tfw::test::logging::loggers::ITestLogger &logger);
-
-        static tfw::test::result::TestResult writeClassicWorldZero(tfw::test::logging::loggers::ITestLogger &logger);
+        DEFINE_STATIC_TEST_FUNC(readHugeFloatingWorld);
+        DEFINE_STATIC_TEST_FUNC(writeClassicWorldZero);
     };
 } // lodestone::tests::test
 

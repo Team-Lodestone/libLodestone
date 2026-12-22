@@ -48,7 +48,8 @@ namespace lodestone::tests::util {
 #define OPEN_WRITE_FILE_STREAM(path) _OPEN_WRITE_FILE_STREAM(path, out)
 #define WRITE_FILE(path, data, size) _WRITE_FILE(path, data, size, out)
 
-#define DEFINE_TEST_FUNC(name, ...) tfw::test::result::TestResult name(tfw::test::logging::loggers::ITestLogger &logger __VA_OPT__(,) __VA_ARGS__)
+    //inline so to not compile unused tests into the final exec
+#define DEFINE_TEST_FUNC(name, ...) inline tfw::test::result::TestResult name(tfw::test::logging::loggers::ITestLogger &logger __VA_OPT__(,) __VA_ARGS__)
 #define DEFINE_STATIC_TEST_FUNC(name, ...) static DEFINE_TEST_FUNC(name, __VA_ARGS__)
 
     const std::filesystem::path INPUT_FOLDER =

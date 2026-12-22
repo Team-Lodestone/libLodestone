@@ -16,7 +16,7 @@
 
 namespace lodestone::tests::test {
     void PreClassicTests::registerMethods(tfw::test::ITestRegistrar &reg) {
-        reg.addTest<READ_PRECLASSIC_WORLD_ZERO>("Read Preclassic World (Zero)", readPreclassicWorldZero);
+        reg.addTest<READ_PRECLASSIC_WORLD_ZERO, readPreclassicWorldZero>("Read Preclassic World (Zero)");
     }
 
     tfw::test::result::TestResult PreClassicTests::readPreclassicWorldZero(tfw::test::logging::loggers::ITestLogger &logger) {

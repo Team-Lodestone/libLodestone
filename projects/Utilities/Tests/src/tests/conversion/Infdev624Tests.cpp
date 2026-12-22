@@ -24,8 +24,8 @@
 namespace lodestone::tests::test {
     void Infdev624Tests::registerMethods(tfw::test::ITestRegistrar &reg) {
 
-        reg.addTest<READ_INFDEV_624_WORLD4>("Read Infdev 624 World4 (Zero)", readWorld4);
-        reg.addTest<WRITE_INFDEV_624_SUPERFLAT_WORLD_ZERO>("Write Infdev 624 Superflat World (Zero)", writeSuperflatWorldZero);
+        reg.addTest<READ_INFDEV_624_WORLD4, readWorld4>("Read Infdev 624 World4 (Zero)");
+        reg.addTest<WRITE_INFDEV_624_SUPERFLAT_WORLD_ZERO, writeSuperflatWorldZero>("Write Infdev 624 Superflat World (Zero)");
     }
 
     tfw::test::result::TestResult Infdev624Tests::readWorld4(tfw::test::logging::loggers::ITestLogger &logger) {

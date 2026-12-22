@@ -17,8 +17,8 @@
 
 namespace lodestone::tests::test {
     void AlphaTests::registerMethods(tfw::test::ITestRegistrar &reg) {
-        reg.addTest<READ_SNOW_WORLD_ZERO>("Read Snow World (Zero)", readSnowWorldZero);
-        reg.addTest<READ_NETHER_WORLD_ZERO>("Read Nether World (Zero)", readNetherWorldZero);
+        reg.addTest<READ_SNOW_WORLD_ZERO, readSnowWorldZero>("Read Snow World (Zero)");
+        reg.addTest<READ_NETHER_WORLD_ZERO, readNetherWorldZero>("Read Nether World (Zero)");
     }
 
     tfw::test::result::TestResult AlphaTests::readSnowWorldZero(tfw::test::logging::loggers::ITestLogger &logger) {

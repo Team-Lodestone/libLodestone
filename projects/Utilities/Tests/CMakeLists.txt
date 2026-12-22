@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION VERSION 3.30)
 project(Lodestone.Tests)
 
+include(${CMAKE_CURRENT_SOURCE_DIR}/../../../scripts/cmake/tests.cmake)
+
 set(CMAKE_CXX_STANDARD 23)
 
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
@@ -129,47 +131,46 @@ target_compile_definitions(Lodestone.Tests PRIVATE
 target_compile_definitions(Lodestone.Tests PRIVATE
         ALLOW_THROW=true)
 
-# ENABLE TEST GROUPS HERE
-target_compile_definitions(Lodestone.Tests PRIVATE
-        RUN_PRECLASSIC_TESTS=true
-        RUN_CLASSIC_TESTS=true
-        RUN_INDEV_TESTS=true
-        RUN_INFDEV_TESTS=true
-        RUN_INFDEV624_TESTS=true
-        RUN_ALPHA_TESTS=true
-        RUN_BETA_TESTS=true
-        RUN_RELEASE_TESTS=true
+#TEST DEFINITIONS HERE
+addTestSuite(Lodestone.Tests RUN_PRECLASSIC_TESTS
+        READ_PRECLASSIC_WORLD_ZERO=false
 )
 
-# ENABLE INDIVIDUAL TESTS HERE
-target_compile_definitions(Lodestone.Tests PRIVATE
-        # Preclassic tests
-        READ_PRECLASSIC_WORLD_ZERO=false
-
-        # Classic tests
+addTestSuite(Lodestone.Tests RUN_CLASSIC_TESTS
         READ_CLASSIC_WORLD_ZERO=false
         READ_CLASSIC_WORLD_MCA=false
+)
 
-        # Indev tests
+addTestSuite(Lodestone.Tests RUN_INDEV_TESTS
         READ_INDEV_HUGE_FLOATING=false
         WRITE_CLASSIC_WORLD_ZERO=false
+)
 
-        # Infdev 624 tests
+addTestSuite(Lodestone.Tests RUN_INFDEV624_TESTS
         READ_INFDEV_624_WORLD4=false
         WRITE_INFDEV_624_SUPERFLAT_WORLD_ZERO=false
+)
 
-        # Infdev/Alpha tests
+addTestSuite(Lodestone.Tests RUN_INFDEV_TESTS
         READ_SNOW_WORLD_ZERO=false
         READ_NETHER_WORLD_ZERO=false
+)
 
-        # Beta tests
+addTestSuite(Lodestone.Tests RUN_ALPHA_TESTS
+        READ_SNOW_WORLD_ZERO=false
+        READ_NETHER_WORLD_ZERO=false
+)
+
+addTestSuite(Lodestone.Tests RUN_BETA_TESTS
         READ_BETA_SERVER_WORLD=false
         WRITE_BETA_SUPERFLAT_WORLD=false
+)
 
-        # Release tests
+addTestSuite(Lodestone.Tests RUN_RELEASE_TESTS
         READ_SNOW_RELEASE_WORLD_ZERO=false
+)
 
-        #miscellaneous tests
+addTestSuite(Lodestone.Tests PARSER_TEST_SUITE
         FLATTENED_BLOCKSTATE_TESTS=true
 )
 

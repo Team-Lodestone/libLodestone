@@ -12,14 +12,14 @@
 #include <Lodestone.Minecraft.Java/Version.h>
 #include <Lodestone.Minecraft.Java/conversion/mcregion/McRegionWorldIo.h>
 
-#include <Lodestone.Minecraft.Common/block/Blocks.h>
 #include "Lodestone.Tests/util.h"
 #include "Lodestone.Tests/util/ZipUtils.h"
+#include <Lodestone.Minecraft.Common/block/Blocks.h>
 
 namespace lodestone::tests::test {
     void BetaTests::registerMethods(tfw::test::ITestRegistrar &reg) {
-        reg.addTest<READ_BETA_SERVER_WORLD>("Read Beta Server World (Zero)", readBetaServerWorld);
-        reg.addTest<WRITE_BETA_SUPERFLAT_WORLD>("Write Beta Superflat World", writeSuperflatWorld);
+        reg.addTest<READ_BETA_SERVER_WORLD, readBetaServerWorld>("Read Beta Server World (Zero)");//TODO refactor to take structure of metadata, add desc and other stuff to it.
+        reg.addTest<WRITE_BETA_SUPERFLAT_WORLD, writeSuperflatWorld>("Write Beta Superflat World");
     }
 
     tfw::test::result::TestResult BetaTests::readBetaServerWorld(tfw::test::logging::loggers::ITestLogger &logger) {

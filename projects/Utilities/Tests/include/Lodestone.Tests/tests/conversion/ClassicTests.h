@@ -5,6 +5,8 @@
 #ifndef LODESTONE_CLASSICTESTS_H
 #define LODESTONE_CLASSICTESTS_H
 
+#include "Lodestone.Tests/util.h"
+
 #include <TestFramework/TestFramework.h>
 
 namespace lodestone::tests::test {
@@ -12,8 +14,8 @@ namespace lodestone::tests::test {
     public:
         void registerMethods(tfw::test::ITestRegistrar &reg) override;
 
-        static tfw::test::result::TestResult readClassicWorldZero(tfw::test::logging::loggers::ITestLogger &logger);
-        static tfw::test::result::TestResult readMinecraftArchitectWorld(tfw::test::logging::loggers::ITestLogger &logger);
+        DEFINE_STATIC_TEST_FUNC(readClassicWorldZero);
+        DEFINE_STATIC_TEST_FUNC(readMinecraftArchitectWorld);
     };
 } // lodestone::tests::test
 

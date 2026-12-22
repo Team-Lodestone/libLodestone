@@ -20,8 +20,8 @@
 namespace lodestone::tests::test {
     void IndevTests::registerMethods(tfw::test::ITestRegistrar &reg) {
 
-        reg.addTest<READ_INDEV_HUGE_FLOATING>("Read Indev Huge Floating World (Zero)", readHugeFloatingWorld);
-        reg.addTest<WRITE_CLASSIC_WORLD_ZERO>("Write Classic World (Zero)", writeClassicWorldZero);
+        reg.addTest<READ_INDEV_HUGE_FLOATING, readHugeFloatingWorld>("Read Indev Huge Floating World (Zero)");
+        reg.addTest<WRITE_CLASSIC_WORLD_ZERO, writeClassicWorldZero>("Write Classic World (Zero)");
     }
 
     tfw::test::result::TestResult IndevTests::readHugeFloatingWorld(tfw::test::logging::loggers::ITestLogger &logger) {

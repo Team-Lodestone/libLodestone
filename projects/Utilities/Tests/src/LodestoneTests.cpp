@@ -37,7 +37,7 @@ int main(const int argc, char **argv) {
     auto &mgr = tfw->testManager();
 
     mgr.addSuite<lodestone::tests::tests::ConversionTests>();
-    mgr.addSuite<lodestone::tests::suites::ParserTests>();
+    mgr.addSuite<PARSER_TEST_SUITE, lodestone::tests::suites::ParserTests>();
 
     tfw->run();
 

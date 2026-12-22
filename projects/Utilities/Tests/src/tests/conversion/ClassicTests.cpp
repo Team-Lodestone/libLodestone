@@ -22,8 +22,8 @@
 
 namespace lodestone::tests::test {
     void ClassicTests::registerMethods(tfw::test::ITestRegistrar &reg) {
-        reg.addTest<READ_CLASSIC_WORLD_ZERO>("Read Classic World (Zero)", readClassicWorldZero);
-        reg.addTest<READ_CLASSIC_WORLD_MCA>("Read Classic World (The Minecraft Architect)", readMinecraftArchitectWorld);
+        reg.addTest<READ_CLASSIC_WORLD_ZERO, readClassicWorldZero>("Read Classic World (Zero)");
+        reg.addTest<READ_CLASSIC_WORLD_MCA, readMinecraftArchitectWorld>("Read Classic World (The Minecraft Architect)");
     }
 
     tfw::test::result::TestResult ClassicTests::readClassicWorldZero(tfw::test::logging::loggers::ITestLogger &logger) {

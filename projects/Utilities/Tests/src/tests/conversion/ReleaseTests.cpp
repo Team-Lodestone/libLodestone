@@ -13,7 +13,7 @@
 
 namespace lodestone::tests::test {
     void ReleaseTests::registerMethods(tfw::test::ITestRegistrar &reg) {
-        reg.addTest<READ_SNOW_RELEASE_WORLD_ZERO>("Read Snow r1.2.5 World (Zero)", readSnowReleaseWorldZero);
+        reg.addTest<READ_SNOW_RELEASE_WORLD_ZERO, readSnowReleaseWorldZero>("Read Snow r1.2.5 World (Zero)");
     }
 
     tfw::test::result::TestResult ReleaseTests::readSnowReleaseWorldZero(tfw::test::logging::loggers::ITestLogger &logger) {

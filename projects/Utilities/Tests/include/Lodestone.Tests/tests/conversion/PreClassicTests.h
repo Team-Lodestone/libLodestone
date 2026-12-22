@@ -5,6 +5,8 @@
 #ifndef LODESTONE_PRECLASSICTESTS_H
 #define LODESTONE_PRECLASSICTESTS_H
 
+#include "Lodestone.Tests/util.h"
+
 #include <TestFramework/TestFramework.h>
 
 namespace lodestone::tests::test {
@@ -12,7 +14,7 @@ namespace lodestone::tests::test {
     public:
         void registerMethods(tfw::test::ITestRegistrar &reg) override;
 
-        static tfw::test::result::TestResult readPreclassicWorldZero(tfw::test::logging::loggers::ITestLogger &logger);
+        DEFINE_STATIC_TEST_FUNC(readPreclassicWorldZero);
     };
 } // lodestone::tests::test
 
