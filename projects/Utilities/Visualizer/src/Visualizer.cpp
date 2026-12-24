@@ -5,11 +5,13 @@
  * 
  * @device zPc-i2
  */
-#include "Lodestone.Viewer/Visualizer.h"
+#include "Lodestone.Visualizer/Visualizer.h"
 
 #include <fstream>
 
-namespace lodestone::viewer {
+#include <Lodestone.Level/world/World.h>
+
+namespace lodestone::visualizer {
     std::filesystem::path Visualizer::getDirectory(const std::filesystem::path &outputFolder,
                                                    const level::world::World *world,
                                                    const common::registry::Identifier &levelType) {

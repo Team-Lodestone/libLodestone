@@ -15,7 +15,7 @@
 
 #include <Lodestone.Minecraft.Java/conversion/classic/minev1/MineV1LevelIo.h>
 
-#include <Lodestone.Viewer/Visualizer.h>
+#include <Lodestone.Visualizer/Visualizer.h>
 #include "Lodestone.Tests/util.h"
 
 namespace lodestone::tests::test {
@@ -64,7 +64,7 @@ conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraf
             return util::constructResult(res);
 
         if (res.has_value()) {
-            viewer::Visualizer visualizer;
+            visualizer::Visualizer visualizer;
             visualizer.createMap(outputFolder, wld);
         }
 
