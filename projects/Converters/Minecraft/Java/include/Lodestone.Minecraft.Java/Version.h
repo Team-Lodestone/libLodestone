@@ -4,9 +4,7 @@
 #ifndef LODESTONE_JAVA_VERSION_H
 #define LODESTONE_JAVA_VERSION_H
 
-#include "BinaryIO/container/FixedArray.h"
-
-#include <Lodestone.Conversion/pipeline/ConversionPipeline.h>
+#include <BinaryIO/container/FixedArray.h>
 
 #include <compare>
 #include <cstdint>
