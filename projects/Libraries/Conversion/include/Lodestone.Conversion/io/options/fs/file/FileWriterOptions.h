@@ -8,7 +8,7 @@
 #include "Lodestone.Conversion/io/options/OptionsBuilder.h"
 
 namespace lodestone::conversion::io::options::fs::file {
-    struct FileWriterOptions : IOptions {
+    struct FileWriterOptions : virtual IOptions {
         std::ostream &output;
 
         FileWriterOptions(std::ostream &output) : output(output) {}

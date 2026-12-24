@@ -32,12 +32,15 @@ namespace lodestone::conversion::io {
     struct AbstractObjectIO : virtual IObjectIO, common::registry::Identifiable<I>, types::Readable<R, RO>, types::Writable<W, WO, WR> {
         AbstractObjectIO() = default;
 
-        pro::proxy<ReallyAny> baseRead(void *options) const override {
-            return this->read(*static_cast<const RO *>(options));
+        lodestone::common::safety::Result<pro::proxy<ReallyAny>> baseRead(void *options) const override {
+            return this->read(*static_cast<const RO *>(options))
+                    .transform([](R &&val) {
+                        return pro::proxy<ReallyAny>(std::move(val));
+                    });
         }
 
-        void baseWrite(void *obj, void *options) const override {
-            this->write(static_cast<W>(obj), *static_cast<const WO *>(options));
+        lodestone::common::safety::Status<> baseWrite(void *obj, void *options) const override {
+            return this->write(static_cast<W>(obj), *static_cast<const WO *>(options));
         }
     };
 }

@@ -24,7 +24,7 @@ namespace std {
             const lodestone::minecraft::common::player::Abilities &s) const noexcept {
             return std::hash<bool>{}(s.canFly)
                  ^ std::hash<bool>{}(s.invulnerable) << 1
-                 ^ std::hash<bool>{}(s.canFly) << 2;
+                 ^ std::hash<bool>{}(s.canInstabuild) << 2;
         }
     };
 }

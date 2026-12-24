@@ -15,9 +15,9 @@ endif()
 
 unset(LODESTONE_UTILITIES_BUILD_TESTS CACHE)
 
-add_subdirectory(Viewer)
+add_subdirectory(Visualizer)
 list(APPEND LODESTONE_UTILITIES_PROJECTS
-        Lodestone.Viewer
+        Lodestone.Visualizer
 )
 
 add_subdirectory(Threading)

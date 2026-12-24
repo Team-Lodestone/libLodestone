@@ -24,25 +24,25 @@ namespace lodestone::conversion::io::interfaces {
 
         virtual bool canReadLevel(const std::filesystem::path &path) = 0;
 
-        [[nodiscard]] virtual std::unique_ptr<level::world::World> readWorld(
+        [[nodiscard]] virtual common::safety::Result<std::unique_ptr<lodestone::level::world::World>> readWorld(
             const options::fs::FilesystemPathOptions &filesystem,
             const options::versioned::VersionedOptions &version
         ) const = 0;
 
         // TODO: Replace return type with Result or something
-        virtual void writeWorld(const options::fs::FilesystemPathOptions &filesystem,
-                                const options::versioned::VersionedOptions &version,
-                                const std::unique_ptr<level::world::World> &world) const
+        virtual common::safety::Status<> writeWorld(const options::fs::FilesystemPathOptions &filesystem,
+                                                    const options::versioned::VersionedOptions &version,
+                                                    const std::unique_ptr<level::world::World> &world) const
         = 0;
 
-        [[nodiscard]] virtual std::unique_ptr<level::Level> readLevel(
+        [[nodiscard]] virtual common::safety::Result<std::unique_ptr<level::Level>> readLevel(
             const options::fs::FilesystemPathOptions &filesystem,
             const options::versioned::VersionedOptions &version
         ) const = 0;
 
-        virtual void writeLevel(const options::fs::FilesystemPathOptions &filesystem,
-                                const options::versioned::VersionedOptions &version,
-                                const std::unique_ptr<level::Level> &level) const
+        virtual common::safety::Status<> writeLevel(const options::fs::FilesystemPathOptions &filesystem,
+                                                    const options::versioned::VersionedOptions &version,
+                                                    const std::unique_ptr<level::Level> &level) const
         = 0;
 
         [[nodiscard]] virtual SaveType getSaveType(const options::versioned::VersionedOptions &version) const = 0;

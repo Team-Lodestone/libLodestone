@@ -131,6 +131,10 @@ namespace lodestone::level {
     }
 
     types::Bounds3i Level::getBlockBounds() const {
+        if (m_chunks.empty()) {
+            return {0, 0, 0, 0, 0, 0};
+        }
+
         int minX = INT_MAX;
         int minY = INT_MAX;
         int minZ = INT_MAX;

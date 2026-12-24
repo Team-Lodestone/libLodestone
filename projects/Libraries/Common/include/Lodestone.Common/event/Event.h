@@ -40,8 +40,8 @@ namespace lodestone::common::event {
         throw std::length_error(std::format("The maximum number of subscribers to this event has been reached ({}/{})", this->m_listeners.size(), MAX_SUBSCRIBERS));
 
       this->m_listeners.push_back(Subscriber {
-        this->m_nextId,
-        std::forward<Func>(handler)
+        .id = this->m_nextId,
+        .handler = std::forward<Func>(handler)
       });
 
       return this->m_nextId++;

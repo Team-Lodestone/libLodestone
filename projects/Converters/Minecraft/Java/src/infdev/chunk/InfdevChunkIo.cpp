@@ -10,17 +10,17 @@
 */
 #include "Lodestone.Minecraft.Java/conversion/infdev/InfdevChunkIo.h"
 
+#include "Lodestone.Minecraft.Java/block/data/NumericBlockData.h"
 #include <BinaryIO/stream/BinaryInputStream.h>
 #include <Lodestone.Common/Indexing.h>
-#include <Lodestone.Conversion/block/data/NumericBlockData.h>
 
-#include <BinaryIO/stream/BinaryOutputStream.h>
 #include "Lodestone.Minecraft.Java/LodestoneJava.h"
 #include "Lodestone.Minecraft.Java/infdev/InfdevChunk.h"
+#include <BinaryIO/stream/BinaryOutputStream.h>
 
 namespace lodestone::minecraft::java::infdev::chunk {
-    std::unique_ptr<level::chunk::Chunk> InfdevChunkIO::read(
-        const common::conversion::io::options::OptionPresets::CommonReadOptions &options) const {
+    lodestone::common::safety::Result<std::unique_ptr<level::chunk::Chunk>> InfdevChunkIO::read(
+        const CommonReadOptions &options) const {
         bio::stream::BinaryInputStream bis(options.input);
 
         // 256 byte entry
@@ -41,8 +41,7 @@ namespace lodestone::minecraft::java::infdev::chunk {
 
         const std::vector<uint8_t> heightMap = bis.readOfSizeVec(InfdevChunk::CHUNK_HEIGHTMAP_SIZE);
 
-        const std::unique_ptr<conversion::block::version::BlockIO> io = LodestoneJava::getInstance()->m_blockIo.getIo(
-            options.version);
+        const std::unique_ptr<lodestone::conversion::block::version::BlockIO> io = LodestoneJava::getInstance()->m_blockIo.getIo(options.version);
 
         for (int cx = 0; cx < InfdevChunk::CHUNK_WIDTH; cx++) {
             for (int cz = 0; cz < InfdevChunk::CHUNK_DEPTH; cz++) {
@@ -61,7 +60,7 @@ namespace lodestone::minecraft::java::infdev::chunk {
 
                     level::block::instance::BlockInstance b =
                         io->convertBlockToInternal(
-                            conversion::block::data::
+                            lodestone::minecraft::java::block::data::
                             NumericBlockData(
                                 bb,
                                 0));
@@ -87,12 +86,11 @@ namespace lodestone::minecraft::java::infdev::chunk {
         return c;
     }
 
-    void InfdevChunkIO::write(level::chunk::Chunk *c,
-                              const common::conversion::io::options::OptionPresets::CommonChunkWriteOptions &options)
+    lodestone::common::safety::Status<> InfdevChunkIO::write(level::chunk::Chunk *c, const CommonChunkWriteOptions &options)
     const {
         bio::stream::BinaryOutputStream bos(options.output);
 
-        const std::unique_ptr<conversion::block::version::BlockIO>
+        const auto
             bio = LodestoneJava::getInstance()->m_blockIo.getIo(options.version);
 
         const level::coords::ChunkCoordinates coords = c->getCoords().value();
@@ -129,10 +127,11 @@ namespace lodestone::minecraft::java::infdev::chunk {
                         uint8_t id = 0;
                         uint8_t dat = 0;
 
-                        if (const conversion::block::data::NumericBlockData *bl =
-                            bio->convertBlockFromInternal(&b)->as<conversion::block::data::NumericBlockData>()) {
-                            id = bl->getId();
-                            dat = bl->getData();
+                        if (const auto bb = bio->convertBlockFromInternal(&b)) {
+                            if (const auto *bl = bb->as<lodestone::minecraft::java::block::data::NumericBlockData>()) {
+                                id = bl->getId();
+                                dat = bl->getData();
+                            }
                         }
 
                         blocks[idx] = id;

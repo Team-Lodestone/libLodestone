@@ -16,8 +16,8 @@
 #include <zlib.h>
 
 #include "Lodestone.Minecraft.Java/Identifiers.h"
-#include "Lodestone.Minecraft.Java/mcregion/McRegionChunk.h"
 #include "Lodestone.Minecraft.Java/conversion/mcregion/McRegionChunkIo.h"
+#include "Lodestone.Minecraft.Java/mcregion/McRegionChunk.h"
 #include <Lodestone.Minecraft.Common/region/Region.h>
 
 #include <BinaryIO/stream/BinaryInputStream.h>
@@ -30,29 +30,27 @@
 
 namespace lodestone::minecraft::java::mcregion::region {
 
-    std::unique_ptr<common::region::Region>
-    McRegionRegionIO::read(const common::conversion::io::options::OptionPresets::CommonChunkReadOptions &options) const {
+    lodestone::common::safety::Result<std::unique_ptr<common::region::Region>>
+    McRegionRegionIO::read(const CommonChunkReadOptions &options) const {
         bio::stream::BinaryInputStream bis(options.input);
 
         const chunk::McRegionChunkIO *chunkIo = this->getAsByRelation<const chunk::McRegionChunkIO, &conversion::identifiers::CHUNK_IO>();
 
-        std::unique_ptr<common::region::Region> region =
-            std::make_unique<McRegionRegion>(options.coords);
+        std::unique_ptr<common::region::Region> region = std::make_unique<McRegionRegion>(options.coords);
 
         std::vector<common::region::RegionChunkIndice> locations;
         locations.reserve(CHUNK_COUNT);
 
-        uint8_t *locs = new uint8_t[CHUNK_COUNT * 4];
-        bis.readInto(locs, CHUNK_COUNT * 4);
+        bio::container::FixedArray<uint8_t> locs = bio::container::FixedArray<uint8_t>(CHUNK_COUNT * 4);
+        bis.readInto(locs.startPtr(), CHUNK_COUNT * 4);
 
-        uint8_t *timestamps = new uint8_t[CHUNK_COUNT * 4];
-        bis.readInto(timestamps, CHUNK_COUNT * 4);
+        bio::container::FixedArray<uint8_t> timestamps = bio::container::FixedArray<uint8_t>(CHUNK_COUNT * 4);
+        bis.readInto(timestamps.startPtr(), CHUNK_COUNT * 4);
 
         bio::buffer::BinaryBuffer locBuf(locs);
         bio::buffer::BinaryBuffer timeBuf(timestamps);
         for (int i = 0; i < CHUNK_COUNT; i++) {
-            const uint32_t offset =
-                locBuf.readUint24(bio::util::ByteOrder::BIG);
+            const uint32_t offset = locBuf.readUint24(bio::util::ByteOrder::BIG);
             const uint8_t sz = locBuf.readByte();
 
             const int32_t timestamp = timeBuf.readBE<int32_t>();
@@ -61,15 +59,11 @@ namespace lodestone::minecraft::java::mcregion::region {
                 locations.push_back({.offset = offset, .size = sz, .timestamp = timestamp});
         }
 
-        delete[] timestamps;
-        delete[] locs;
-
         for (const auto loc : locations) {
             bis.seek(loc.offset * SECTOR_SIZE);
 
             uint32_t len = bis.readBE<uint32_t>();
-            common::region::RegionCompression compression =
-                static_cast<common::region::RegionCompression>(bis.readByte());
+            common::region::RegionCompression compression = static_cast<common::region::RegionCompression>(bis.readByte());
 
             if (compression == 0)
                 continue;
@@ -78,23 +72,19 @@ namespace lodestone::minecraft::java::mcregion::region {
             case common::region::GZIP:
             case common::region::ZLIB: {
                 zlib::izlibstream strm(bis.getStream());
-                std::unique_ptr<chunk::McRegionChunk> c = CAST_UNIQUE_PTR(
-                    chunk::McRegionChunk, chunkIo->read(common::conversion::io::options::OptionPresets::CommonReadOptions {
-                        conversion::io::options::fs::file::FileReaderOptions {
-                            strm
-                        },
-                        conversion::io::options::versioned::VersionedOptions {
-                            options.version
-                        }
-                    }));
-                region->addChunk(std::move(c));
+
+                auto c = chunkIo->read(chunk::McRegionChunkIO::ReadOptions{strm, options.version});
+                if (!c) {
+                    continue;
+                }
+
+                std::unique_ptr<chunk::McRegionChunk> cc = lodestone::common::util::casts::dynamic_unique_pointer_cast<chunk::McRegionChunk>(std::move(*c));
+                region->addChunk(std::move(cc));
 
                 break;
             }
             default:
-                std::cerr << std::format("Unsupported compression type '{}'",
-                                         static_cast<int>(compression))
-                          << std::endl;
+                std::cerr << std::format("Unsupported compression type '{}'", static_cast<int>(compression)) << std::endl;
                 continue;
             }
         }
@@ -102,8 +92,7 @@ namespace lodestone::minecraft::java::mcregion::region {
         return region;
     }
 
-    void
-    McRegionRegionIO::write(lodestone::level::Level *c, const common::conversion::io::options::OptionPresets::CommonChunkWriteOptions &options) const {
+    lodestone::common::safety::Status<> McRegionRegionIO::write(lodestone::level::Level *c, const CommonChunkWriteOptions &options) const {
         bio::stream::BinaryOutputStream bos(options.output);
 
         auto *chunkIo = this->getAsByRelation<const chunk::McRegionChunkIO, &lodestone::conversion::identifiers::CHUNK_IO>();
@@ -134,20 +123,13 @@ namespace lodestone::minecraft::java::mcregion::region {
 
                 // create z stream
                 zlib::ozlibstream zs(bos.getStream());
-                chunkIo->write(ch, common::conversion::io::options::OptionPresets::CommonChunkWriteOptions {
-                                   common::conversion::io::options::ChunkOptions {
-                                           {cx, cz}
-                                   },
-                                    common::conversion::io::options::OptionPresets::CommonWriteOptions {
-                                        conversion::io::options::fs::file::FileWriterOptions {
-                                            zs
-                                        },
-                                        conversion::io::options::versioned::VersionedOptions {
-                                            options.version
-                                        }
-                                    }
-                }); // write w/ zlib
+                const auto res = chunkIo->write(ch, chunk::McRegionChunkIO::WriteOptions{common::conversion::io::options::ChunkOptions{{cx, cz}}, CommonWriteOptions {zs,
+                                                                                   options.version}}); // write w/ zlib
                 zs.close();
+
+                if (!res) {
+                    continue;
+                }
 
                 // get it after, and get total bytes written
                 const size_t se = bos.getOffset();
@@ -181,5 +163,7 @@ namespace lodestone::minecraft::java::mcregion::region {
                 bos.seek(sa);
             }
         }
+
+        return {}; // TODO error handling
     }
 } // namespace lodestone::minecraft::java::mcregion::region

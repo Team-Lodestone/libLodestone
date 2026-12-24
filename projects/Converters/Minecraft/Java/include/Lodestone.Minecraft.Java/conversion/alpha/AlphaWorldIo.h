@@ -14,15 +14,17 @@
 
 
 namespace lodestone::minecraft::java::alpha::world {
-    class AlphaWorldIo : public conversion::io::WorldIO<&identifiers::ALPHA_WORLD_IO, const common::conversion::io::options::OptionPresets::CommonFilesystemOptions, const common::conversion::io::options::OptionPresets::CommonFilesystemOptions>,
+    using namespace common::conversion::io::options::presets;
+
+    class AlphaWorldIo : public conversion::io::WorldIO<&identifiers::ALPHA_WORLD_IO, const CommonFilesystemOptions, const CommonFilesystemOptions>,
     public conversion::registry::RegistryIdentifierRelations<
             conversion::registry::RegistryIdentifierRelation<&conversion::identifiers::CHUNK_IO, const mcregion::chunk::McRegionChunkIO, &identifiers::MCREGION_CHUNK_IO, conversion::registry::ChunkIORegistry>,
             conversion::registry::RegistryIdentifierRelation<&conversion::identifiers::PLAYER_IO, const player::AlphaPlayerIO, &identifiers::ALPHA_PLAYER_IO, conversion::registry::PlayerIORegistry>,
             conversion::registry::RegistryIdentifierRelation<&identifiers::NBT_PLAYER_IO, const player::AlphaNbtPlayerIO, &identifiers::ALPHA_NBT_PLAYER_IO, conversion::registry::PlayerIORegistry>
         > {
       public:
-        std::unique_ptr<level::world::World> read(const common::conversion::io::options::OptionPresets::CommonFilesystemOptions &options) const override;
-        void write(level::world::World *w, const common::conversion::io::options::OptionPresets::CommonFilesystemOptions &options) const override;
+        lodestone::common::safety::Result<std::unique_ptr<level::world::World>> read(const ReadOptions &options) const override;
+        lodestone::common::safety::Status<> write(level::world::World *w, const WriteOptions &options) const override;
     };
 } // namespace lodestone::minecraft::java::alpha::world
 

@@ -10,11 +10,12 @@ namespace lodestone::minecraft::common::world::data {
         std::unique_ptr<level::properties::AbstractProperty>
         getProperty(const std::string &name) override;
 
-        int64_t seed;
-        int64_t lastPlayed;
-        int64_t time;
+        int64_t seed = 0;
+        int64_t lastPlayed = 0;
+        int64_t time = 0;
 
-        explicit LevelData(const int64_t seed = 0, const int64_t lastPlayed = 0, const int64_t time = 0) : seed(seed), lastPlayed(lastPlayed), time(time) {}
+        LevelData() = default;
+        explicit LevelData(const int64_t seed, const int64_t lastPlayed, const int64_t time) : seed(seed), lastPlayed(lastPlayed), time(time) {}
     };
 }
 

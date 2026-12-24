@@ -27,8 +27,8 @@
 #include "Lodestone.Minecraft.Java/infdev/InfdevZone.h"
 
 namespace lodestone::minecraft::java::infdev::world {
-    std::unique_ptr<level::world::World> InfdevWorldIo::read(
-        const common::conversion::io::options::OptionPresets::CommonFilesystemOptions &options) const {
+    lodestone::common::safety::Result<std::unique_ptr<level::world::World>> InfdevWorldIo::read(
+        const CommonFilesystemOptions &options) const {
 
         if (!std::filesystem::exists(options.path))
             throw std::system_error(std::make_error_code(std::errc::no_such_file_or_directory), options.path.string());
@@ -88,20 +88,16 @@ namespace lodestone::minecraft::java::infdev::world {
 
                 std::ifstream ifs(file, std::ifstream::binary);
 
-                std::unique_ptr<level::Level> level =
-                    io->read(common::conversion::io::options::OptionPresets::CommonChunkReadOptions{
-                        common::conversion::io::options::ChunkOptions{
-                            coords
-                        },
-                        common::conversion::io::options::OptionPresets::CommonReadOptions{
-                            conversion::io::options::fs::file::FileReaderOptions{
-                                ifs
-                            },
-                            conversion::io::options::versioned::VersionedOptions{
-                                options.version
-                            }
-                        }
+                auto res =
+                    io->read(CommonChunkReadOptions {common::conversion::io::options::ChunkOptions { coords },
+            CommonReadOptions
+                             {
+                        ifs,
+                     options.version
+                    }
                     });
+
+                auto level = std::move(*res);
 
                 auto defaultLevel = world->getDefaultLevel();
                 if (!defaultLevel) {
@@ -115,8 +111,8 @@ namespace lodestone::minecraft::java::infdev::world {
         return world;
     }
 
-    void InfdevWorldIo::write(level::world::World *w,
-                              const common::conversion::io::options::OptionPresets::CommonFilesystemOptions &options) const {
+    lodestone::common::safety::Status<> InfdevWorldIo::write(level::world::World *w,
+                              const CommonFilesystemOptions &options) const {
         if (!std::filesystem::exists(options.path)) {
             std::filesystem::create_directories(options.path);
         }
@@ -211,11 +207,11 @@ namespace lodestone::minecraft::java::infdev::world {
                 std::ofstream o(dataDir / ("zone_" + zoneX36 + "_" +
                                            zoneZ36 + ".dat"));
 
-                io->write(lvl, common::conversion::io::options::OptionPresets::CommonChunkWriteOptions{
+                io->write(lvl, CommonChunkWriteOptions {
                               common::conversion::io::options::ChunkOptions{
                                   {zoneX, zoneZ}
                               },
-                              common::conversion::io::options::OptionPresets::CommonWriteOptions{
+                              CommonWriteOptions{
                                   conversion::io::options::fs::file::FileWriterOptions{
                                       o
                                   },

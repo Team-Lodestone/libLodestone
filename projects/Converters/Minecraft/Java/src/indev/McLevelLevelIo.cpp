@@ -4,18 +4,18 @@
 
 #include "Lodestone.Minecraft.Java/conversion/indev/McLevelLevelIo.h"
 
+#include "Lodestone.Minecraft.Java/block/data/NumericBlockData.h"
 #include <Lodestone.Common/Indexing.h>
-#include <Lodestone.Conversion/block/data/NumericBlockData.h>
 
-#include <libnbt++/io/ozlibstream.h>
 #include "Lodestone.Level/world/World.h"
 #include "Lodestone.Minecraft.Java/LodestoneJava.h"
+#include <libnbt++/io/ozlibstream.h>
 
 namespace lodestone::minecraft::java::indev {
 
-    std::unique_ptr<level::Level>
+    lodestone::common::safety::Result<std::unique_ptr<level::Level>>
     McLevelLevelIo::read(
-        const common::conversion::io::options::OptionPresets::CommonReadOptions
+        const CommonReadOptions
         &options) const {
         auto streamReader = nbt::io::stream_reader(options.input, endian::big);
 
@@ -25,9 +25,8 @@ namespace lodestone::minecraft::java::indev {
             const McLevelNbtLevelIO, &identifiers::NBT_LEVEL_IO>();
 
         return io->read(
-            common::conversion::io::options::OptionPresets::CommonNbtReadOptions
-            {
-                common::conversion::io::options::NbtReaderOptions{
+            CommonNbtReadOptions
+            {common::conversion::io::options::NbtReaderOptions{
                     *root.get()
                 },
                 conversion::io::options::versioned::VersionedOptions{
@@ -36,21 +35,20 @@ namespace lodestone::minecraft::java::indev {
             });
     }
 
-    void McLevelLevelIo::write(level::Level *l,
+    lodestone::common::safety::Status<> McLevelLevelIo::write(level::Level *l,
                                const
-                               common::conversion::io::options::OptionPresets::CommonWriteOptions
+                               CommonWriteOptions
                                &options) const {
         nbt::io::stream_writer w = nbt::io::stream_writer(options.output, endian::big);
 
         const McLevelNbtLevelIO *io = this->getAsByRelation<const McLevelNbtLevelIO, &identifiers::NBT_LEVEL_IO>();
-        io->writeToNbtStreamWriter(l, "MinecraftLevel", w, conversion::io::options::versioned::VersionedOptions {
+        return io->writeToNbtStreamWriter(l, "MinecraftLevel", w, conversion::io::options::versioned::VersionedOptions {
             options.version
         });
     }
 
-    std::unique_ptr<level::Level> McLevelNbtLevelIO::read(
-        const common::conversion::io::options::OptionPresets::
-        CommonNbtReadOptions &options) const {
+    lodestone::common::safety::Result<std::unique_ptr<level::Level>> McLevelNbtLevelIO::read(
+        const CommonNbtReadOptions &options) const {
 
         auto lvl = std::make_unique<level::Level>(level::Level());
         auto root = options.input;
@@ -89,7 +87,7 @@ namespace lodestone::minecraft::java::indev {
         const std::vector<int8_t> data = map["Data"].get_as<
             nbt::tag_byte_array>().get();
 
-        const std::unique_ptr<conversion::block::version::BlockIO> io =
+        const auto io =
             LodestoneJava::getInstance()->m_blockIo.getIo(options.version);
 
         for (int y = 0; y < height; y++) {
@@ -109,7 +107,7 @@ namespace lodestone::minecraft::java::indev {
 
                     level::block::instance::BlockInstance b =
                         io->convertBlockToInternal(
-                            conversion::block::data::
+                            lodestone::minecraft::java::block::data::
                             NumericBlockData(
                                 bb,
                                 0));
@@ -156,10 +154,8 @@ namespace lodestone::minecraft::java::indev {
         return lvl;
     }
 
-    void McLevelNbtLevelIO::write(level::Level *l,
-                                  const
-                                  common::conversion::io::options::OptionPresets::NbtOutputWriteOptions
-                                  <const conversion::io::options::versioned::VersionedOptions>
+    lodestone::common::safety::Status<> McLevelNbtLevelIO::write(level::Level *l,
+                                  const NbtOutputWriteOptions<const conversion::io::options::versioned::VersionedOptions>
                                   &options) const {
         auto &root = options.output;
 
@@ -209,7 +205,7 @@ namespace lodestone::minecraft::java::indev {
         auto blocks = std::vector<int8_t>(height * width * length);
         auto metadata = std::vector<int8_t>(height * width * length);
 
-        const std::unique_ptr<conversion::block::version::BlockIO> bio =
+        const auto bio =
             LodestoneJava::getInstance()->m_blockIo.getIo(options.version);
 
         for (int y = 0; y < height; y++) {
@@ -223,10 +219,11 @@ namespace lodestone::minecraft::java::indev {
                         uint8_t blockId = 0;
                         uint8_t data = 0;
 
-                        if (const conversion::block::data::NumericBlockData *bl =
-                                    bio->convertBlockFromInternal(&bb)->as<conversion::block::data::NumericBlockData>()) {
-                            blockId = bl->getId();
-                            data = bl->getData();
+                        if (const auto b = bio->convertBlockFromInternal(&bb)) {
+                            if (const auto *bl = b->as<lodestone::minecraft::java::block::data::NumericBlockData>()) {
+                                blockId = bl->getId();
+                                data = bl->getData();
+                            }
                         }
 
                         blocks[idx] = blockId;

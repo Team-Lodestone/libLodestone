@@ -56,12 +56,12 @@ namespace lodestone::minecraft::java::io {
         conversion::io::interfaces::SaveType type;
 
         std::function<
-            std::unique_ptr<level::world::World>(
+            lodestone::common::safety::Result<std::unique_ptr<level::world::World> >(
                 const options::JavaReadOptions &
             )
         > read;
 
-        std::function<void(
+        std::function<lodestone::common::safety::Status<>(
             const options::JavaWriteOptions &,
             level::world::World &
         )> write;
@@ -85,12 +85,12 @@ namespace lodestone::minecraft::java::io {
         conversion::io::interfaces::SaveType type;
 
         std::function<
-            std::unique_ptr<level::Level>(
+            lodestone::common::safety::Result<std::unique_ptr<level::Level> >(
                 const options::JavaReadOptions &
             )
         > read;
 
-        std::function<void(
+        std::function<lodestone::common::safety::Status<>(
             const options::JavaWriteOptions &,
             level::Level &
         )> write;
@@ -129,7 +129,7 @@ namespace lodestone::minecraft::java::io {
                         throw std::runtime_error("Infdev/Alpha WorldIO unavailable");
 
                     return io->read(
-                        common::conversion::io::options::OptionPresets::CommonFilesystemOptions{
+                        CommonFilesystemOptions{
                             conversion::io::options::fs::FilesystemPathOptions{
                                 options.path
                             },
@@ -150,7 +150,7 @@ namespace lodestone::minecraft::java::io {
                         throw std::runtime_error("Infdev/Alpha WorldIO unavailable");
 
                     return io->write(&wld,
-                                     common::conversion::io::options::OptionPresets::CommonFilesystemOptions{
+                                     CommonFilesystemOptions{
                                          conversion::io::options::fs::FilesystemPathOptions{
                                              options.path
                                          },
@@ -180,7 +180,7 @@ namespace lodestone::minecraft::java::io {
                         throw std::runtime_error("Infdev 20100624 WorldIO unavailable");
 
                     return io->read(
-                        common::conversion::io::options::OptionPresets::CommonFilesystemOptions{
+                        common::conversion::io::options::presets::CommonFilesystemOptions{
                             conversion::io::options::fs::FilesystemPathOptions{
                                 options.path
                             },
@@ -201,7 +201,7 @@ namespace lodestone::minecraft::java::io {
                         throw std::runtime_error("Infdev 20100624 WorldIO unavailable");
 
                     return io->write(&wld,
-                                     common::conversion::io::options::OptionPresets::CommonFilesystemOptions{
+                                     common::conversion::io::options::presets::CommonFilesystemOptions{
                                          conversion::io::options::fs::FilesystemPathOptions{
                                              options.path
                                          },
@@ -231,7 +231,7 @@ namespace lodestone::minecraft::java::io {
                         throw std::runtime_error("Alpha WorldIO unavailable");
 
                     return io->read(
-                        common::conversion::io::options::OptionPresets::CommonFilesystemOptions{
+                        common::conversion::io::options::presets::CommonFilesystemOptions{
                             conversion::io::options::fs::FilesystemPathOptions{
                                 options.path
                             },
@@ -253,7 +253,7 @@ namespace lodestone::minecraft::java::io {
                         throw std::runtime_error("Alpha WorldIO unavailable");
 
                     return io->write(&wld,
-                                     common::conversion::io::options::OptionPresets::CommonFilesystemOptions{
+                                     common::conversion::io::options::presets::CommonFilesystemOptions{
                                          conversion::io::options::fs::FilesystemPathOptions{
                                              options.path
                                          },
@@ -283,7 +283,7 @@ namespace lodestone::minecraft::java::io {
                         throw std::runtime_error("McRegion WorldIO unavailable");
 
                     return io->read(
-                        common::conversion::io::options::OptionPresets::CommonFilesystemOptions{
+                        common::conversion::io::options::presets::CommonFilesystemOptions{
                             conversion::io::options::fs::FilesystemPathOptions{
                                 options.path
                             },
@@ -305,7 +305,7 @@ namespace lodestone::minecraft::java::io {
                         throw std::runtime_error("McRegion WorldIO unavailable");
 
                     return io->write(&wld,
-                                     common::conversion::io::options::OptionPresets::CommonFilesystemOptions{
+                                     common::conversion::io::options::presets::CommonFilesystemOptions{
                                          conversion::io::options::fs::FilesystemPathOptions{
                                              options.path
                                          },
@@ -334,7 +334,7 @@ namespace lodestone::minecraft::java::io {
                         throw std::runtime_error("Anvil WorldIO unavailable");
 
                     return io->read(
-                        common::conversion::io::options::OptionPresets::CommonFilesystemOptions{
+                        common::conversion::io::options::presets::CommonFilesystemOptions{
                             conversion::io::options::fs::FilesystemPathOptions{
                                 options.path
                             },
@@ -356,7 +356,7 @@ namespace lodestone::minecraft::java::io {
                         throw std::runtime_error("Anvil WorldIO unavailable");
 
                     return io->write(&wld,
-                                     common::conversion::io::options::OptionPresets::CommonFilesystemOptions{
+                                     common::conversion::io::options::presets::CommonFilesystemOptions{
                                          conversion::io::options::fs::FilesystemPathOptions{
                                              options.path
                                          },
@@ -386,7 +386,7 @@ namespace lodestone::minecraft::java::io {
             {
                 .identifier = &identifiers::MINEV1_LEVEL_IO,
                 .ranges = {
-                        {.first = Version::rd132211, .last = Version::c0_0_12a_03}
+                    {.first = Version::rd132211, .last = Version::c0_0_12a_03}
                 },
                 .type = conversion::io::interfaces::SaveType::Level,
 
@@ -404,7 +404,7 @@ namespace lodestone::minecraft::java::io {
                     zlib::izlibstream zstrm(strm);
 
                     return io->read(
-                        common::conversion::io::options::OptionPresets::CommonReadOptions{
+                        common::conversion::io::options::presets::CommonReadOptions{
                             conversion::io::options::fs::file::FileReaderOptions{
                                 zstrm
                             },
@@ -414,22 +414,22 @@ namespace lodestone::minecraft::java::io {
                         }
                     );
                 },
-                .write = [](const options::JavaWriteOptions &options, level::Level& level) {
+                .write = [](const options::JavaWriteOptions &options, level::Level &level) {
                     const auto *io =
                             conversion::registry::LevelIORegistry::getInstance()
                             .getAs<const classic::minev1::MineV1LevelIo>(
-                            identifiers::MINEV1_LEVEL_IO
+                                identifiers::MINEV1_LEVEL_IO
                             );
 
                     std::ofstream os(options.path, std::ios::binary);
-                    io->write(&level, common::conversion::io::options::OptionPresets::CommonWriteOptions {
-                        conversion::io::options::fs::file::FileWriterOptions {
-                            os
-                        },
-                        conversion::io::options::versioned::VersionedOptions {
-                            static_cast<int>(options.version)
-                        }
-                    });
+                    return io->write(&level, common::conversion::io::options::presets::CommonWriteOptions{
+                                         conversion::io::options::fs::file::FileWriterOptions{
+                                             os
+                                         },
+                                         conversion::io::options::versioned::VersionedOptions{
+                                             static_cast<int>(options.version)
+                                         }
+                                     });
                 }
             },
 
@@ -455,7 +455,7 @@ namespace lodestone::minecraft::java::io {
                     zlib::izlibstream zstrm(strm);
 
                     return io->read(
-                        common::conversion::io::options::OptionPresets::CommonReadOptions{
+                        common::conversion::io::options::presets::CommonReadOptions{
                             conversion::io::options::fs::file::FileReaderOptions{
                                 zstrm
                             },
@@ -465,7 +465,8 @@ namespace lodestone::minecraft::java::io {
                         }
                     );
                 },
-                .write = [](const options::JavaWriteOptions &options, level::Level& level) {
+                .write = [](const options::JavaWriteOptions &options, level::Level &level)
+                    -> lodestone::common::safety::Status<> {
                     throw std::runtime_error("Not implemented!");
                 }
             },
@@ -503,7 +504,7 @@ namespace lodestone::minecraft::java::io {
                     zlib::izlibstream zstrm(strm);
 
                     return io->read(
-                        common::conversion::io::options::OptionPresets::CommonReadOptions{
+                        common::conversion::io::options::presets::CommonReadOptions{
                             conversion::io::options::fs::file::FileReaderOptions{
                                 zstrm
                             },
@@ -513,7 +514,8 @@ namespace lodestone::minecraft::java::io {
                         }
                     );
                 },
-                .write = [](const options::JavaWriteOptions &options, level::Level& level) {
+                .write = [](const options::JavaWriteOptions &options,
+                            level::Level &level)-> lodestone::common::safety::Status<> {
                     throw new std::runtime_error("McLevel LevelIO unavailable");
                 }
             }

@@ -1,0 +1,13 @@
+function(addTestSuite target nm)
+    set(any false)
+    foreach(d IN LISTS ARGN)
+        if(d MATCHES "=true$")
+            set(any true)
+        endif()
+    endforeach()
+
+    if(nm)
+        list(APPEND ARGN "${nm}=${any}")
+    endif()
+    target_compile_definitions(${target} PRIVATE ${ARGN})
+endfunction()

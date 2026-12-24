@@ -9,6 +9,7 @@
 #include <Lodestone.Conversion/io/options/fs/FilesystemPathOptions.h>
 #include <Lodestone.Conversion/io/options/versioned/VersionedOptions.h>
 #include <Lodestone.Common/registry/Identifier.h>
+#include <Lodestone.Common/safety/Safety.h>
 
 #include "Lodestone.Minecraft.Java/Identifiers.h"
 
@@ -21,37 +22,41 @@ namespace lodestone::minecraft::java::io {
         }
 
         // TODO: WTF do I do with this
-        pro::proxy<ReallyAny> baseRead(void *options) const override {
+        lodestone::common::safety::Result<pro::proxy<ReallyAny> > baseRead(void *options) const override {
             return nullptr;
         }
 
-        void baseWrite(void *obj, void *options) const override {
+        lodestone::common::safety::Status<> baseWrite(void *obj, void *options) const override {
+            return lodestone::common::safety::Status<>();
         }
 
         bool canReadWorld(const std::filesystem::path &path) override;
 
         bool canReadLevel(const std::filesystem::path &path) override;
 
-        std::unique_ptr<level::world::World> readWorld(
+        lodestone::common::safety::Result<std::unique_ptr<lodestone::level::world::World>> readWorld(
             const conversion::io::options::fs::FilesystemPathOptions &filesystem,
             const conversion::io::options::versioned::VersionedOptions &version
         ) const override;
 
-        void writeWorld(const conversion::io::options::fs::FilesystemPathOptions &filesystem,
-                        const conversion::io::options::versioned::
-                        VersionedOptions &version, const std::unique_ptr<level::world::World> &world) const override;
+        lodestone::common::safety::Status<> writeWorld(const conversion::io::options::fs::FilesystemPathOptions &filesystem,
+                                            const conversion::io::options::versioned::
+                                            VersionedOptions &version,
+                                            const std::unique_ptr<level::world::World> &world) const override;
 
-        std::unique_ptr<level::Level> readLevel(
+        lodestone::common::safety::Result<std::unique_ptr<level::Level>> readLevel(
             const conversion::io::options::fs::FilesystemPathOptions &filesystem,
             const conversion::io::options::versioned::VersionedOptions &version
         ) const override;
 
-        void writeLevel(const conversion::io::options::fs::FilesystemPathOptions &filesystem,
-                        const conversion::io::options::versioned::
-                        VersionedOptions &version, const std::unique_ptr<level::Level> &level) const override;
+        lodestone::common::safety::Status<> writeLevel(const conversion::io::options::fs::FilesystemPathOptions &filesystem,
+                                            const conversion::io::options::versioned::
+                                            VersionedOptions &version,
+                                            const std::unique_ptr<level::Level> &level) const override;
 
 
-        conversion::io::interfaces::SaveType getSaveType(const conversion::io::options::versioned::VersionedOptions &version) const override;
+        conversion::io::interfaces::SaveType getSaveType(
+            const conversion::io::options::versioned::VersionedOptions &version) const override;
     };
 }
 

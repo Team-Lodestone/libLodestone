@@ -19,6 +19,8 @@ namespace lodestone::minecraft::console {
         return &s_instance;
     }
 
+    void LodestoneLCE::initialize() {}
+
     lodestone::common::registry::Identifier LodestoneLCE::
     getIdentifier() const {
         return IDENTIFIER;

@@ -107,6 +107,65 @@ namespace lodestone::common::util {
             return deg * (180.0 / std::numbers::pi);
         }
     };
+
+    namespace string {
+        template <typename TChar>
+        static constexpr std::array<TChar, 7> g_whitespaceChars {
+            TChar(' '), TChar('\t'), TChar('\n'), TChar('\r'), TChar('\v'), TChar('\f'), TChar('\0')
+        };
+
+        template <typename TChar>
+        static constexpr std::basic_string<TChar> g_whitespace(g_whitespaceChars<TChar>.data(), 7);
+
+        /** constexpr compatible string */
+        template <typename TChar, std::size_t Size>
+        struct BasicFixedString {
+            TChar data[Size]{};
+
+            constexpr BasicFixedString(const TChar (&str)[Size]) {
+                std::copy_n(str, Size, data);
+            }
+
+            constexpr operator const TChar*() const { return data; }
+        };
+
+        template <std::size_t Size>
+        using FixedString = BasicFixedString<char, Size>;
+
+        template <typename TString = std::string_view>
+        constexpr static TString trimLeft(const TString &s, const std::type_identity_t<TString> &chars)
+        {
+            const auto pos = s.find_first_not_of(chars);
+            return pos == TString::npos ? TString{} : s.substr(pos);
+        }
+
+        template <typename TString = std::string_view>
+        constexpr static TString trimLeft(const TString &s) { return trimLeft(s, g_whitespace<typename TString::value_type>); }
+
+        template <typename TString = std::string_view>
+        constexpr static TString trimRight(const TString &s, const std::type_identity_t<TString> &chars)
+        {
+            const auto pos = s.find_last_not_of(chars);
+            return pos == TString::npos ? TString{} : s.substr(0, pos + 1);
+        }
+
+        template <typename TString = std::string_view>
+        constexpr static TString trimRight(const TString &s) { return trimRight(s, g_whitespace<typename TString::value_type>); }
+
+        template <typename TString = std::string_view>
+        constexpr static TString trim(const TString &s, const std::type_identity_t<TString> &chars)
+        {
+            return trimLeft(trimRight(s, chars), chars);
+        }
+
+        template <typename TString = std::string_view>
+        constexpr static TString trim(const TString &s) { return trim(s, g_whitespace<typename TString::value_type>); }
+
+        static constexpr bool isEmptyOrWhitespace(const std::string_view &sv) {
+            return sv.find_first_not_of(" \t\n\r\f\v") == std::string_view::npos;
+        }
+    };
+
 } // namespace lodestone::common::util
 
 constexpr uint64_t operator""_hash(const char *s, const size_t l) {

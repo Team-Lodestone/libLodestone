@@ -23,19 +23,19 @@ namespace lodestone::minecraft::java::infdev::zone {
     constexpr uint16_t EXPECTED_VERSION = 0;
 
     class InfdevZoneIo : public conversion::io::LevelIO<&identifiers::INF_624_ZONE_IO, const
-                             common::conversion::io::options::OptionPresets::CommonChunkReadOptions, const
-                             common::conversion::io::options::OptionPresets::CommonChunkWriteOptions>,
+                             CommonChunkReadOptions, const
+                             CommonChunkWriteOptions>,
                          public conversion::registry::RegistryIdentifierRelations<
                              conversion::registry::RegistryIdentifierRelation<&conversion::identifiers::CHUNK_IO, const
                                  chunk::InfdevChunkIO, &identifiers::INF_624_CHUNK_IO,
                                  conversion::registry::ChunkIORegistry>
                          > {
     public:
-        std::unique_ptr<level::Level>
-        read(const common::conversion::io::options::OptionPresets::CommonChunkReadOptions &options) const override;
+        lodestone::common::safety::Result<std::unique_ptr<level::Level>>
+        read(const CommonChunkReadOptions &options) const override;
 
-        void write(level::Level *c,
-                   const common::conversion::io::options::OptionPresets::CommonChunkWriteOptions &options)
+        lodestone::common::safety::Status<> write(level::Level *c,
+                   const CommonChunkWriteOptions &options)
         const override;
     };
 }

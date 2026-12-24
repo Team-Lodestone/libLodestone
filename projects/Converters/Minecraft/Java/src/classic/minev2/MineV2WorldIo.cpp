@@ -14,7 +14,7 @@
 #include <BinaryIO/stream/BinaryOutputStream.h>
 
 namespace lodestone::minecraft::java::classic::minev2 {
-    std::unique_ptr<lodestone::level::world::World> MineV2WorldIo::read(const common::conversion::io::options::OptionPresets::CommonReadOptions &options) const {
+    lodestone::common::safety::Result<std::unique_ptr<level::world::World>> MineV2WorldIo::read(const CommonReadOptions &options) const {
         bio::stream::BinaryInputStream bis(options.input);
 
         const uint32_t sig = bis.readBE<uint32_t>();
@@ -30,8 +30,7 @@ namespace lodestone::minecraft::java::classic::minev2 {
 
         const MineV2LevelIo *lio = this->getAsByRelation<const MineV2LevelIo, &lodestone::conversion::identifiers::LEVEL_IO>();
 
-        std::unique_ptr<level::Level> unique =
-            lio->read( common::conversion::io::options::OptionPresets::CommonReadOptions {
+        auto res = lio->read(CommonReadOptions {
             conversion::io::options::fs::file::FileReaderOptions {
                 bis.getStream()
             },
@@ -40,10 +39,13 @@ namespace lodestone::minecraft::java::classic::minev2 {
             }
         }); // todo: proper version!!!!
 
-        return std::make_unique<MineV2World>(std::move(unique), name, author);
+        if (!res)
+            return std::unexpected(std::move(res.error()));
+
+        return std::make_unique<MineV2World>(std::move(*res), name, author);
     }
 
-    void MineV2WorldIo::write(level::world::World *w, const MineV2WriteOptions &options)
+    lodestone::common::safety::Status<> MineV2WorldIo::write(level::world::World *w, const MineV2WriteOptions &options)
         const {
         bio::stream::BinaryOutputStream bos(options.output);
 
@@ -61,7 +63,7 @@ namespace lodestone::minecraft::java::classic::minev2 {
         bos.writeBE<uint64_t>(w->getCreationTime());
 
         const MineV2LevelIo *lio = this->getAsByRelation<const MineV2LevelIo, &lodestone::conversion::identifiers::LEVEL_IO>();
-        lio->write(w->getLevel(options.level), common::conversion::io::options::OptionPresets::CommonWriteOptions {
+        return lio->write(w->getLevel(options.level), CommonWriteOptions {
             conversion::io::options::fs::file::FileWriterOptions {
                 bos.getStream()
             },

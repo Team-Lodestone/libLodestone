@@ -13,6 +13,8 @@
 
 namespace lodestone::level::properties {
     class ReflectiveProperties {
+    protected:
+        constexpr ReflectiveProperties() = default;
       public:
 #define ADD_FIELD_PROPERTY(n, f)                                                  \
     case n##_hash:                                                             \
@@ -36,12 +38,12 @@ namespace lodestone::level::properties {
 
         template <typename T>
         std::unique_ptr<TemplatedProperty<T>> getProperty(const std::string &name) {
-            return common::util::Casts::dynamic_unique_pointer_cast<TemplatedProperty<T>>(getProperty(name));
+            return common::util::casts::dynamic_unique_pointer_cast<TemplatedProperty<T>>(getProperty(name));
         }
 
         template <typename T>
         std::unique_ptr<TemplatedProperty<T>> getPropertyOr(const std::string &name, T value) {
-            std::unique_ptr<TemplatedProperty<T>> prop = common::util::Casts::dynamic_unique_pointer_cast<TemplatedProperty<T>>(getProperty(name));
+            std::unique_ptr<TemplatedProperty<T>> prop = common::util::casts::dynamic_unique_pointer_cast<TemplatedProperty<T>>(getProperty(name));
             if (prop == nullptr) {
                 return std::make_unique<TemplatedProperty<T>>(value);
             }

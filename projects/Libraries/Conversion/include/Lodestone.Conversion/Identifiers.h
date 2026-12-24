@@ -10,14 +10,6 @@ namespace lodestone::conversion::identifiers {
     // Block data
     inline constexpr const common::registry::Identifier ABSTRACT_BLOCK_DATA = {
         "lodestone", "abstract_block_data"};
-    inline constexpr const common::registry::Identifier CLASSIC_BLOCK_DATA = {
-        "lodestone", "classic_block_data"};
-    inline constexpr const common::registry::Identifier NUMERIC_BLOCK_DATA = {
-        "lodestone", "numeric_block_data"};
-    inline constexpr const common::registry::Identifier EXTENDED_NUMERIC_BLOCK_DATA = {
-        "lodestone", "extended_numeric_block_data"};
-    inline constexpr const common::registry::Identifier FLATTENED_BLOCK_DATA = {
-        "lodestone", "flattened_block_data"};
 
     // Registries
     inline constexpr const common::registry::Identifier PLAYER_IO_REGISTRY = {

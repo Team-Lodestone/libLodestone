@@ -17,7 +17,9 @@
 #include <Lodestone.Level/types/Vec2.h>
 
 namespace lodestone::minecraft::java::mcregion::region {
-    class McRegionRegionIO : public common::conversion::io::RegionIO<&identifiers::MCREGION_REGION_IO, const common::conversion::io::options::OptionPresets::CommonChunkReadOptions, const common::conversion::io::options::OptionPresets::CommonChunkWriteOptions>,
+    using namespace common::conversion::io::options::presets;
+
+    class McRegionRegionIO : public common::conversion::io::RegionIO<&identifiers::MCREGION_REGION_IO, const CommonChunkReadOptions, const CommonChunkWriteOptions>,
     public conversion::registry::RegistryIdentifierRelations<
         conversion::registry::RegistryIdentifierRelation<&conversion::identifiers::CHUNK_IO, const chunk::McRegionChunkIO, &identifiers::MCREGION_CHUNK_IO, conversion::registry::ChunkIORegistry>,
         conversion::registry::RegistryIdentifierRelation<&identifiers::NBT_CHUNK_IO, const chunk::McRegionNbtChunkIO, &identifiers::MCREGION_NBT_CHUNK_IO, conversion::registry::ChunkIORegistry>
@@ -26,13 +28,13 @@ namespace lodestone::minecraft::java::mcregion::region {
         static constexpr int CHUNK_COUNT = 1024;
         static constexpr int SECTOR_SIZE = 4096;
 
-        std::unique_ptr<common::region::Region>
-        read(const common::conversion::io::options::OptionPresets::CommonChunkReadOptions &options) const override;
+        lodestone::common::safety::Result<std::unique_ptr<common::region::Region>>
+        read(const CommonChunkReadOptions &options) const override;
 
         // We take coords here so we don't have to convert our existing Level
         // into a Region. The coords are enough information to correctly write
         // the chunks
-        void write(lodestone::level::Level *c, const common::conversion::io::options::OptionPresets::CommonChunkWriteOptions &options) const override;
+        lodestone::common::safety::Status<> write(lodestone::level::Level *c, const CommonChunkWriteOptions &options) const override;
     };
 } // namespace lodestone::minecraft::java::mcregion::region
 

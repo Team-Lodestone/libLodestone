@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION VERSION 3.30)
 project(Lodestone.Level)
 
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 23)
 
 set(FILES
         include/Lodestone.Level/Level.h
@@ -81,6 +81,8 @@ set(FILES
         include/Lodestone.Level/coords/ChunkCoordinates.h
         src/coords/SectionCoordinates.cpp
         include/Lodestone.Level/coords/SectionCoordinates.h
+
+        include/Lodestone.Level/types/Range.h
 )
 
 # if (CMAKE_BUILD_TYPE STREQUAL "Debug")

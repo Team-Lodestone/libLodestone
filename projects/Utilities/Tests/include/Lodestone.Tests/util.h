@@ -3,45 +3,16 @@
 //
 #ifndef LODESTONE_TESTS_UTIL_H
 #define LODESTONE_TESTS_UTIL_H
-#include <chrono>
-#include <filesystem>
-#include <iostream>
 
-#include <Lodestone.Common/util/Logging.h>
+#include <filesystem>
+#include <functional>
+
+#include <Lodestone.Common/safety/Safety.h>
+
+#include <Lodestone.Common/string/StringSerializable.h>
+#include <TestFramework/test/result/TestResult.h>
 
 namespace lodestone::tests::util {
-    template <class... Args>
-    constexpr void runTest(void (*test)(Args...), const char *const type,
-                           const std::string &name, Args... args) {
-        LOG_INFO("Running test \"" << type << "::" << name << "\"");
-
-        auto startTime = std::chrono::high_resolution_clock::now();
-
-#if ALLOW_THROW != true
-        try {
-#endif
-            // reset clock since inside try block
-            startTime = std::chrono::high_resolution_clock::now();
-
-            test(args...);
-
-            const std::chrono::duration<double, std::milli> duration =
-                std::chrono::high_resolution_clock::now() - startTime;
-
-            std::cout << "[" << type << "] \"" << name << "\" finished after "
-                      << duration.count() << "ms" << std::endl;
-#if ALLOW_THROW != true
-        } catch (const std::exception &e) {
-            const std::chrono::duration<double, std::milli> duration =
-                std::chrono::high_resolution_clock::now() - startTime;
-
-            std::cerr << "[" << type << "] \"" << name << "\" failed after "
-                      << duration.count() << "ms" << " due to " << e.what()
-                      << std::endl;
-        }
-#endif
-    }
-
 #define _OPEN_FILE_STREAM(path, out, name)                                     \
     std::ifstream name(util::INPUT_FOLDER / path, std::ifstream::binary);      \
                                                                                \
@@ -77,13 +48,9 @@ namespace lodestone::tests::util {
 #define OPEN_WRITE_FILE_STREAM(path) _OPEN_WRITE_FILE_STREAM(path, out)
 #define WRITE_FILE(path, data, size) _WRITE_FILE(path, data, size, out)
 
-#define ADD_TEST(testName, ...)                                                \
-    if (testName)                                                              \
-    lodestone::tests::util::runTest(__VA_ARGS__)
-
-#define ADD_TESTS(testName, func, ...)                                         \
-    if (testName)                                                              \
-    func(__VA_ARGS__)
+    //inline so to not compile unused tests into the final exec
+#define DEFINE_TEST_FUNC(name, ...) inline tfw::test::result::TestResult name(tfw::test::logging::loggers::ITestLogger &logger __VA_OPT__(,) __VA_ARGS__)
+#define DEFINE_STATIC_TEST_FUNC(name, ...) static DEFINE_TEST_FUNC(name, __VA_ARGS__)
 
     const std::filesystem::path INPUT_FOLDER =
         std::filesystem::weakly_canonical(
@@ -95,6 +62,40 @@ namespace lodestone::tests::util {
     namespace types {
         static constexpr const char *const MAIN = "main";
     } // namespace types
+
+
+    inline tfw::test::result::TestResult constructResult(const common::safety::Status<> &status) {
+        return tfw::test::result::TestResult(status.has_value());
+    }
+
+    inline tfw::test::result::TestResult constructResult(const common::safety::Status<> &status, const std::function<std::string()> &reasonFunc) {
+        if (!status)
+            return constructResult(status);
+
+        return tfw::test::result::TestResult(status.has_value(), reasonFunc());
+    };
+
+    template <typename T>
+    inline tfw::test::result::TestResult constructResult(const common::safety::Result<T> &result) {
+        return tfw::test::result::TestResult(result.has_value());
+    }
+
+    template <typename T>
+    inline tfw::test::result::TestResult constructResult(const common::safety::Result<T> &result, const std::function<std::string()> &reasonFunc) {
+        if (!result)
+            return constructResult(result);
+
+        return tfw::test::result::TestResult(result.has_value(), reasonFunc());
+    };
+
+    template <typename T>
+    requires std::derived_from<T, lodestone::common::string::StringSerializable>
+    inline tfw::test::result::TestResult constructResult(const common::safety::Result<T> &result) {
+        if (!result)
+            return constructResult(result);
+
+        return tfw::test::result::TestResult(result.has_value(), result->toString());
+    };
 } // namespace lodestone::tests::util
 
 #endif // LODESTONE_UTIL_H

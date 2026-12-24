@@ -10,8 +10,8 @@
 #include <libnbt++/tag_list.h>
 
 namespace lodestone::minecraft::java::mcregion::player {
-    std::unique_ptr<level::entity::Player>
-    McRegionNbtPlayerIO::read(const common::conversion::io::options::OptionPresets::CommonNbtFilesystemReadOptions &options) const {
+    lodestone::common::safety::Result<std::unique_ptr<level::entity::Player>>
+    McRegionNbtPlayerIO::read(const CommonNbtFilesystemReadOptions &options) const {
         // FOR LATER
         // I was accidentally reading from Project Poseidon player files which
         // included some UUID long uuidLeast =
@@ -75,8 +75,8 @@ namespace lodestone::minecraft::java::mcregion::player {
         return p;
     }
 
-    void McRegionNbtPlayerIO::write(level::entity::Player *c,
-       const common::conversion::io::options::OptionPresets::NbtOutputWriteOptions<
+    lodestone::common::safety::Status<> McRegionNbtPlayerIO::write(level::entity::Player *c,
+       const NbtOutputWriteOptions<
         const conversion::io::options::EmptyOptions> &options) const {
 
         nbt::tag_compound playerTag{};
@@ -134,17 +134,18 @@ namespace lodestone::minecraft::java::mcregion::player {
         playerTag.put("Sleeping", sleeping ? static_cast<int8_t>(1) : static_cast<int8_t>(0));
 
         options.output.emplace<nbt::tag_compound>("Player", playerTag);
+
+        return {};//TODO error handling
     }
 
-    std::unique_ptr<lodestone::level::entity::Player>
-    McRegionPlayerIO::read(const common::conversion::io::options::OptionPresets::CommonPlayerReadOptions &options) const {
+    lodestone::common::safety::Result<std::unique_ptr<level::entity::Player>>
+    McRegionPlayerIO::read(const CommonPlayerReadOptions &options) const {
         nbt::io::stream_reader streamReader(options.input, endian::big);
         auto root = streamReader.read_compound();
 
         const McRegionNbtPlayerIO *io = this->getAsByRelation<const McRegionNbtPlayerIO, &identifiers::NBT_PLAYER_IO>();
-        return io->read(common::conversion::io::options::OptionPresets::CommonNbtFilesystemReadOptions {
-            common::conversion::io::options::OptionPresets::CommonNbtReadOptions {
-                common::conversion::io::options::NbtReaderOptions {
+        return io->read(CommonNbtFilesystemReadOptions {
+            CommonNbtReadOptions {common::conversion::io::options::NbtReaderOptions {
                     *root.second
                 },
                 conversion::io::options::versioned::VersionedOptions {
@@ -155,11 +156,12 @@ namespace lodestone::minecraft::java::mcregion::player {
                 options.path
             }
         });
+
+        return {};//TODO error handling
     }
 
-    void McRegionPlayerIO::write(lodestone::level::entity::Player *p,
-        const lodestone::minecraft::common::conversion::io::options::
-        OptionPresets::CommonWriteOptions &options) const {
+    lodestone::common::safety::Status<> McRegionPlayerIO::write(lodestone::level::entity::Player *p,
+        const CommonWriteOptions &options) const {
     }
 
 } // namespace lodestone::minecraft::java::mcregion::player

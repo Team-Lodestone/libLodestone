@@ -41,14 +41,15 @@ bool lodestone::core::version::VersionRegistry::isValid(const common::registry::
     return this->isValid(identifier.getNamespace(), identifier.getPath());
 }
 
-bool lodestone::core::version::VersionRegistry::isValid(const std::string& edition, const std::string& version) const {
+bool lodestone::core::version::VersionRegistry::isValid(const std::string_view &edition,
+                                                        const std::string_view &version) const {
     const auto it = m_editions.find(edition);
 
     return it != m_editions.end() &&
            it->second.contains(version);
 }
 
-std::unordered_set<std::string>
+std::unordered_set<std::string, lodestone::core::version::StringHasher, std::equal_to<> >
 lodestone::core::version::VersionRegistry::getVersions(const std::string &edition) const {
     const auto it = m_editions.find(edition);
 
@@ -84,10 +85,10 @@ std::optional<int> lodestone::core::version::VersionRegistry::getVersionId(
 }
 
 std::optional<int> lodestone::core::version::VersionRegistry::getVersionId(
-    const lodestone::common::registry::Identifier &identifier
+    const common::registry::Identifier &identifier
 ) const {
     const auto it = m_versionIds.find(
-        std::string(identifier.getNamespace()) + ":" + identifier.getPath()
+        std::string(identifier.getNamespace()) + ":" + std::string(identifier.getPath())
     );
 
     if (it == m_versionIds.end())
@@ -114,7 +115,9 @@ std::optional<std::string> lodestone::core::version::VersionRegistry::getEdition
     return it->second.first;
 }
 
-std::unordered_map<std::string, std::unordered_set<std::string> >
+std::unordered_map<std::string, std::unordered_set<std::string, lodestone::core::version::StringHasher, std::equal_to
+        <> >
+    , lodestone::core::version::StringHasher, std::equal_to<> >
 lodestone::core::version::VersionRegistry::getEditions() const {
     return m_editions;
 }

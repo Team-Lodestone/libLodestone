@@ -3,60 +3,93 @@
 //
 #include "Lodestone.Minecraft.Java/conversion/classic/minev2/MineV2LevelIo.h"
 
-#include <ranges>
-
-#include "Lodestone.Level/FiniteLevel.h"
-#include "Lodestone.Minecraft.Java/LodestoneJava.h"
-#include <Lodestone.Common/Indexing.h>
-#include <Lodestone.Conversion/block/BlockIO.h>
-#include <Lodestone.Conversion/block/data/ClassicBlockData.h>
+#include <algorithm>
+#include <climits>
+#include <vector>
 
 #include <BinaryIO/stream/BinaryInputStream.h>
 #include <BinaryIO/stream/BinaryOutputStream.h>
-
 #include <Lodestone.Common/util/Math.h>
+#include "Lodestone.Minecraft.Java/block/data/ClassicBlockData.h"
+
+#include "Lodestone.Level/FiniteLevel.h"
+#include "Lodestone.Level/chunk/ImmutableChunk.h"
+#include "Lodestone.Minecraft.Java/LodestoneJava.h"
 
 namespace lodestone::minecraft::java::classic::minev2 {
 
-    std::unique_ptr<lodestone::level::Level>
-    MineV2LevelIo::read(const common::conversion::io::options::OptionPresets::CommonReadOptions &options) const {
+    lodestone::common::safety::Result<std::unique_ptr<level::Level>>
+    MineV2LevelIo::read(const ReadOptions &options) const {
         bio::stream::BinaryInputStream bis(options.input);
 
         const int width = bis.readBE<uint16_t>();
         const int depth = bis.readBE<uint16_t>();
         const int height = bis.readBE<uint16_t>();
 
-        std::unique_ptr<level::FiniteLevel> l =
-            std::make_unique<level::FiniteLevel>(level::types::Bounds2i{
-                {0, 0},
-                {
-                    lodestone::common::util::Math::ceilDiv(level::coords::ChunkCoordinates::blockToChunkCoord(width) - 1,
-                                                           level::coords::ChunkCoordinates::blockToChunkCoord(lodestone::common::constants::CHUNK_WIDTH)),
-                    lodestone::common::util::Math::ceilDiv(level::coords::ChunkCoordinates::blockToChunkCoord(depth) - 1,
-                                                           level::coords::ChunkCoordinates::blockToChunkCoord(lodestone::common::constants::CHUNK_DEPTH))
-                }
-            });
+        const int chunksX = lodestone::common::util::Math::ceilDiv(width, lodestone::common::constants::CHUNK_WIDTH);
+        const int chunksZ = lodestone::common::util::Math::ceilDiv(depth, lodestone::common::constants::CHUNK_DEPTH);
 
-        const std::unique_ptr<lodestone::conversion::block::version::BlockIO>
-            bio = LodestoneJava::getInstance()->m_blockIo.getIo(options.version);
+        auto l = std::make_unique<level::FiniteLevel>(level::types::Bounds2i{
+            {0, 0},
+            {std::max(0, chunksX - 1), std::max(0, chunksZ - 1)}
+        });
 
-        for (int y = 0; y < height; y++) {
-            for (int z = 0; z < depth; z++) {
-                for (int x = 0; x < width; x++) {
-                    const uint8_t bb = bis.readByte();
+        const size_t total = static_cast<size_t>(width) * depth * height;//total blocks
+        const size_t totalSlice = static_cast<size_t>(width) * depth;//total blocks in slice
+        if (total == 0) {
+            return l;
+        }
+
+        std::vector<level::chunk::Chunk *> chunks(static_cast<size_t>(chunksX) * chunksZ);
+        for (int cz = 0; cz < chunksZ; ++cz) {
+            for (int cx = 0; cx < chunksX; ++cx) {
+                chunks[cz * chunksX + cx] = l->getChunkCreate(cx, cz, height);//allocate chunks for whole level size
+            }
+        }
+
+        const auto pipeline = LodestoneJava::getInstance()->m_blockIo.getIo(options.version);
+
+        const std::vector<uint8_t> blocks = bis.readOfSizeVec(total);
+        std::vector<int16_t> heightmap(totalSlice, 0);
+
+        size_t idx = 0;
+        for (int y = 0; y < height; ++y) {
+            for (int z = 0; z < depth; ++z) {
+                const int cz = z >> 4;
+                const int lz = z & 15;
+
+                level::chunk::Chunk *const *rc = &chunks[cz * chunksX];
+                int16_t *rh = &heightmap[static_cast<size_t>(z) * width];
+
+                for (int x = 0; x < width; ++x) {
+                    const uint8_t bb = blocks[idx++];
 
 #ifdef USE_RISKY_OPTIMIZATIONS
-                    if (bb == 0) // since air is id 0
-                        continue; // this skips us having to convert the block
+                    if (bb == 0)
+                        continue;
 #endif
 
                     level::block::instance::BlockInstance b =
-                        bio->convertBlockToInternal(
-                            lodestone::conversion::block::data::
-                            ClassicBlockData(bb));
-                    if (b.getBlock() !=
-                        level::block::BlockRegistry::s_defaultBlock)
-                        l->setBlockCreate(std::move(b), x, y, z, height);
+                        pipeline->convertBlockToInternal(block::data::ClassicBlockData(bb));
+
+                    if (b.getBlock() != level::block::BlockRegistry::s_defaultBlock) {
+                        rc[x >> 4]->setBlockRaw(std::move(b), x & 15, y, lz);
+                        rh[x] = static_cast<int16_t>(y + 1);
+                    }
+                }
+            }
+        }
+
+        for (int z = 0; z < depth; ++z) {
+            const int cz = z >> 4;
+            const int lz = z & 15;
+
+            level::chunk::Chunk *const *rc = &chunks[cz * chunksX];
+            const int16_t *rh = &heightmap[static_cast<size_t>(z) * width];
+
+            for (int x = 0; x < width; ++x) {
+                if (rh[x] != 0) {
+                    rc[x >> 4]->setHeightAt(rh[x], x & 15, lz);
                 }
             }
         }
@@ -64,41 +97,64 @@ namespace lodestone::minecraft::java::classic::minev2 {
         return l;
     }
 
-    void MineV2LevelIo::write(level::Level *l, const common::conversion::io::options::OptionPresets::CommonWriteOptions &options) const {
+    lodestone::common::safety::Status<> MineV2LevelIo::write(
+        level::Level *l,
+        const CommonWriteOptions &options
+    ) const {
         bio::stream::BinaryOutputStream bos(options.output);
-        const std::unique_ptr<lodestone::conversion::block::version::BlockIO>
-            bio = LodestoneJava::getInstance()->m_blockIo.getIo(options.version);
+        const auto pipeline = LodestoneJava::getInstance()->m_blockIo.getIo(options.version);
 
         auto [min, max] = l->getBlockBounds();
 
-        const int w = (max.x - min.x + 1);
-        const int h = (max.y - min.y);
-        const int d = (max.z - min.z + 1);
+        const int w = max.x - min.x + 1;
+        const int h = max.y - min.y;
+        const int d = max.z - min.z + 1;
 
         bos.writeBE<uint16_t>(w);
         bos.writeBE<uint16_t>(d);
         bos.writeBE<uint16_t>(h);
 
-        for (int y = 0; y < h; y++) {
-            for (int z = 0; z < d; z++) {
-                for (int x = 0; x < w; x++) {
-                    const level::block::instance::BlockInstance &b =
-                        l->getBlock(x + min.x, y + min.y, z + min.z);
+        const level::chunk::Chunk *const emptyChunk = level::chunk::ImmutableChunk::getInstance();
 
-                    uint8_t v = 0;
-                    if (b.getBlock() !=
-                        level::block::BlockRegistry::s_defaultBlock) {
-                        if (const lodestone::conversion::block::data::
-                            AbstractBlockData *bl =
-                                bio->convertBlockFromInternal(&b))
-                            v = bl->as<lodestone::conversion::block::data::
-                                    ClassicBlockData>()
-                                ->getId();
+        std::vector<uint8_t> rb(static_cast<size_t>(w) * d);
+
+        for (int y = 0; y < h; ++y) {
+            size_t idx = 0;
+            for (int z = 0; z < d; ++z) {
+                const int worldZ = z + min.z;
+                const int cz = level::coords::ChunkCoordinates::blockToChunkCoord(worldZ);
+                const int lz = level::coords::ChunkCoordinates::blockToLocalChunkZ(worldZ);
+
+                int lcx = INT_MIN;
+                const level::chunk::Chunk *chunk = emptyChunk;
+
+                for (int x = 0; x < w; ++x) {
+                    const int gx = x + min.x;
+
+                    const int cx = level::coords::ChunkCoordinates::blockToChunkCoord(gx);
+                    if (cx != lcx) {
+                        lcx = cx;
+                        const auto *f = l->getChunk(cx, cz);
+                        chunk = f ? f : emptyChunk;
                     }
 
-                    bos << v;
+                    const level::block::instance::BlockInstance &b =
+                        chunk->getBlock(level::coords::ChunkCoordinates::blockToLocalChunkX(gx), y + min.y, lz);
+
+                    uint8_t v = 0;
+                    if (b.getBlock() != level::block::BlockRegistry::s_defaultBlock) {
+                        if (const auto data = pipeline->convertBlockFromInternal(&b)) {
+                            v = data->as<block::data::ClassicBlockData>()->getId();
+                        }
+                    }
+
+                    rb[idx++] = v;
                 }
             }
+
+            options.output.write(reinterpret_cast<const char *>(rb.data()), static_cast<std::streamsize>(rb.size()));
         }
+
+        return {};
     }
 } // namespace lodestone::minecraft::java::classic::minev2

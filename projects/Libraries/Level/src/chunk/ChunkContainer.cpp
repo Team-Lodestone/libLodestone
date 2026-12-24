@@ -50,7 +50,7 @@ namespace lodestone::level::chunk {
                 "Tried to place chunk over existing chunk at coordinates {}",
                 coords.toString()));
         if (!isChunkInBounds(coords))
-            throw new std::runtime_error("Attempted to place a chunk past the "
+            throw std::runtime_error("Attempted to place a chunk past the "
                                          "bounds of the ChunkContainer");
 
         chunk->attach(this);
@@ -64,7 +64,7 @@ namespace lodestone::level::chunk {
                 "Tried to place chunk over existing chunk at coordinates {}",
                 coords.toString()));
         if (!isChunkInBounds(coords))
-            throw new std::runtime_error("Attempted to place a chunk past the "
+            throw std::runtime_error("Attempted to place a chunk past the "
                                          "bounds of the ChunkContainer");
 
         chunk->attach(this, coords);

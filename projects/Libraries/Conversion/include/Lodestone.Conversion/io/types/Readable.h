@@ -8,9 +8,11 @@ namespace lodestone::conversion::io::types {
     template <typename R, typename RO = void>
     class Readable {
     public:
+        using ReadOptions = RO;
+
         virtual ~Readable() = default;
 
-        virtual R read(RO& options) const = 0;
+        virtual lodestone::common::safety::Result<R> read(RO& options) const = 0;
     };
 }
 

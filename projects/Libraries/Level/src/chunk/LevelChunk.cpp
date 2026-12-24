@@ -66,7 +66,7 @@ namespace lodestone::level::chunk {
 
     void LevelChunk::calculateHeightmapAtColumn(const int localX, const int localZ,
                                                const int startHeight) {
-        for (int y = startHeight; y >= 0; y--) {
+        for (int y = startHeight - 1; y >= 0; y--) {
             const block::instance::BlockInstance &s = getBlock(localX, y, localZ);
             if (!s.getBlock()->heightmapShouldIgnore()) {
                 setHeightAt(y + 1, localX, localZ);

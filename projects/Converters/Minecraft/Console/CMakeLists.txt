@@ -4,7 +4,7 @@ set(PROJECT_VERSION_DEV 1) # used for dev versions, otherwise blank
 
 set(LODESTONE_PROJECT_DESCRIPTION "Minecraft: Legacy Console Edition converters")
 
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 23)
 
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
