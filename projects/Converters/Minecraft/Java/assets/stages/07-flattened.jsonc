@@ -1,7 +1,7 @@
 {
   "name": "Flattened",
   "versions": {
-    "17w47a": { "data_version": 1451, "save_format_version": 19133 },
+    "17w47a": { "type": "snapshot", "data_version": 1451, "save_format_version": 19133 },
     "1.13": { "data_version": 1519, "save_format_version": 19133 }
   }
 }
