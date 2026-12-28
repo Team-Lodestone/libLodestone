@@ -5,7 +5,6 @@
 #include "Lodestone.Tests/tests/conversion/IndevTests.h"
 
 #include <Lodestone.Conversion/registry/Registries.h>
-#include <Lodestone.Minecraft.Java/Version.h>
 #include <Lodestone.Minecraft.Java/conversion/indev/McLevelLevelIo.h>
 #include <TestFramework/TestFramework.h>
 #include <filesystem>
@@ -16,6 +15,8 @@
 #include <Lodestone.Minecraft.Java/conversion/classic/minev1/MineV1LevelIo.h>
 
 #include <Lodestone.Visualizer/Visualizer.h>
+
+#include <Lodestone.Minecraft.Java/registrar/AlphaBlockRuleRegistrar.h>
 #include "Lodestone.Tests/util.h"
 
 namespace lodestone::tests::test {
@@ -39,7 +40,7 @@ namespace lodestone::tests::test {
 
         auto lvl = inputIo->read(minecraft::common::conversion::io::options::presets::CommonReadOptions {
             conversion::io::options::fs::file::FileReaderOptions { zstrm },
-conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraft::java::IndevStage::in20100219) }
+conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraft::java::versions::indev::Index::in20100219) }
         });
 
         if (!lvl)
@@ -58,7 +59,7 @@ conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraf
 
         auto res = io->write(wld, minecraft::java::mcregion::world::McRegionWorldIo::WriteOptions {
             conversion::io::options::fs::FilesystemPathOptions { outputFolder },
-conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraft::java::BetaStage::b1_3) }
+conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraft::java::versions::beta::Index::b1_3) }
                   });
         if (!res)
             return util::constructResult(res);
@@ -88,7 +89,7 @@ conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraf
 
         auto lvl = inputIo->read(minecraft::java::classic::minev1::MineV1LevelIo::ReadOptions {
             conversion::io::options::fs::file::FileReaderOptions { zstrm },
-conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraft::java::PreClassicStage::rd161348) }
+conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraft::java::versions::pre_classic::Index::rd161348) }
         });
         if (!lvl)
             return util::constructResult(lvl);
@@ -104,7 +105,7 @@ conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraf
 
         auto res = io->write(lvl->get(), minecraft::java::indev::McLevelLevelIo::WriteOptions {
             conversion::io::options::fs::file::FileWriterOptions { ofstrm },
-conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraft::java::IndevStage::in20100219) }
+conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraft::java::versions::indev::Index::in20100219) }
         });
 
         if (!res)

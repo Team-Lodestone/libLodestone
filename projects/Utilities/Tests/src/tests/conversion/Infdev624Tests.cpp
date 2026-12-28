@@ -10,7 +10,6 @@
 #include <Lodestone.Level/world/World.h>
 #include <Lodestone.Minecraft.Common/conversion/io/options/OptionPresets.h>
 #include <Lodestone.Minecraft.Java/Identifiers.h>
-#include <Lodestone.Minecraft.Java/Version.h>
 #include <Lodestone.Minecraft.Java/conversion/infdev/InfdevWorldIo.h>
 #include <TestFramework/TestFramework.h>
 #include <filesystem>
@@ -18,6 +17,8 @@
 #include <Lodestone.Minecraft.Java/conversion/alpha/AlphaWorldIo.h>
 
 #include <Lodestone.Minecraft.Common/block/Blocks.h>
+
+#include <Lodestone.Minecraft.Java/registrar/AlphaBlockRuleRegistrar.h>
 #include "Lodestone.Tests/util.h"
 #include "Lodestone.Tests/util/ZipUtils.h"
 
@@ -42,7 +43,7 @@ namespace lodestone::tests::test {
         const auto *inputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const minecraft::java::infdev::world::InfdevWorldIo>(minecraft::java::identifiers::INF_624_WORLD_IO);
         const auto w = inputIo->read(CommonFilesystemOptions {
             conversion::io::options::fs::FilesystemPathOptions { temp_dir },
-            conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraft::java::InfdevStage::inf20100624) }
+            conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraft::java::versions::infdev::Index::inf20100624) }
         });
 
         return util::constructResult(w);
@@ -74,9 +75,9 @@ namespace lodestone::tests::test {
         wld->addLevel(level::world::World::Dimension::OVERWORLD, std::move(defaultLvl));
 
         const auto *outputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const minecraft::java::infdev::world::InfdevWorldIo>(minecraft::java::identifiers::INF_624_WORLD_IO);
-        outputIo->write(wld.get(), CommonFilesystemOptions {
+        auto result = outputIo->write(wld.get(), CommonFilesystemOptions {
             conversion::io::options::fs::FilesystemPathOptions { outputFolder },
-            conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraft::java::InfdevStage::inf20100624) }
+            conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraft::java::versions::infdev::Index::inf20100624) }
                   });
 
         return tfw::test::result::TestResult(true, wld->toString());

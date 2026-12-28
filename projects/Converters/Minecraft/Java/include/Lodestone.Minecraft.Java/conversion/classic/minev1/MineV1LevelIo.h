@@ -9,7 +9,6 @@
 #include <Lodestone.Conversion/io/options/fs/file/FileReaderOptions.h>
 
 #include "Lodestone.Minecraft.Java/Identifiers.h"
-#include "Lodestone.Minecraft.Java/Version.h"
 #include <Lodestone.Minecraft.Common/conversion/io/options/OptionPresets.h>
 
 namespace lodestone::minecraft::java {

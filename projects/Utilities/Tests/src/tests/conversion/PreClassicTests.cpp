@@ -10,8 +10,9 @@
 #include <libnbt++/io/izlibstream.h>
 #include <Lodestone.Conversion/registry/Registries.h>
 #include <Lodestone.Minecraft.Java/Identifiers.h>
-#include <Lodestone.Minecraft.Java/Version.h>
 #include <Lodestone.Minecraft.Java/conversion/classic/minev1/MineV1LevelIo.h>
+
+#include <Lodestone.Minecraft.Java/registrar/AlphaBlockRuleRegistrar.h>
 #include "Lodestone.Tests/util.h"
 
 namespace lodestone::tests::test {
@@ -39,7 +40,7 @@ namespace lodestone::tests::test {
                 zstrm
             },
             conversion::io::options::versioned::VersionedOptions {
-                static_cast<int>(minecraft::java::PreClassicStage::rd131655)
+                static_cast<int>(minecraft::java::versions::pre_classic::Index::rd131655)
             }
         });
 

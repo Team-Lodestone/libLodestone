@@ -6,10 +6,7 @@
 #include <Lodestone.Conversion/io/ObjectIOs.h>
 #include <Lodestone.Conversion/registry/RegistryRelations.h>
 
-#include <libnbt++/tag_compound.h>
-
 #include "Lodestone.Minecraft.Java/Identifiers.h"
-#include "Lodestone.Minecraft.Java/Version.h"
 #include <Lodestone.Conversion/registry/Registries.h>
 #include <Lodestone.Minecraft.Common/conversion/io/ObjectIOs.h>
 #include <Lodestone.Minecraft.Common/conversion/io/options/OptionPresets.h>

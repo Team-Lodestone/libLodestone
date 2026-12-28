@@ -16,7 +16,6 @@
 #include <Lodestone.Level/world/World.h>
 
 #include "Lodestone.Minecraft.Java/Identifiers.h"
-#include "Lodestone.Minecraft.Java/Version.h"
 #include "Lodestone.Minecraft.Java/conversion/alpha/AlphaWorldIo.h"
 #include "Lodestone.Minecraft.Java/conversion/anvil/jungle/JungleAnvilWorldIo.h"
 #include "Lodestone.Minecraft.Java/conversion/classic/minev1/MineV1LevelIo.h"
@@ -24,6 +23,8 @@
 #include "Lodestone.Minecraft.Java/conversion/indev/McLevelLevelIo.h"
 #include "Lodestone.Minecraft.Java/conversion/infdev/InfdevWorldIo.h"
 #include "Lodestone.Minecraft.Java/conversion/mcregion/McRegionWorldIo.h"
+#include "Lodestone.Minecraft.Java/registrar/AlphaBlockRuleRegistrar.h"
+#include "Lodestone.Minecraft.Java/versioning/Version.h"
 
 namespace lodestone::minecraft::java::io {
     namespace options {
@@ -43,7 +44,7 @@ namespace lodestone::minecraft::java::io {
         Version last;
 
         [[nodiscard]]
-        constexpr bool contains(const Version version) const {
+        constexpr bool contains(const Version &version) const {
             return version >= first && version <= last;
         }
     };
@@ -113,8 +114,8 @@ namespace lodestone::minecraft::java::io {
             {
                 .identifier = &identifiers::ALPHA_WORLD_IO,
                 .ranges = {
-                    {.first = Version::inf20100607, .last = Version::inf20100618},
-                    {.first = Version::inf20100625_1917, .last = Version::inf20100629}
+                    {.first = versions::infdev::inf20100607, .last = versions::infdev::inf20100618},
+                    {.first = versions::infdev::inf20100625_1917, .last = versions::infdev::inf20100629}
                 },
                 .type = conversion::io::interfaces::SaveType::World,
 
@@ -134,7 +135,7 @@ namespace lodestone::minecraft::java::io {
                                 options.path
                             },
                             conversion::io::options::versioned::VersionedOptions{
-                                static_cast<int>(options.version)
+                                static_cast<int>(options.version.ordinal)
                             }
                         }
                     );
@@ -155,7 +156,7 @@ namespace lodestone::minecraft::java::io {
                                              options.path
                                          },
                                          conversion::io::options::versioned::VersionedOptions{
-                                             static_cast<int>(options.version)
+                                             static_cast<int>(options.version.ordinal)
                                          }
                                      });
                 }
@@ -165,7 +166,7 @@ namespace lodestone::minecraft::java::io {
             {
                 .identifier = &identifiers::INF_624_WORLD_IO,
                 .ranges = {
-                    {.first = Version::inf20100624, .last = Version::inf20100624}
+                    {.first = versions::infdev::inf20100624, .last = versions::infdev::inf20100624}
                 },
                 .type = conversion::io::interfaces::SaveType::World,
 
@@ -185,7 +186,7 @@ namespace lodestone::minecraft::java::io {
                                 options.path
                             },
                             conversion::io::options::versioned::VersionedOptions{
-                                static_cast<int>(options.version)
+                                static_cast<int>(options.version.ordinal)
                             }
                         }
                     );
@@ -206,7 +207,7 @@ namespace lodestone::minecraft::java::io {
                                              options.path
                                          },
                                          conversion::io::options::versioned::VersionedOptions{
-                                             static_cast<int>(options.version)
+                                             static_cast<int>(options.version.ordinal)
                                          }
                                      });
                 }
@@ -216,7 +217,7 @@ namespace lodestone::minecraft::java::io {
             {
                 .identifier = &identifiers::ALPHA_WORLD_IO,
                 .ranges = {
-                    {.first = Version::a1_0_1, .last = Version::a1_2_0}
+                    {.first = versions::alpha::a1_0_1, .last = versions::alpha::a1_2_0}
                 },
                 .type = conversion::io::interfaces::SaveType::World,
 
@@ -236,7 +237,7 @@ namespace lodestone::minecraft::java::io {
                                 options.path
                             },
                             conversion::io::options::versioned::VersionedOptions{
-                                static_cast<int>(options.version)
+                                static_cast<int>(options.version.ordinal)
                             }
                         }
                     );
@@ -258,7 +259,7 @@ namespace lodestone::minecraft::java::io {
                                              options.path
                                          },
                                          conversion::io::options::versioned::VersionedOptions{
-                                             static_cast<int>(options.version)
+                                             static_cast<int>(options.version.ordinal)
                                          }
                                      });
                 }
@@ -268,7 +269,7 @@ namespace lodestone::minecraft::java::io {
             {
                 .identifier = &identifiers::MCREGION_WORLD_IO,
                 .ranges = {
-                    {.first = Version::b1_3, .last = Version::r1_1}
+                    {.first = versions::beta::b1_3, .last = versions::release::r1_1}
                 },
                 .type = conversion::io::interfaces::SaveType::World,
 
@@ -288,7 +289,7 @@ namespace lodestone::minecraft::java::io {
                                 options.path
                             },
                             conversion::io::options::versioned::VersionedOptions{
-                                static_cast<int>(options.version)
+                                static_cast<int>(options.version.ordinal)
                             }
                         }
                     );
@@ -310,7 +311,7 @@ namespace lodestone::minecraft::java::io {
                                              options.path
                                          },
                                          conversion::io::options::versioned::VersionedOptions{
-                                             static_cast<int>(options.version)
+                                             static_cast<int>(options.version.ordinal)
                                          }
                                      });
                 }
@@ -319,7 +320,7 @@ namespace lodestone::minecraft::java::io {
             {
                 .identifier = &identifiers::ANVIL_JUNGLE_WORLD_IO,
                 .ranges = {
-                    {.first = Version::r1_1, .last = Version::r1_2_1}
+                    {.first = versions::release::r1_1, .last = versions::release::r1_2_5}
                 },
                 .type = conversion::io::interfaces::SaveType::World,
 
@@ -339,7 +340,7 @@ namespace lodestone::minecraft::java::io {
                                 options.path
                             },
                             conversion::io::options::versioned::VersionedOptions{
-                                static_cast<int>(options.version)
+                                static_cast<int>(options.version.ordinal)
                             }
                         }
                     );
@@ -356,12 +357,12 @@ namespace lodestone::minecraft::java::io {
                         throw std::runtime_error("Anvil WorldIO unavailable");
 
                     return io->write(&wld,
-                                     common::conversion::io::options::presets::CommonFilesystemOptions{
+                                     CommonFilesystemOptions{
                                          conversion::io::options::fs::FilesystemPathOptions{
                                              options.path
                                          },
                                          conversion::io::options::versioned::VersionedOptions{
-                                             static_cast<int>(options.version)
+                                             static_cast<int>(options.version.ordinal)
                                          }
                                      });
                 }
@@ -369,7 +370,7 @@ namespace lodestone::minecraft::java::io {
         };
 
         [[nodiscard]]
-        inline const WorldIoDescriptor *resolve(const Version version) {
+        inline const WorldIoDescriptor *resolve(const Version &version) {
             for (const auto &descriptor: DESCRIPTORS) {
                 if (descriptor.supports(version))
                     return &descriptor;
@@ -386,7 +387,7 @@ namespace lodestone::minecraft::java::io {
             {
                 .identifier = &identifiers::MINEV1_LEVEL_IO,
                 .ranges = {
-                    {.first = Version::rd132211, .last = Version::c0_0_12a_03}
+                    {.first = versions::pre_classic::rd132211, .last = versions::classic::c0_0_12a_03}
                 },
                 .type = conversion::io::interfaces::SaveType::Level,
 
@@ -409,7 +410,7 @@ namespace lodestone::minecraft::java::io {
                                 zstrm
                             },
                             conversion::io::options::versioned::VersionedOptions{
-                                static_cast<int>(options.version)
+                                static_cast<int>(options.version.ordinal)
                             }
                         }
                     );
@@ -427,7 +428,7 @@ namespace lodestone::minecraft::java::io {
                                              os
                                          },
                                          conversion::io::options::versioned::VersionedOptions{
-                                             static_cast<int>(options.version)
+                                             static_cast<int>(options.version.ordinal)
                                          }
                                      });
                 }
@@ -437,7 +438,7 @@ namespace lodestone::minecraft::java::io {
             {
                 .identifier = &identifiers::MINEV2_LEVEL_IO,
                 .ranges = {
-                    {.first = Version::c0_0_13a, .last = Version::c0_0_13a_03}
+                    {.first = versions::classic::c0_0_13a, .last = versions::classic::c0_0_13a_03}
                 },
                 .type = conversion::io::interfaces::SaveType::Level,
 
@@ -455,12 +456,12 @@ namespace lodestone::minecraft::java::io {
                     zlib::izlibstream zstrm(strm);
 
                     return io->read(
-                        common::conversion::io::options::presets::CommonReadOptions{
+                        CommonReadOptions{
                             conversion::io::options::fs::file::FileReaderOptions{
                                 zstrm
                             },
                             conversion::io::options::versioned::VersionedOptions{
-                                static_cast<int>(options.version)
+                                static_cast<int>(options.version.ordinal)
                             }
                         }
                     );
@@ -486,7 +487,7 @@ namespace lodestone::minecraft::java::io {
             {
                 .identifier = &identifiers::MCLEVEL_LEVEL_IO,
                 .ranges = {
-                    {.first = Version::in20091223_1457, .last = Version::in20100219}
+                    {.first = versions::indev::in20091223_1457, .last = versions::indev::in20100219}
                 },
                 .type = conversion::io::interfaces::SaveType::Level,
 
@@ -504,12 +505,12 @@ namespace lodestone::minecraft::java::io {
                     zlib::izlibstream zstrm(strm);
 
                     return io->read(
-                        common::conversion::io::options::presets::CommonReadOptions{
+                        CommonReadOptions{
                             conversion::io::options::fs::file::FileReaderOptions{
                                 zstrm
                             },
                             conversion::io::options::versioned::VersionedOptions{
-                                static_cast<int>(options.version)
+                                static_cast<int>(options.version.ordinal)
                             }
                         }
                     );
@@ -522,7 +523,7 @@ namespace lodestone::minecraft::java::io {
         };
 
         [[nodiscard]]
-        inline const LevelIoDescriptor *resolve(const Version version) {
+        inline const LevelIoDescriptor *resolve(const Version &version) {
             for (const auto &descriptor: DESCRIPTORS) {
                 if (descriptor.supports(version))
                     return &descriptor;
@@ -533,12 +534,12 @@ namespace lodestone::minecraft::java::io {
     }
 
     [[nodiscard]]
-    inline const WorldIoDescriptor *resolveWorldIo(const Version version) {
+    inline const WorldIoDescriptor *resolveWorldIo(const Version &version) {
         return WorldIOs::resolve(version);
     }
 
     [[nodiscard]]
-    inline const LevelIoDescriptor *resolveLevelIo(const Version version) {
+    inline const LevelIoDescriptor *resolveLevelIo(const Version &version) {
         return LevelIOs::resolve(version);
     }
 }

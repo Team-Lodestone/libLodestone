@@ -6,7 +6,6 @@
 
 #include <Lodestone.Conversion/registry/Registries.h>
 #include <Lodestone.Minecraft.Java/Identifiers.h>
-#include <Lodestone.Minecraft.Java/Version.h>
 #include <TestFramework/TestFramework.h>
 #include <libnbt++/io/izlibstream.h>
 
@@ -18,6 +17,8 @@
 #include <Lodestone.Minecraft.Java/conversion/classic/minev2/MineV2WorldIo.h>
 
 #include <Lodestone.Minecraft.Java/conversion/mcregion/McRegionWorldIo.h>
+
+#include <Lodestone.Minecraft.Java/registrar/AlphaBlockRuleRegistrar.h>
 #include "Lodestone.Tests/util.h"
 
 namespace lodestone::tests::test {
@@ -46,7 +47,7 @@ namespace lodestone::tests::test {
                 zstrm
             },
             conversion::io::options::versioned::VersionedOptions {
-                static_cast<int>(minecraft::java::ClassicStage::c0_0_12a)
+                static_cast<int>(minecraft::java::versions::classic::Index::c0_0_12a)
             }
         });
 
@@ -81,7 +82,7 @@ namespace lodestone::tests::test {
                 strm
             },
             conversion::io::options::versioned::VersionedOptions {
-                static_cast<int>(minecraft::java::ClassicStage::c0_30_CPE)
+                static_cast<int>(minecraft::java::versions::classic::Index::c0_30_CPE)
             }
         });
 
@@ -92,7 +93,7 @@ namespace lodestone::tests::test {
 
         auto res = outputIo->write(wld->get(), minecraft::common::conversion::io::options::presets::CommonFilesystemOptions {
             conversion::io::options::fs::FilesystemPathOptions { outputDirectory },
-conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraft::java::BetaStage::b1_7) }
+conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraft::java::versions::beta::Index::b1_7) }
         });
 
         return util::constructResult(wld, [&wld] { return std::format("{}: {}", (*wld)->toString(), (*wld)->getDefaultLevel()->getBlockBounds().toString()); });

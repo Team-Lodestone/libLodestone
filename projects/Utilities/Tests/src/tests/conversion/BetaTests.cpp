@@ -9,12 +9,13 @@
 
 #include <Lodestone.Conversion/registry/Registries.h>
 #include <Lodestone.Minecraft.Common/conversion/io/options/OptionPresets.h>
-#include <Lodestone.Minecraft.Java/Version.h>
 #include <Lodestone.Minecraft.Java/conversion/mcregion/McRegionWorldIo.h>
 
 #include "Lodestone.Tests/util.h"
 #include "Lodestone.Tests/util/ZipUtils.h"
 #include <Lodestone.Minecraft.Common/block/Blocks.h>
+
+#include <Lodestone.Minecraft.Java/registrar/AlphaBlockRuleRegistrar.h>
 
 namespace lodestone::tests::test {
     void BetaTests::registerMethods(tfw::test::ITestRegistrar &reg) {
@@ -36,7 +37,7 @@ namespace lodestone::tests::test {
             minecraft::java::mcregion::world::McRegionWorldIo>(minecraft::java::identifiers::MCREGION_WORLD_IO);
         const auto wld = inputIo->read(minecraft::common::conversion::io::options::presets::CommonFilesystemOptions {
             conversion::io::options::fs::FilesystemPathOptions { temp_dir },
-conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraft::java::BetaStage::b1_3) }
+conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraft::java::versions::beta::Index::b1_3) }
             });
 
         return util::constructResult(wld);
@@ -76,7 +77,7 @@ conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraf
             minecraft::java::identifiers::MCREGION_WORLD_IO);
         auto res = io->write(wld.get(), minecraft::common::conversion::io::options::presets::CommonFilesystemOptions {
             conversion::io::options::fs::FilesystemPathOptions { outputFolder },
-conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraft::java::BetaStage::b1_3) }
+conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraft::java::versions::beta::Index::b1_3) }
                   });
 
         return util::constructResult(res);

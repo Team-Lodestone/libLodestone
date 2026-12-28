@@ -15,7 +15,6 @@
 #include <memory>
 
 #include "Lodestone.Minecraft.Java/Identifiers.h"
-#include "Lodestone.Minecraft.Java/Version.h"
 #include <Lodestone.Conversion/io/ObjectIOs.h>
 #include <Lodestone.Level/chunk/Chunk.h>
 

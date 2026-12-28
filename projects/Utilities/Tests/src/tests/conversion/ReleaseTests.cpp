@@ -6,8 +6,9 @@
 
 #include <TestFramework/TestFramework.h>
 
-#include <Lodestone.Minecraft.Java/Version.h>
 #include <Lodestone.Minecraft.Java/conversion/anvil/jungle/JungleAnvilWorldIo.h>
+
+#include <Lodestone.Minecraft.Java/registrar/AlphaBlockRuleRegistrar.h>
 #include "Lodestone.Tests/util.h"
 #include "Lodestone.Tests/util/ZipUtils.h"
 
@@ -29,7 +30,7 @@ namespace lodestone::tests::test {
         const auto *inputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const minecraft::java::anvil::jungle::world::JungleAnvilWorldIo>(minecraft::java::identifiers::ANVIL_JUNGLE_WORLD_IO);
         const auto wld = inputIo->read(minecraft::common::conversion::io::options::presets::CommonFilesystemOptions {
             conversion::io::options::fs::FilesystemPathOptions { temp_dir },
-                conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraft::java::ReleaseStage::r1_2_1) }
+                conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraft::java::versions::release::Index::r1_2_1) }
         });
 
         return util::constructResult(wld);

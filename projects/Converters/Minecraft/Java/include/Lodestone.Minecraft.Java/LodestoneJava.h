@@ -3,7 +3,6 @@
 //
 #ifndef LODESTONE_MAIN_H
 #define LODESTONE_MAIN_H
-#include "Lodestone.Minecraft.Java/Version.h"
 
 #include <Lodestone.Common/registry/Identifiable.h>
 #include <Lodestone.Common/registry/Identifier.h>
