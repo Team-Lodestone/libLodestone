@@ -10,12 +10,11 @@
 #define LODESTONE_VERSION_IMPLEMENTATION_H
 
 #include "Lodestone.Minecraft.Java/versioning/Stage.h"
-#include "Lodestone.Minecraft.Java/versioning/Version.Definitions.inl"
+#include "Lodestone.Minecraft.Java/versioning/Version.Definitions.g.inl"
 
 #include <array>
 #include <cstddef>
 #include <cstdint>
-#include <span>
 
 #define LODESTONE_ENUM_IDX(id, ...) id,
 #define LODESTONE_ADD_VER(id, ...) \
@@ -26,10 +25,10 @@
     },
 
 #define LODESTONE_VERSION_BYIDX(id, ...) \
-    inline constexpr const Version& id = all[static_cast<std::size_t>(Index::id)];
+    inline constexpr const lodestone::minecraft::java::Version& id = all[static_cast<std::size_t>(Index::id)];
 
 #define LODESTONE_GEN_ALL(X) \
-    inline constexpr std::array<Version, static_cast<std::size_t>(Index::Count)> all {{ \
+    inline constexpr std::array<lodestone::minecraft::java::Version, static_cast<std::size_t>(Index::Count)> all {{ \
         X(LODESTONE_ADD_VER) \
     }};
 
@@ -45,7 +44,7 @@
         }
 
 namespace lodestone::minecraft::java::versions {
-        LODESTONE_IMPL_STAGE(pre_classic, LODESTONE_STAGE_PRECLASSIC)
+        LODESTONE_IMPL_STAGE(pre_classic, LODESTONE_STAGE_PRE_CLASSIC)
 #undef LODESTONE_STAGE_PRECLASSIC
 
     LODESTONE_IMPL_STAGE(classic, LODESTONE_STAGE_CLASSIC)

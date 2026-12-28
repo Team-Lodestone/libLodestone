@@ -6,6 +6,32 @@ set(CMAKE_CXX_STANDARD 23)
 
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
+find_program(DOTNET_EXECUTABLE dotnet REQUIRED)
+
+file(GLOB_RECURSE STAGE_CODEGEN_INPUTS CONFIGURE_DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/assets/stages/*.jsonc"
+        "${CMAKE_CURRENT_SOURCE_DIR}/scripts/StageCodegen.cs"
+)
+
+set(STAGE_CODEGEN_OUTPUTS
+        "${CMAKE_CURRENT_SOURCE_DIR}/include/Lodestone.Minecraft.Java/versioning/Version.Definitions.g.inl"
+        "${CMAKE_CURRENT_SOURCE_DIR}/include/Lodestone.Minecraft.Java/versioning/Stage.Definitions.g.inl"
+)
+
+add_custom_command(
+        OUTPUT ${STAGE_CODEGEN_OUTPUTS}
+        COMMAND ${DOTNET_EXECUTABLE} run "${CMAKE_CURRENT_SOURCE_DIR}/scripts/StageCodegen.cs" "${CMAKE_CURRENT_SOURCE_DIR}/assets/stages" --output "${CMAKE_CURRENT_SOURCE_DIR}/include/Lodestone.Minecraft.Java/versioning"
+        DEPENDS ${STAGE_CODEGEN_INPUTS}
+        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/scripts"
+        COMMENT "Generating version and stage definitions..."
+        VERBATIM
+)
+
+add_custom_target(StageCodegen ALL
+        DEPENDS ${STAGE_CODEGEN_OUTPUTS}
+)
+
+
 set(FILES
         include/Lodestone.Minecraft.Java/conversion/classic/minev1/MineV1LevelIo.h
         src/classic/minev1/MineV1LevelIo.cpp
@@ -17,7 +43,6 @@ set(FILES
         include/Lodestone.Minecraft.Java/classic/minev2/MineV2World.h
         src/indev/McLevelLevelIo.cpp
         include/Lodestone.Minecraft.Java/conversion/indev/McLevelLevelIo.h
-        include/Lodestone.Minecraft.Java/Version.h
         src/classic/minev2/MineV2WorldIo.cpp
         include/Lodestone.Minecraft.Java/conversion/classic/minev2/MineV2WorldIo.h
         src/mcregion/chunk/McRegionChunkIo.cpp
@@ -100,6 +125,13 @@ set(FILES
         src/block/data/NumericBlockData.cpp
         src/block/data/ExtendedNumericBlockData.cpp
         include/Lodestone.Minecraft.Java/block/data/ExtendedNumericBlockData.h
+
+        ${STAGE_CODEGEN_OUTPUTS}
+        include/Lodestone.Minecraft.Java/versioning/History.h
+        include/Lodestone.Minecraft.Java/versioning/Version.h
+        include/Lodestone.Minecraft.Java/versioning/Version.Implementations.inl
+        include/Lodestone.Minecraft.Java/versioning/Stage.h
+        include/Lodestone.Minecraft.Java/versioning/Stage.Implementations.inl
 )
 
 if (NOT TARGET JavaObjectStreams)
@@ -125,6 +157,7 @@ target_include_directories(Lodestone.Minecraft.Java
 
 target_link_libraries(Lodestone.Minecraft.Java PRIVATE Lodestone.Level Lodestone.Conversion nbt++ bio-cpp20 JavaObjectStreams)
 target_link_libraries(Lodestone.Minecraft.Java PUBLIC Lodestone.Core Lodestone.Minecraft.Common Lodestone.Threading)
+add_dependencies(Lodestone.Minecraft.Java StageCodegen)
 
 set(VERSIONS
         MAJOR

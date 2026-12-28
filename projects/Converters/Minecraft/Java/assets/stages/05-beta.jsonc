@@ -1,0 +1,41 @@
+{
+  "name": "Beta",
+  "versions": {
+    "b1.0": {},
+    "b1.0_01": {},
+    "b1.0.2": {},
+    "b1.1": {},
+    "b1.1_01": {},
+    "b1.1_02": {},
+    "b1.2": {},
+    "b1.2_01": {},
+    "b1.2_02": {},
+    "b1.2_02-20110517": {}, /* HAS ZONE FILE FORMAT AND AFS */
+    "b1.3": { "save_format_version": 19132 }, /* FORMAT CHANGE */
+    "b1.3_01": { "save_format_version": 19132 },
+    "b1.3_01-pcgamer": { "save_format_version": 19132 }, /*PC gamer demo */
+    "b1.4": { "save_format_version": 19132 },
+    "b1.4_01": { "save_format_version": 19132 },
+    "b1.5": { "save_format_version": 19132 },
+    "b1.5_01": { "save_format_version": 19132 },
+    "b1.5_02": { "save_format_version": 19132 },
+    "b1.6": { "save_format_version": 19132 },
+    "b1.6.1": { "save_format_version": 19132 },
+    "b1.6.2": { "save_format_version": 19132 },
+    "b1.6.3": { "save_format_version": 19132 },
+    "b1.6.4": { "save_format_version": 19132 },
+    "b1.6.5": { "save_format_version": 19132 },
+    "b1.6.6": { "save_format_version": 19132 },
+    "b1.7": { "save_format_version": 19132 },
+    "b1.7_01": { "save_format_version": 19132 },
+    "b1.7.2": { "save_format_version": 19132 },
+    "b1.7.3": { "save_format_version": 19132 },
+    "b1.8": { "save_format_version": 19132 },
+    "b1.8.1": { "save_format_version": 19132 },
+    "b1.9-pre1": { "save_format_version": 19132 },
+    "b1.9-pre2": { "save_format_version": 19132 },
+    "b1.9-pre3": { "save_format_version": 19132 },
+    "b1.9-pre4": { "save_format_version": 19132 },
+    "b1.9-pre6": { "save_format_version": 19132 }
+  }
+}

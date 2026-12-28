@@ -9,7 +9,7 @@
 #ifndef LODESTONE_STAGES_IMPLEMENTATIONS_H
 #define LODESTONE_STAGES_IMPLEMENTATIONS_H
 
-#include "Lodestone.Minecraft.Java/versioning/Stage.Definitions.inl"
+#include "Lodestone.Minecraft.Java/versioning/Stage.Definitions.g.inl"
 #include "Lodestone.Minecraft.Java/versioning/Stage.h"
 
 #include <array>
