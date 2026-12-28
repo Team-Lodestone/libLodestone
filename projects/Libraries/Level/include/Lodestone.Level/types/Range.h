@@ -8,44 +8,102 @@
 
 #include "Lodestone.Level/types/Vec2.h"
 
+#include <generator>
+
 namespace lodestone::level::types {
+    template <typename T> struct RangeLimits {
+        static constexpr T min() noexcept
+            requires std::numeric_limits<T>::is_specialized
+        {
+            return std::numeric_limits<T>::lowest();
+        }
+
+        static constexpr T max() noexcept
+            requires std::numeric_limits<T>::is_specialized
+        {
+            return std::numeric_limits<T>::max();
+        }
+
+        static constexpr T next(const T v)
+            requires std::integral<T>
+        {
+            return static_cast<T>(v + 1);
+        }
+
+        static constexpr T prev(const T v)
+            requires std::integral<T>
+        {
+            return static_cast<T>(v - 1);
+        }
+    };
+
+    template <typename T>
+    concept RangeBounded = requires {
+        { RangeLimits<T>::min() } -> std::convertible_to<T>;
+        { RangeLimits<T>::max() } -> std::convertible_to<T>;
+    };
+
+    template <typename T>
+    concept RangeSteppable = requires(T v) {//I think this has right name meaning?
+        { RangeLimits<T>::next(v) } -> std::convertible_to<T>;
+        { RangeLimits<T>::prev(v) } -> std::convertible_to<T>;
+    };
+
+    enum class RangeInclusivity : uint8_t {
+        Inclusive,      //[start, end] -> S <= x && x <= E
+        Exclusive,      //(start, end) -> S <  x && x <  E
+        StartExclusive, //(start, end] -> S <  x && x <= E
+        EndExclusive    //[start, end) -> S <= x && x <  E
+    };
+
+    /**
+     * A range of numbers
+     * Can be open-ended.
+     *
+     * @tparam T Type being stored in the range
+     */
     template <typename T = uint32_t>
-    requires std::three_way_comparable<std::remove_cvref_t<T>>
-    struct Range {
-    private:
-        static constexpr T openEnd() {
-            if constexpr (std::is_enum_v<T>) {
-                return static_cast<T>(std::numeric_limits<std::underlying_type_t<T>>::max());
-            } else {
-                return std::numeric_limits<T>::max();
-            }
-        }
+        requires std::three_way_comparable<std::remove_cvref_t<T>>
+    struct [[nodiscard]] Range {
+      private:
+        T m_start, m_end;
 
-        T m_start = 0, m_end = openEnd();
-    public:
-
+      public:
+        /**
+         * Constructs a Range with a start and an end
+         * @param start The start value
+         * @param end The end value
+         *
+         * @see Range::Range(T) for constructing with only a start value and open-ended end value
+         * @see Range::Range() for constructing with the default start and end value for T
+         * @see Range::Range(T, T, RangeInclusivity) for constructing with specified inclusivity
+         * @see Range::Range(const Vec2<TT> &) for constructing from a Vec2
+         */
         constexpr Range(T start, T end) : m_start(start), m_end(end) {
-            // static_assert(start > end, "start must be larger or equal to end");
-
             if (!(start <= end)) {
-                throw std::invalid_argument("start must be larger or equal to end");
+                throw std::invalid_argument("start must be less than or equal to end");
             }
         }
+
+        constexpr Range(T start, T end, const RangeInclusivity inclusivity)
+            requires RangeSteppable<T>
+            : Range(applyStartInclusivity(start, inclusivity), applyEndInclusivity(end, inclusivity)) {}
 
         explicit constexpr Range(T start)
-            : Range(start, std::numeric_limits<T>::max()) {}
+            requires RangeBounded<T>
+            : Range(start, RangeLimits<T>::max()) {}
 
         constexpr Range()
-            : Range(T{0}, std::numeric_limits<T>::max()) {}
+            requires RangeBounded<T>
+            : Range(RangeLimits<T>::min(), RangeLimits<T>::max()) {}
 
-        explicit constexpr Range(const Vec2<T>& vec)
-            : Range(vec.x, vec.y) {}
+        template <typename TT>
+            requires std::same_as<TT, T>
+        explicit constexpr Range(const Vec2<TT> &vec) : Range(vec.x, vec.y) {}
 
         constexpr ~Range() = default;
 
-        constexpr bool operator==(const Range &rhs) const {
-            return m_start == rhs.m_start && m_end == rhs.m_end;
-        }
+        [[nodiscard]] constexpr bool operator==(const Range &rhs) const = default;//allegedly compiler generates it for you in cpp23???
 
         constexpr Range operator+(const T v) const { return {m_start + v, m_end + v}; }
 
@@ -55,107 +113,148 @@ namespace lodestone::level::types {
 
         constexpr Range operator/(const T v) const { return {m_start / v, m_end / v}; }
 
-        constexpr Range operator+(const Range &rhs) const {
-            return {m_start + rhs.m_start, m_end + rhs.m_end};
-        }
+        constexpr Range operator+(const Range &rhs) const { return {m_start + rhs.m_start, m_end + rhs.m_end}; }
 
-        constexpr Range operator-(const Range &rhs) const {
-            return {m_start - rhs.m_start, m_end - rhs.m_end};
-        }
+        constexpr Range operator-(const Range &rhs) const { return {m_start - rhs.m_start, m_end - rhs.m_end}; }
 
-        constexpr Range operator*(const Range &rhs) const {
-            return {m_start * rhs.m_start, m_end * rhs.m_end};
-        }
+        constexpr Range operator*(const Range &rhs) const { return {m_start * rhs.m_start, m_end * rhs.m_end}; }
 
-        constexpr Range operator/(const Range &rhs) const {
-            return {m_start / rhs.m_start, m_end / rhs.m_end};
-        }
+        constexpr Range operator/(const Range &rhs) const { return {m_start / rhs.m_start, m_end / rhs.m_end}; }
 
-        T start() const {
-            return m_start;
-        }
+        [[nodiscard]] constexpr T start() const { return m_start; }
 
-        T end() const {
-            return m_end;
-        }
+        [[nodiscard]] constexpr T end() const { return m_end; }
 
-        constexpr bool hasEnd() const {
-            return m_end != openEnd();
-        }
+        [[nodiscard]] constexpr bool hasEnd() const { return m_end != RangeLimits<T>::max(); }
 
-        constexpr bool contains(T value) const {
+        [[nodiscard]] constexpr bool contains(T value) const {
             [[assume(m_start <= m_end)]];
             return m_start <= value && value <= m_end;
         }
 
-        constexpr bool contains(const Range& other) const {
+        [[nodiscard]] constexpr bool contains(const Range &other) const {
             [[assume(m_start <= m_end)]];
             return m_start <= other.m_start && other.m_end <= m_end;
         }
 
-        constexpr Range withStart(const T s) {
-            return Range{s, this->m_end};
-        }
+        constexpr Range withStart(const T s) const { return Range{s, this->m_end}; }
 
-        constexpr Range withEnd(const T e) {
-            return Range{this->m_start, this->m_end};
-        }
+        constexpr Range withEnd(const T e) const { return Range{this->m_start, e}; }
 
-        static constexpr Range from(const T start) {
+        static constexpr Range from(const T start)
+            requires RangeBounded<T>
+        {
             return Range{start};
         }
 
-        static constexpr Range to(const T end) {
-            return Range{0, end};
+        static constexpr Range to(const T end)
+            requires RangeBounded<T>
+        {
+            return Range{RangeLimits<T>::min(), end};
         }
 
-        static constexpr Range only(const T value) {
-            return Range{value, value};
+        static constexpr Range only(const T value) { return Range{value, value}; }
+
+        /* end exclusive */
+        static constexpr Range until(const T start, const T end)
+            requires RangeSteppable<T>
+        {
+            return Range{start, applyEndInclusivity(end, RangeInclusivity::EndExclusive)};
         }
 
-        std::string toString() const {
-            return std::format("Range[{}...{}]", m_start, m_end);
-        };
+        [[nodiscard]] std::generator<T> allInRange() const {
+            for (T i = m_start;; ++i) {
+                co_yield i;
+                if (i == m_end)
+                    break;
+            }
+        }
+
+        [[nodiscard]] std::generator<T> allInRangeReverse() const {
+            for (T i = m_end;; --i) {
+                co_yield i;
+                if (i == m_start)
+                    break;
+            }
+        }
+
+        [[nodiscard]] std::string toString() const { return std::format("Range[{}...{}]", m_start, m_end); };
+
+      private:
+        [[nodiscard]] static constexpr T applyStartInclusivity(T start, const RangeInclusivity inclusivity)
+        requires RangeSteppable<T>
+        {
+            switch (inclusivity) {
+            case RangeInclusivity::StartExclusive:
+            case RangeInclusivity::Exclusive:
+                if (start == RangeLimits<T>::max()) throw std::invalid_argument("Exclusive start can't be max()");
+
+                return RangeLimits<T>::next(start);
+            default:
+                return start;
+            }
+        }
+
+        [[nodiscard]] static constexpr T applyEndInclusivity(T end, const RangeInclusivity inclusivity)
+        requires RangeSteppable<T> {
+            switch (inclusivity) {
+            case RangeInclusivity::EndExclusive:
+            case RangeInclusivity::Exclusive:
+                if (end == RangeLimits<T>::min()) throw std::invalid_argument("Exclusive end can't be min()");
+
+                return RangeLimits<T>::prev(end);
+            default:
+                return end;
+            }
+        }
     };
 
-
     template <typename TUnderlying>
-    requires std::is_scalar_v<TUnderlying>
-    struct EnumRangeOfUnderlying : Range<TUnderlying> {
+        requires std::is_scalar_v<TUnderlying>
+    struct [[nodiscard]] EnumRangeOfUnderlying : Range<TUnderlying> {
         using Base = Range<TUnderlying>;
 
         using Base::Base;
-        using Base::only;
         using Base::from;
+        using Base::only;
         using Base::to;
 
         template <typename E1, typename E2>
-        requires ((std::is_enum_v<E1> && std::is_scalar_v<std::underlying_type_t<E1>>) || (std::is_enum_v<E2> && std::is_scalar_v<std::underlying_type_t<E2>>))
-        constexpr EnumRangeOfUnderlying(E1 start, E2 end)
-            : Base(static_cast<std::underlying_type_t<E1>>(start), static_cast<std::underlying_type_t<E2>>(end)) {}
+            requires((std::is_enum_v<E1> && std::is_scalar_v<std::underlying_type_t<E1>>) && (std::is_enum_v<E2> && std::is_scalar_v<std::underlying_type_t<E2>>))
+        constexpr EnumRangeOfUnderlying(E1 start, E2 end) : Base(static_cast<std::underlying_type_t<E1>>(start), static_cast<std::underlying_type_t<E2>>(end)) {}
+
+        template <typename E1, typename E2>
+            requires std::is_enum_v<E1> && std::is_enum_v<E2> && std::integral<TUnderlying>
+        constexpr EnumRangeOfUnderlying(E1 start, E2 end, const RangeInclusivity inclusivity) : Base(static_cast<TUnderlying>(start), static_cast<TUnderlying>(end), inclusivity) {}
 
         template <typename E>
-        requires std::is_enum_v<E> && std::is_scalar_v<std::underlying_type_t<E>>
+            requires std::is_enum_v<E> && std::is_scalar_v<std::underlying_type_t<E>>
         static constexpr Base only(E value) {
             return Base::only(static_cast<std::underlying_type_t<E>>(value));
         }
 
         template <typename E>
-        requires std::is_enum_v<E> && std::is_scalar_v<std::underlying_type_t<E>>
+            requires std::is_enum_v<E> && std::is_scalar_v<std::underlying_type_t<E>>
         static constexpr Base from(E start) {
             return Base::from(static_cast<std::underlying_type_t<E>>(start));
         }
 
         template <typename E>
-        requires std::is_enum_v<E> && std::is_scalar_v<std::underlying_type_t<E>>
+            requires std::is_enum_v<E> && std::is_scalar_v<std::underlying_type_t<E>>
         static constexpr Base to(E end) {
             return Base::to(static_cast<std::underlying_type_t<E>>(end));
+        }
+
+        template <typename E1, typename E2>
+            requires std::is_enum_v<E1> && std::is_enum_v<E2>
+        static constexpr Base until(E1 start, E2 endExclusive) {
+            return Base::until(static_cast<TUnderlying>(start), static_cast<TUnderlying>(endExclusive));
         }
     };
 
     template <typename TEnum>
-    requires std::is_enum_v<TEnum> && std::is_scalar_v<std::underlying_type_t<TEnum>>
+        requires std::is_enum_v<TEnum> && std::is_scalar_v<std::underlying_type_t<TEnum>>
     using EnumRange = EnumRangeOfUnderlying<std::underlying_type_t<TEnum>>;
-}
+} // namespace lodestone::level::types
 
-#endif //LODESTONE_BOUNDED_H
+#endif // LODESTONE_BOUNDED_H
