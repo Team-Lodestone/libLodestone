@@ -99,7 +99,7 @@ namespace lodestone::minecraft::java::classic::minev2 {
 
     lodestone::common::safety::Status<> MineV2LevelIo::write(
         level::Level *l,
-        const CommonWriteOptions &options
+        const WriteOptions &options
     ) const {
         bio::stream::BinaryOutputStream bos(options.output);
         const auto pipeline = LodestoneJava::getInstance()->m_blockIo.getIo(options.version);

@@ -11,7 +11,7 @@
 #include <Lodestone.Minecraft.Common/Identifiers.h>
 
 #include "Lodestone.Minecraft.Java/Identifiers.h"
-#include "Lodestone.Minecraft.Java/Version.h"
+#include "Lodestone.Minecraft.Java/versioning/History.h"
 #include "Lodestone.Minecraft.Java/conversion/anvil/jungle/JungleAnvilChunkIo.h"
 #include "Lodestone.Minecraft.Java/conversion/anvil/jungle/JungleAnvilRegionIo.h"
 #include "Lodestone.Minecraft.Java/conversion/mcregion/McRegionPlayerIo.h"
@@ -29,12 +29,15 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
     using namespace lodestone::common::safety;
     using namespace conversion::registry;
 
-    class JungleAnvilWorldIo : public conversion::io::WorldIO<&identifiers::ANVIL_JUNGLE_WORLD_IO, const CommonFilesystemOptions, const CommonFilesystemOptions>,
-    public RegistryIdentifierRelations<
-        RegistryIdentifierRelation<&identifiers::NBT_PLAYER_IO, const mcregion::player::McRegionNbtPlayerIO, &identifiers::MCREGION_NBT_PLAYER_IO, PlayerIORegistry>, // TODO we don't have a jungle anvil player type yet
-        RegistryIdentifierRelation<&identifiers::NBT_CHUNK_IO, const chunk::JungleAnvilChunkIO, &identifiers::ANVIL_JUNGLE_NBT_CHUNK_IO, ChunkIORegistry>,
-            RegistryIdentifierRelation<&conversion::identifiers::CHUNK_IO, const chunk::JungleAnvilChunkIO, &identifiers::ANVIL_JUNGLE_CHUNK_IO, ChunkIORegistry>,
-            RegistryIdentifierRelation<&common::identifiers::io::REGION_IO, const region::JungleAnvilRegionIO, &identifiers::ANVIL_JUNGLE_REGION_IO, RegionIORegistry>
+    using conversion::registry::IORegistryRelations;
+    using conversion::registry::RegistryRelation;
+
+    class JungleAnvilWorldIo : public conversion::io::WorldIO<&identifiers::ANVIL_JUNGLE_WORLD_IO, const CommonFilesystemOptions<Version>, const CommonFilesystemOptions<Version>>,
+    public IORegistryRelations<
+        RegistryRelation<&identifiers::NBT_PLAYER_IO, const mcregion::player::McRegionNbtPlayerIO, &identifiers::MCREGION_NBT_PLAYER_IO, PlayerIORegistry>, // TODO we don't have a jungle anvil player type yet
+        RegistryRelation<&identifiers::NBT_CHUNK_IO, const chunk::JungleAnvilChunkIO, &identifiers::ANVIL_JUNGLE_NBT_CHUNK_IO, ChunkIORegistry>,
+            RegistryRelation<&conversion::identifiers::CHUNK_IO, const chunk::JungleAnvilChunkIO, &identifiers::ANVIL_JUNGLE_CHUNK_IO, ChunkIORegistry>,
+            RegistryRelation<&common::identifiers::io::REGION_IO, const region::JungleAnvilRegionIO, &identifiers::ANVIL_JUNGLE_REGION_IO, RegionIORegistry>
         > {
       public:
         Result<std::unique_ptr<level::world::World>> read(const ReadOptions &options) const override;

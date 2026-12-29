@@ -4,6 +4,8 @@
 #ifndef LODESTONE_MINEV2LEVELIO_H
 #define LODESTONE_MINEV2LEVELIO_H
 
+#include <Lodestone.Conversion/registry/RegistryRelationTypes.h>
+
 #include <Lodestone.Conversion/registry/Registries.h>
 
 #include <Lodestone.Conversion/Identifiers.h>
@@ -17,19 +19,19 @@
 
 namespace lodestone::minecraft::java::classic::minev2 {
     using namespace common::conversion::io::options::presets;
+
+    using conversion::registry::IORegistryRelations;
+    using conversion::registry::RegistryRelation;
+
     class MineV2WorldIo;
 
-    class MineV2LevelIo : public conversion::io::LevelIO<
-        &identifiers::MINEV2_LEVEL_IO,
-        const CommonReadOptions,
-        const CommonWriteOptions
-    >, public conversion::registry::RegistryIdentifierRelations<
-        conversion::registry::RegistryIdentifierRelation<&lodestone::conversion::identifiers::WORLD_IO, const MineV2WorldIo, &identifiers::MINEV2_WORLD_IO, conversion::registry::WorldIORegistry>
+    class MineV2LevelIo : public conversion::io::LevelIO<&identifiers::MINEV2_LEVEL_IO, const CommonReadOptions<Version>,const CommonWriteOptions<Version>>,
+    public IORegistryRelations<
+        RegistryRelation<&conversion::identifiers::WORLD_IO, const MineV2WorldIo, &identifiers::MINEV2_WORLD_IO, conversion::registry::WorldIORegistry>
     > {
       public:
-        lodestone::common::safety::Result<std::unique_ptr<level::Level>> read(const CommonReadOptions& options) const override;
-
-        lodestone::common::safety::Status<> write(level::Level *l, const CommonWriteOptions &options) const override;
+        lodestone::common::safety::Result<std::unique_ptr<level::Level>> read(const ReadOptions &options) const override;
+        lodestone::common::safety::Status<> write(level::Level *l, const WriteOptions &options) const override;
     };
 } // namespace lodestone::minecraft::java::classic::minev2
 

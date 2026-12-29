@@ -16,17 +16,18 @@
 #include "Lodestone.Minecraft.Java/Identifiers.h"
 #include "Lodestone.Minecraft.Java/mcregion/McRegionWorld.h"
 
-#include <libnbt++/io/izlibstream.h>
 #include <libnbt++/io/stream_reader.h>
 #include <libnbt++/nbt_tags.h>
 
-#include "Lodestone.Minecraft.Java/mcregion/McRegionChunk.h"
 #include "Lodestone.Minecraft.Java/conversion/mcregion/McRegionChunkIo.h"
-#include "Lodestone.Minecraft.Java/mcregion/McRegionPlayer.h"
 #include "Lodestone.Minecraft.Java/conversion/mcregion/McRegionPlayerIo.h"
-#include "Lodestone.Minecraft.Java/mcregion/McRegionRegion.h"
 #include "Lodestone.Minecraft.Java/conversion/mcregion/McRegionRegionIo.h"
+#include "Lodestone.Minecraft.Java/mcregion/McRegionChunk.h"
+#include "Lodestone.Minecraft.Java/mcregion/McRegionPlayer.h"
+#include "Lodestone.Minecraft.Java/mcregion/McRegionRegion.h"
+
 #include <libnbt++/io/ozlibstream.h>
+#include <libnbt++/io/izlibstream.h>
 
 #include <Lodestone.Common/util/Logging.h>
 
@@ -100,7 +101,7 @@ namespace lodestone::minecraft::java::mcregion::world {
 
         if (std::filesystem::exists(options.path / "players") &&
             std::filesystem::is_directory(options.path / "players")) {
-            const player::McRegionNbtPlayerIO *pio = this->getAsByRelation<const player::McRegionNbtPlayerIO, &identifiers::NBT_PLAYER_IO>();
+            const player::McRegionNbtPlayerIO *pio = this->getByRelation<&identifiers::NBT_PLAYER_IO>();
             for (const auto &f :
                  std::filesystem::directory_iterator(options.path / "players")) {
                 if (!std::filesystem::is_regular_file(f))
@@ -113,7 +114,7 @@ namespace lodestone::minecraft::java::mcregion::world {
                 auto [nm, root] = nbt.read_compound();
 
                 auto res =
-                    pio->read(CommonNbtFilesystemReadOptions {
+                    pio->read(CommonNbtFilesystemReadOptions<Version> {
                         CommonNbtReadOptions {common::conversion::io::options::NbtReaderOptions {
                                 *root
                             },
@@ -134,7 +135,7 @@ namespace lodestone::minecraft::java::mcregion::world {
             }
         }
 
-        const region::McRegionRegionIO *io = this->getAsByRelation<const region::McRegionRegionIO, &lodestone::minecraft::common::identifiers::io::REGION_IO>();
+        const region::McRegionRegionIO *io = this->getByRelation<&lodestone::minecraft::common::identifiers::io::REGION_IO>();
 
         int t = 2;
         // do I need to call exists?
@@ -161,7 +162,7 @@ namespace lodestone::minecraft::java::mcregion::world {
                     std::ifstream ifs(item, std::ifstream::binary);
 
                     auto res =
-                        io->read(CommonChunkReadOptions {
+                        io->read(CommonChunkReadOptions<Version> {
                             common::conversion::io::options::ChunkOptions {
                                 coords
                             },
@@ -268,7 +269,7 @@ namespace lodestone::minecraft::java::mcregion::world {
             data["SizeOnDisk"] = static_cast<int64_t>(0);
             data["version"] = 19132;
 
-            const player::McRegionNbtPlayerIO *playerIO = this->getAsByRelation<const player::McRegionNbtPlayerIO, &identifiers::NBT_PLAYER_IO>();
+            const player::McRegionNbtPlayerIO *playerIO = this->getByRelation<&identifiers::NBT_PLAYER_IO>();
             const auto& players = w->getPlayers();
             if (players.empty()) {
                 // Create default player object with Y set to highest block of the mid-point.
@@ -304,7 +305,7 @@ namespace lodestone::minecraft::java::mcregion::world {
             nbt.write_tag("", root);
         }
         // Regions
-        auto io = this->getAsByRelation<const region::McRegionRegionIO, &lodestone::minecraft::common::identifiers::io::REGION_IO>();
+        auto io = this->getByRelation<&lodestone::minecraft::common::identifiers::io::REGION_IO>();
 
         std::filesystem::path p = options.path;
 
@@ -331,7 +332,7 @@ namespace lodestone::minecraft::java::mcregion::world {
                     std::ofstream o(r / ("r." + std::to_string(rx) + "." +
                                          std::to_string(rz) + ".mcr"));
 
-                    io->write(lvl.get(), CommonChunkWriteOptions {
+                    io->write(lvl.get(), CommonChunkWriteOptions<Version> {
                                   common::conversion::io::options::ChunkOptions {
                                           {rx, rz}
                                   },

@@ -5,7 +5,7 @@
 
 #include <Lodestone.Common/util/Util.h>
 #include "Lodestone.Minecraft.Java/Identifiers.h"
-#include "Lodestone.Minecraft.Java/Version.h"
+#include "Lodestone.Minecraft.Java/versioning/History.h"
 #include "Lodestone.Minecraft.Java/conversion/classic/minev2/MineV2LevelIo.h"
 #include "Lodestone.Minecraft.Java/classic/minev2/MineV2World.h"
 #include <BinaryIO/buffer/BinaryBuffer.h>
@@ -14,33 +14,40 @@
 #include <BinaryIO/stream/BinaryOutputStream.h>
 
 namespace lodestone::minecraft::java::classic::minev2 {
-    lodestone::common::safety::Result<std::unique_ptr<level::world::World>> MineV2WorldIo::read(const CommonReadOptions &options) const {
+    lodestone::common::safety::Result<std::unique_ptr<level::world::World>> MineV2WorldIo::read(const ReadOptions &options) const {
+        if (options.version.stage != &stages::classic)
+            return lodestone::common::safety::fail<std::runtime_error>(std::format("Expected a version inside the '{}' stage, got version '{}' found inside stage '{}'", stages::classic.name, options.version.name, options.version.stage->name));
+
+
         bio::stream::BinaryInputStream bis(options.input);
 
         const uint32_t sig = bis.readBE<uint32_t>();
         if (sig != SIGNATURE) {
-            throw std::runtime_error(
-                "Signature does not match expected 0x271BB788");
+            return lodestone::common::safety::fail<std::runtime_error>(std::format("Signature '0x{:08X}' does not match expected 0x{:08X}", sig, SIGNATURE));
         }
 
         char ver = bis.readSignedByte();
+        if (ver != VERSION)
+            return lodestone::common::safety::fail<std::runtime_error>(std::format("Version '0x{:02X}' does not match expected 0x{:02X}", ver, VERSION));
+
         const std::string name = bis.readStringWithLength<char>(bio::util::ByteOrder::BIG, bio::util::string::StringLengthEncoding::LENGTH_PREFIX);
         const std::string author = bis.readStringWithLength<char>(bio::util::ByteOrder::BIG, bio::util::string::StringLengthEncoding::LENGTH_PREFIX);
         uint64_t creationTime = bis.readBE<uint64_t>(); // todo use
 
-        const MineV2LevelIo *lio = this->getAsByRelation<const MineV2LevelIo, &lodestone::conversion::identifiers::LEVEL_IO>();
-
-        auto res = lio->read(CommonReadOptions {
+        const auto *lio = this->getByRelation<&lodestone::conversion::identifiers::LEVEL_IO>();
+        auto res = lio->read(CommonReadOptions<Version> {
             conversion::io::options::fs::file::FileReaderOptions {
                 bis.getStream()
             },
             conversion::io::options::versioned::VersionedOptions {
                 options.version
             }
-        }); // todo: proper version!!!!
+        });
 
         if (!res)
             return std::unexpected(std::move(res.error()));
+
+        res.value()->setCreationTime(creationTime);
 
         return std::make_unique<MineV2World>(std::move(*res), name, author);
     }
@@ -62,8 +69,8 @@ namespace lodestone::minecraft::java::classic::minev2 {
 
         bos.writeBE<uint64_t>(w->getCreationTime());
 
-        const MineV2LevelIo *lio = this->getAsByRelation<const MineV2LevelIo, &lodestone::conversion::identifiers::LEVEL_IO>();
-        return lio->write(w->getLevel(options.level), CommonWriteOptions {
+        const auto *lio = this->getByRelation<&conversion::identifiers::LEVEL_IO>();
+        return lio->write(w->getLevel(options.level), CommonWriteOptions<Version> {
             conversion::io::options::fs::file::FileWriterOptions {
                 bos.getStream()
             },

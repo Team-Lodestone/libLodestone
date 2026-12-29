@@ -10,6 +10,8 @@
 */
 #ifndef LODESTONE_INFDEVZONEIO_H
 #define LODESTONE_INFDEVZONEIO_H
+#include <Lodestone.Conversion/registry/RegistryRelationTypes.h>
+
 #include <Lodestone.Conversion/io/ObjectIOs.h>
 #include <Lodestone.Minecraft.Common/conversion/io/options/OptionPresets.h>
 
@@ -22,20 +24,19 @@ namespace lodestone::minecraft::java::infdev::zone {
     constexpr uint32_t EXPECTED_MAGIC = 0x13737000;
     constexpr uint16_t EXPECTED_VERSION = 0;
 
-    class InfdevZoneIo : public conversion::io::LevelIO<&identifiers::INF_624_ZONE_IO, const
-                             CommonChunkReadOptions, const
-                             CommonChunkWriteOptions>,
-                         public conversion::registry::RegistryIdentifierRelations<
-                             conversion::registry::RegistryIdentifierRelation<&conversion::identifiers::CHUNK_IO, const
-                                 chunk::InfdevChunkIO, &identifiers::INF_624_CHUNK_IO,
-                                 conversion::registry::ChunkIORegistry>
+    using conversion::registry::IORegistryRelations;
+    using conversion::registry::RegistryRelation;
+
+    class InfdevZoneIo : public conversion::io::LevelIO<&identifiers::INF_624_ZONE_IO, const CommonChunkReadOptions<Version>, const CommonChunkWriteOptions<Version>>,
+                         public IORegistryRelations<
+                             RegistryRelation<&conversion::identifiers::CHUNK_IO, const InfdevChunkIO, &identifiers::INF_624_CHUNK_IO, conversion::registry::ChunkIORegistry>
                          > {
     public:
         lodestone::common::safety::Result<std::unique_ptr<level::Level>>
-        read(const CommonChunkReadOptions &options) const override;
+        read(const ReadOptions &options) const override;
 
         lodestone::common::safety::Status<> write(level::Level *c,
-                   const CommonChunkWriteOptions &options)
+                   const WriteOptions &options)
         const override;
     };
 }

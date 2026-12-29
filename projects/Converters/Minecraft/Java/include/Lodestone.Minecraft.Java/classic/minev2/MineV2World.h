@@ -8,16 +8,11 @@
 namespace lodestone::minecraft::java::classic::minev2 {
     class MineV2World : public level::world::World {
       public:
-        MineV2World(const std::string &name = "New World",
-                    const std::string &author = "Player");
+        explicit(false) MineV2World(const std::string &name = "New World", const std::string &author = "Player");
 
-        MineV2World(std::unique_ptr<level::Level> &&overworld,
-                    const std::string &name = "New World",
-                    const std::string &author = "Player");
+        explicit MineV2World(std::unique_ptr<level::Level> &&overworld, const std::string &name = "New World", const std::string &author = "Player");
 
-        MineV2World(map_t<lodestone::common::registry::Identifier,
-                          std::unique_ptr<level::Level>> &&levels,
-                    const std::string &name, const std::string &author);
+        MineV2World(map_t<lodestone::common::registry::Identifier, std::unique_ptr<level::Level>> &&levels, const std::string &name, const std::string &author);
 
         const std::string &getAuthor() const;
 

@@ -109,8 +109,8 @@ namespace lodestone::minecraft::java::mcregion::chunk {
                     for (int sectionY = 0; sectionY < (McRegionChunkIO::CHUNK_HEIGHT >> 4); sectionY++) {
                         level::chunk::section::Section *s = c->getSection(sectionY);
 
-                        const auto *skyStorage = s ? s->getSkyLightStorage() : nullptr;
-                        const auto *blockStorage = s ? s->getBlockLightStorage() : nullptr;
+                        auto *skyStorage = s ? s->getSkyLightStorage() : nullptr;
+                        auto *blockStorage = s ? s->getBlockLightStorage() : nullptr;
 
                         const int cy = sectionY << 4;
 
@@ -188,7 +188,7 @@ namespace lodestone::minecraft::java::mcregion::chunk {
         auto [name, root] = streamReader.read_compound();
         nbt::tag_compound &level = (root.get()->at("Level").as<nbt::tag_compound>());
 
-        const McRegionNbtChunkIO *io = this->getAsByRelation<const McRegionNbtChunkIO, &identifiers::NBT_CHUNK_IO>();
+        const McRegionNbtChunkIO *io = this->getByRelation<&identifiers::NBT_CHUNK_IO>();
 
         return io->read(CommonNbtReadOptions{common::conversion::io::options::NbtReaderOptions{level},
                                                                               conversion::io::options::versioned::VersionedOptions{options.version}});
@@ -198,7 +198,7 @@ namespace lodestone::minecraft::java::mcregion::chunk {
     lodestone::common::safety::Status<> McRegionChunkIO::write(level::chunk::Chunk *c, const WriteOptions &options) const {
         auto w = nbt::io::stream_writer(options.output, endian::big);
 
-        const McRegionNbtChunkIO *io = this->getAsByRelation<const McRegionNbtChunkIO, &identifiers::NBT_CHUNK_IO>();
+        const McRegionNbtChunkIO *io = this->getByRelation<&identifiers::NBT_CHUNK_IO>();
         return io->writeToNbtStreamWriter(c, "", w,
                                           CommonChunkOptions{common::conversion::io::options::ChunkOptions{options.coords},
                                                                                               conversion::io::options::versioned::VersionedOptions{options.version}});

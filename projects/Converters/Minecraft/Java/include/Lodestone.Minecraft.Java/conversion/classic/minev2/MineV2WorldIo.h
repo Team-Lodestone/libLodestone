@@ -4,6 +4,8 @@
 #ifndef LODESTONE_MINEV2WORLDIO_H
 #define LODESTONE_MINEV2WORLDIO_H
 
+#include <Lodestone.Conversion/registry/RegistryRelationTypes.h>
+
 #include <Lodestone.Conversion/registry/RegistryRelations.h>
 
 #include <Lodestone.Conversion/registry/Registries.h>
@@ -17,23 +19,27 @@
 namespace lodestone::minecraft::java::classic::minev2 {
     using namespace common::conversion::io::options::presets;
 
+    using conversion::registry::IORegistryRelations;
+    using conversion::registry::RegistryRelation;
+
     class MineV2LevelIo;
 
     using MineV2WriteOptions = conversion::io::options::OptionsBuilder<
         options::MineV2WorldWriteOptions,
         conversion::io::options::fs::file::FileWriterOptions,
-        conversion::io::options::versioned::VersionedOptions
+        conversion::io::options::versioned::VersionedOptions<Version>
     >;
 
-    class MineV2WorldIo : public conversion::io::WorldIO<&identifiers::MINEV2_WORLD_IO, const CommonReadOptions, const MineV2WriteOptions>,
-    public conversion::registry::RegistryIdentifierRelations<
-        conversion::registry::RegistryIdentifierRelation<&lodestone::conversion::identifiers::LEVEL_IO, const MineV2LevelIo, &identifiers::MINEV2_LEVEL_IO, conversion::registry::LevelIORegistry>
+    class MineV2WorldIo : public conversion::io::WorldIO<&identifiers::MINEV2_WORLD_IO, const CommonReadOptions<Version>, const MineV2WriteOptions>,
+    public IORegistryRelations<
+        RegistryRelation<&conversion::identifiers::LEVEL_IO, const MineV2LevelIo, &identifiers::MINEV2_LEVEL_IO, conversion::registry::LevelIORegistry>
     > {
       public:
         static constexpr int32_t SIGNATURE = 0x271BB788;
+        static constexpr int8_t VERSION = 1;
 
-        lodestone::common::safety::Result<std::unique_ptr<level::world::World>> read(const CommonReadOptions &options) const override;
-        lodestone::common::safety::Status<> write(level::world::World *w, const MineV2WriteOptions &options) const override;
+        lodestone::common::safety::Result<std::unique_ptr<level::world::World>> read(const ReadOptions &options) const override;
+        lodestone::common::safety::Status<> write(level::world::World *w, const WriteOptions &options) const override;
     };
 } // namespace lodestone::minecraft::java::classic::minev2
 

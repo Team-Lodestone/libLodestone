@@ -15,14 +15,13 @@ namespace lodestone::minecraft::java::indev {
 
     lodestone::common::safety::Result<std::unique_ptr<level::Level>>
     McLevelLevelIo::read(
-        const CommonReadOptions
+        const CommonReadOptions<Version>
         &options) const {
         auto streamReader = nbt::io::stream_reader(options.input, endian::big);
 
         auto [name, root] = streamReader.read_compound();
 
-        const McLevelNbtLevelIO *io = this->getAsByRelation<
-            const McLevelNbtLevelIO, &identifiers::NBT_LEVEL_IO>();
+        const McLevelNbtLevelIO *io = this->getByRelation<&identifiers::NBT_LEVEL_IO>();
 
         return io->read(
             CommonNbtReadOptions
@@ -37,20 +36,20 @@ namespace lodestone::minecraft::java::indev {
 
     lodestone::common::safety::Status<> McLevelLevelIo::write(level::Level *l,
                                const
-                               CommonWriteOptions
+                               CommonWriteOptions<Version>
                                &options) const {
         nbt::io::stream_writer w = nbt::io::stream_writer(options.output, endian::big);
 
-        const McLevelNbtLevelIO *io = this->getAsByRelation<const McLevelNbtLevelIO, &identifiers::NBT_LEVEL_IO>();
+        const auto* io = this->getByRelation<&identifiers::NBT_LEVEL_IO>();
         return io->writeToNbtStreamWriter(l, "MinecraftLevel", w, conversion::io::options::versioned::VersionedOptions {
             options.version
         });
     }
 
     lodestone::common::safety::Result<std::unique_ptr<level::Level>> McLevelNbtLevelIO::read(
-        const CommonNbtReadOptions &options) const {
+        const ReadOptions &options) const {
 
-        auto lvl = std::make_unique<level::Level>(level::Level());
+        auto lvl = std::make_unique<level::Level>();
         auto root = options.input;
 
         // Environment tag
@@ -155,7 +154,7 @@ namespace lodestone::minecraft::java::indev {
     }
 
     lodestone::common::safety::Status<> McLevelNbtLevelIO::write(level::Level *l,
-                                  const NbtOutputWriteOptions<const conversion::io::options::versioned::VersionedOptions>
+                                  const NbtOutputWriteOptions<const conversion::io::options::versioned::VersionedOptions<Version>>
                                   &options) const {
         auto &root = options.output;
 
@@ -257,6 +256,8 @@ namespace lodestone::minecraft::java::indev {
         root.emplace<nbt::tag_compound>("About", about);
         root.emplace<nbt::tag_list>("Entities", entities);
         root.emplace<nbt::tag_list>("TileEntities", tileEntities);
+
+        return {};
     }
 
 } // namespace lodestone::minecraft::java::indev

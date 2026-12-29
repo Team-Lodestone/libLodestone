@@ -4,12 +4,14 @@
 #ifndef LODESTONE_MINEV1CHUNKIO_H
 #define LODESTONE_MINEV1CHUNKIO_H
 
-#include <expected>
+#include <Lodestone.Conversion/registry/RegistryRelationTypes.h>
+
 #include <Lodestone.Conversion/io/ObjectIOs.h>
 #include <Lodestone.Conversion/io/options/fs/file/FileReaderOptions.h>
+#include <expected>
 
 #include "Lodestone.Minecraft.Java/Identifiers.h"
-#include "Lodestone.Minecraft.Java/Version.h"
+#include "Lodestone.Minecraft.Java/versioning/History.h"
 #include <Lodestone.Minecraft.Common/conversion/io/options/OptionPresets.h>
 
 namespace lodestone::minecraft::java {
@@ -19,7 +21,10 @@ namespace lodestone::minecraft::java {
 namespace lodestone::minecraft::java::classic::minev1 {
     using namespace common::conversion::io::options::presets;
 
-    class MineV1LevelIo : public conversion::io::LevelIO<&identifiers::MINEV1_LEVEL_IO, const CommonReadOptions, const CommonWriteOptions> {
+    using lodestone::conversion::registry::IORegistryRelations;
+    using lodestone::conversion::registry::RegistryRelation;
+
+    class MineV1LevelIo : public conversion::io::LevelIO<&identifiers::MINEV1_LEVEL_IO, const CommonReadOptions<Version>, const CommonWriteOptions<Version>> {
     public:
         static constexpr int WIDTH = 256;
         static constexpr int HEIGHT = 64;

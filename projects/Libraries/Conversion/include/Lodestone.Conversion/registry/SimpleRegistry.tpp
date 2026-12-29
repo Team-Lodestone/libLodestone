@@ -30,7 +30,7 @@ template <const common::registry::Identifier *Identifier, typename Type, typenam
 template<typename R>
 requires std::is_base_of_v<Type, R>
 const R *SimpleRegistry<Identifier, Type, Stored>::getAs(const common::registry::Identifier id) const {
-    return dynamic_cast<R *>(this->get(id));
+    return dynamic_cast<const R *>(this->get(id));
 }
 
 template <const common::registry::Identifier *Identifier, typename Type, typename Stored>

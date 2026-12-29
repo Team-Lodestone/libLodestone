@@ -35,6 +35,7 @@ set(FILES
         include/Lodestone.Conversion/io/ObjectIOs.h
         src/registry/Registries.cpp
         include/Lodestone.Conversion/io/interfaces/IDelegateIO.h
+        include/Lodestone.Conversion/registry/RegistryRelationTypes.h
 )
 
 if (BUILD_SHARED_LIBS)

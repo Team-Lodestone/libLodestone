@@ -20,7 +20,7 @@
 
 namespace lodestone::minecraft::java::infdev::chunk {
     lodestone::common::safety::Result<std::unique_ptr<level::chunk::Chunk>> InfdevChunkIO::read(
-        const CommonReadOptions &options) const {
+        const ReadOptions &options) const {
         bio::stream::BinaryInputStream bis(options.input);
 
         // 256 byte entry
@@ -86,7 +86,7 @@ namespace lodestone::minecraft::java::infdev::chunk {
         return c;
     }
 
-    lodestone::common::safety::Status<> InfdevChunkIO::write(level::chunk::Chunk *c, const CommonChunkWriteOptions &options)
+    lodestone::common::safety::Status<> InfdevChunkIO::write(level::chunk::Chunk *c, const WriteOptions &options)
     const {
         bio::stream::BinaryOutputStream bos(options.output);
 
@@ -162,5 +162,7 @@ namespace lodestone::minecraft::java::infdev::chunk {
         bos.writeBytes(reinterpret_cast<uint8_t *>(skyLight.data()), skyLight.size());
         bos.writeBytes(reinterpret_cast<uint8_t *>(blockLight.data()), blockLight.size());
         bos.writeBytes(reinterpret_cast<uint8_t *>(heightMap.data()), heightMap.size());
+
+        return {};
     }
 }

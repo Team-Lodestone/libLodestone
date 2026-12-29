@@ -26,14 +26,14 @@
 #include <libnbt++/nbt_tags.h>
 #include <Lodestone.Threading/Threading.h>
 #include THREADING_HEADER
-#include "Lodestone.Minecraft.Java/Version.h"
+#include "Lodestone.Minecraft.Java/versioning/History.h"
 
 #include <format>
 
 #include <fstream>
 
 namespace lodestone::minecraft::java::anvil::jungle::world {
-    lodestone::common::safety::Result<std::unique_ptr<level::world::World>> JungleAnvilWorldIo::read(const ReadOptions &options)
+    lodestone::common::safety::Result<std::unique_ptr<level::world::World>> JungleAnvilWorldIo::read(const CommonFilesystemOptions<Version> &options)
         const {
         if (!std::filesystem::exists(options.path))
             throw std::system_error(std::make_error_code(std::errc::no_such_file_or_directory), options.path.string());
@@ -100,7 +100,7 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
         if (std::filesystem::exists(options.path / "players") &&
             std::filesystem::is_directory(options.path / "players")) {
 
-            auto pio = this->getAsByRelation<const mcregion::player::McRegionNbtPlayerIO, &identifiers::NBT_PLAYER_IO>();
+            auto pio = this->getByRelation<&identifiers::NBT_PLAYER_IO>();
             for (const auto &f :
                  std::filesystem::directory_iterator(options.path / "players")) {
                 if (!std::filesystem::is_regular_file(f))
@@ -114,10 +114,8 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
 
                 auto res =
                     pio->read(mcregion::player::McRegionNbtPlayerIO::ReadOptions {
-                            CommonNbtReadOptions {
-                                *root,
-          options.version
-                            },
+                            *root,
+                            options.version,
                             f
                     }); // todo return value?
 
@@ -128,7 +126,7 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
                  }
             }
 
-        const region::JungleAnvilRegionIO *io = this->getAsByRelation<const region::JungleAnvilRegionIO, &lodestone::minecraft::common::identifiers::io::REGION_IO>();
+        const region::JungleAnvilRegionIO *io = this->getByRelation<&lodestone::minecraft::common::identifiers::io::REGION_IO>();
 
         int t = 2;
         // do I need to call exists?
@@ -156,7 +154,7 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
                     std::ifstream ifs(item, std::ifstream::binary);
 
                     auto res =
-                        io->read(CommonChunkReadOptions {
+                        io->read(CommonChunkReadOptions<Version> {
                             common::conversion::io::options::ChunkOptions {
                                 coords
                             },
@@ -210,7 +208,7 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
         return world;
     }
 
-    lodestone::common::safety::Status<> JungleAnvilWorldIo::write(level::world::World *w, const WriteOptions &options)
+    lodestone::common::safety::Status<> JungleAnvilWorldIo::write(level::world::World *w, const CommonFilesystemOptions<Version> &options)
         const {
                 if (!std::filesystem::exists(options.path))
             std::filesystem::create_directories(options.path);
@@ -269,7 +267,7 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
             nbt.write_tag("", root);
         }
         // Regions
-        auto io = this->getAsByRelation<const region::JungleAnvilRegionIO, &lodestone::minecraft::common::identifiers::io::REGION_IO>();
+        auto io = this->getByRelation<&lodestone::minecraft::common::identifiers::io::REGION_IO>();
 
         std::filesystem::path p = options.path;
 
@@ -300,7 +298,7 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
                 for (int rz = bounds.min.z >> 5; rz <= bounds.max.z >> 5; rz++) {
                     std::ofstream o(r / std::format("r.{}.{}.mca", rx, rz));
 
-                    auto result = io->write(lvl.get(), CommonChunkWriteOptions {
+                    io->write(lvl.get(), CommonChunkWriteOptions<Version> {
                                   common::conversion::io::options::ChunkOptions {
                                           {rx, rz}
                                   },
@@ -308,14 +306,11 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
                                       lodestone::conversion::io::options::fs::file::FileWriterOptions {
                                           o
                                       },
-                                      lodestone::conversion::io::options::versioned::VersionedOptions {
+                                      lodestone::conversion::io::options::versioned::VersionedOptions<Version> {
                                         options.version
                                       }
                                   }
                     });
-                    if (!result) {
-                        LOG_ERROR(std::format("Failed to write region for: {}, {}", rx, rz));
-                    }
 
                     o.close();
                 }

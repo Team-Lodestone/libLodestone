@@ -15,7 +15,7 @@
 
 namespace lodestone::minecraft::java::alpha::player {
     lodestone::common::safety::Result<std::unique_ptr<level::entity::Player>>
-    AlphaNbtPlayerIO::read(const CommonNbtFilesystemReadOptions &options) const {
+    AlphaNbtPlayerIO::read(const ReadOptions &options) const {
         std::unique_ptr<AlphaPlayer> p =
             std::make_unique<AlphaPlayer>(options.path.stem().string());
 
@@ -53,7 +53,7 @@ namespace lodestone::minecraft::java::alpha::player {
         return std::move(p);
     }
 
-    lodestone::common::safety::Status<> AlphaNbtPlayerIO::write(level::entity::Player *plr,const NbtOutputWriteOptions<const conversion::io::options::versioned::VersionedOptions> &options) const {
+    lodestone::common::safety::Status<> AlphaNbtPlayerIO::write(level::entity::Player *plr,const WriteOptions &options) const {
         const level::types::Vec3d &pos =
             plr->position;
         options.output["Pos"] = nbt::tag_list({pos.x, pos.y, pos.z});
@@ -122,13 +122,13 @@ namespace lodestone::minecraft::java::alpha::player {
     }
 
     lodestone::common::safety::Result<std::unique_ptr<level::entity::Player>>
-    AlphaPlayerIO::read(const CommonPlayerReadOptions &options) const {
+    AlphaPlayerIO::read(const CommonPlayerReadOptions<Version> &options) const {
         auto streamReader = nbt::io::stream_reader(options.input, endian::big);
 
         auto [key, value] = streamReader.read_compound();
 
-        const AlphaNbtPlayerIO *io = this->getAsByRelation<const AlphaNbtPlayerIO, &identifiers::NBT_PLAYER_IO>();
-        return io->read(CommonNbtFilesystemReadOptions {
+        const AlphaNbtPlayerIO *io = this->getByRelation<&identifiers::NBT_PLAYER_IO>();
+        return io->read(CommonNbtFilesystemReadOptions<Version> {
             CommonNbtReadOptions {common::conversion::io::options::NbtReaderOptions {
                     *value
                 },
@@ -142,10 +142,10 @@ namespace lodestone::minecraft::java::alpha::player {
         });
     }
 
-    lodestone::common::safety::Status<> AlphaPlayerIO::write(level::entity::Player *p, const CommonWriteOptions &options) const {
+    lodestone::common::safety::Status<> AlphaPlayerIO::write(level::entity::Player *p, const WriteOptions &options) const {
         nbt::io::stream_writer w = nbt::io::stream_writer(options.output, endian::big);
 
-        const AlphaNbtPlayerIO *io = this->getAsByRelation<const AlphaNbtPlayerIO, &identifiers::NBT_PLAYER_IO>();
+        const AlphaNbtPlayerIO *io = this->getByRelation<&identifiers::NBT_PLAYER_IO>();
         return io->writeToNbtStreamWriter(p, "", w, conversion::io::options::versioned::VersionedOptions {
             options.version
         });

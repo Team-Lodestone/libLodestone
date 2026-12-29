@@ -15,7 +15,7 @@
 #include <memory>
 
 #include "Lodestone.Minecraft.Java/Identifiers.h"
-#include "Lodestone.Minecraft.Java/Version.h"
+#include "Lodestone.Minecraft.Java/versioning/History.h"
 #include <Lodestone.Conversion/io/ObjectIOs.h>
 #include <Lodestone.Level/chunk/Chunk.h>
 
@@ -24,7 +24,7 @@
 namespace lodestone::minecraft::java::infdev::chunk {
     using namespace common::conversion::io::options::presets;
 
-    class InfdevChunkIO : public conversion::io::ChunkIO<&identifiers::INF_624_CHUNK_IO, const CommonReadOptions, const CommonChunkWriteOptions>
+    class InfdevChunkIO : public conversion::io::ChunkIO<&identifiers::INF_624_CHUNK_IO, const CommonReadOptions<Version>, const CommonChunkWriteOptions<Version>>
     {
     public:
         struct Properties {
@@ -45,8 +45,8 @@ namespace lodestone::minecraft::java::infdev::chunk {
             }
         };
 
-        lodestone::common::safety::Result<std::unique_ptr<level::chunk::Chunk>> read(const CommonReadOptions &options) const override;
-        lodestone::common::safety::Status<> write(level::chunk::Chunk *c, const CommonChunkWriteOptions &options) const override;
+        lodestone::common::safety::Result<std::unique_ptr<level::chunk::Chunk>> read(const ReadOptions &options) const override;
+        lodestone::common::safety::Status<> write(level::chunk::Chunk *c, const WriteOptions &options) const override;
     };
 }
 

@@ -18,13 +18,13 @@
 #include "Lodestone.Minecraft.Java/conversion/infdev/InfdevZoneIo.h"
 
 namespace lodestone::minecraft::java::infdev::world {
-    class InfdevWorldIo :  public conversion::io::WorldIO<&identifiers::INF_624_WORLD_IO, const CommonFilesystemOptions, const CommonFilesystemOptions>,
-    public conversion::registry::RegistryIdentifierRelations<
-        conversion::registry::RegistryIdentifierRelation<&conversion::identifiers::LEVEL_IO, const zone::InfdevZoneIo, &identifiers::INF_624_ZONE_IO, conversion::registry::LevelIORegistry>
+    class InfdevWorldIo :  public conversion::io::WorldIO<&identifiers::INF_624_WORLD_IO, const CommonFilesystemOptions<Version>, const CommonFilesystemOptions<Version>>,
+    public conversion::registry::IORegistryRelations<
+        conversion::registry::RegistryRelation<&conversion::identifiers::LEVEL_IO, const zone::InfdevZoneIo, &identifiers::INF_624_ZONE_IO, conversion::registry::LevelIORegistry>
     > {
     public:
-        lodestone::common::safety::Result<std::unique_ptr<level::world::World>> read(const CommonFilesystemOptions &options) const override;
-        lodestone::common::safety::Status<> write(level::world::World *w, const CommonFilesystemOptions &options) const override;
+        lodestone::common::safety::Result<std::unique_ptr<level::world::World>> read(const CommonFilesystemOptions<Version> &options) const override;
+        lodestone::common::safety::Status<> write(level::world::World *w, const CommonFilesystemOptions<Version> &options) const override;
     };
 
 }

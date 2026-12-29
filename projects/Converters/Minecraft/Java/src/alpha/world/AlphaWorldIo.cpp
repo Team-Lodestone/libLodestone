@@ -82,7 +82,7 @@ namespace lodestone::minecraft::java::alpha::world {
 
         if (std::filesystem::exists(options.path / "players") &&
             std::filesystem::is_directory(options.path / "players")) {
-            const player::AlphaNbtPlayerIO *pio = this->getAsByRelation<const player::AlphaNbtPlayerIO, &
+            const player::AlphaNbtPlayerIO *pio = this->getByRelation<&
                 identifiers::NBT_PLAYER_IO>();
             for (const auto &f:
                  std::filesystem::directory_iterator(options.path / "players")) {
@@ -97,11 +97,9 @@ namespace lodestone::minecraft::java::alpha::world {
 
                 auto res =
                         pio->read(player::AlphaNbtPlayerIO::ReadOptions {
-                                CommonNbtReadOptions {
-                                    *root,
-              options.version,
-                                },
-                                                                           conversion::io::options::fs::FilesystemPathOptions {f}
+                                *root,
+                                options.version,
+                                f
                         }); // todo return value?
 
                 if (!res)
@@ -118,8 +116,7 @@ namespace lodestone::minecraft::java::alpha::world {
 
         int t = 2;
 
-        const mcregion::chunk::McRegionChunkIO *chunkIo = this->getAsByRelation<const mcregion::chunk::McRegionChunkIO,
-            &lodestone::conversion::identifiers::CHUNK_IO>();
+        const mcregion::chunk::McRegionChunkIO *chunkIo = this->getByRelation<&lodestone::conversion::identifiers::CHUNK_IO>();
         for (auto [id, pth]: dims) {
             level::Level *dim = new level::Level();
             LOG_DEBUG("Reading " << dim->toString());
@@ -248,7 +245,7 @@ namespace lodestone::minecraft::java::alpha::world {
         }
 
         // Create chunk folders and output chunks (base36)
-        const mcregion::chunk::McRegionChunkIO *io = this->getAsByRelation<const mcregion::chunk::McRegionChunkIO, &
+        const mcregion::chunk::McRegionChunkIO *io = this->getByRelation<&
             lodestone::conversion::identifiers::CHUNK_IO>();
 
         std::filesystem::path p = options.path;
@@ -287,11 +284,9 @@ namespace lodestone::minecraft::java::alpha::world {
                 std::ofstream ofs(chunkOut / cf, std::ofstream::binary);
                 zlib::ozlibstream ozs(ofs, Z_DEFAULT_COMPRESSION, true);
                 auto res = io->write(chunk.get(), mcregion::chunk::McRegionChunkIO::WriteOptions {
-                      common::conversion::io::options::ChunkOptions {
-                          {coords}
-                      },
-                      CommonWriteOptions {ozs,
-                      options.version}
+                      coords,
+                      ozs,
+                      options.version
                 });
 
                 if (!res) {

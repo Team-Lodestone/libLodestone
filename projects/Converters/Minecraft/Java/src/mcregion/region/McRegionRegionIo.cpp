@@ -31,10 +31,10 @@
 namespace lodestone::minecraft::java::mcregion::region {
 
     lodestone::common::safety::Result<std::unique_ptr<common::region::Region>>
-    McRegionRegionIO::read(const CommonChunkReadOptions &options) const {
+    McRegionRegionIO::read(const ReadOptions &options) const {
         bio::stream::BinaryInputStream bis(options.input);
 
-        const chunk::McRegionChunkIO *chunkIo = this->getAsByRelation<const chunk::McRegionChunkIO, &conversion::identifiers::CHUNK_IO>();
+        const chunk::McRegionChunkIO *chunkIo = this->getByRelation<&conversion::identifiers::CHUNK_IO>();
 
         std::unique_ptr<common::region::Region> region = std::make_unique<McRegionRegion>(options.coords);
 
@@ -92,10 +92,10 @@ namespace lodestone::minecraft::java::mcregion::region {
         return region;
     }
 
-    lodestone::common::safety::Status<> McRegionRegionIO::write(lodestone::level::Level *c, const CommonChunkWriteOptions &options) const {
+    lodestone::common::safety::Status<> McRegionRegionIO::write(lodestone::level::Level *c, const WriteOptions &options) const {
         bio::stream::BinaryOutputStream bos(options.output);
 
-        auto *chunkIo = this->getAsByRelation<const chunk::McRegionChunkIO, &lodestone::conversion::identifiers::CHUNK_IO>();
+        auto *chunkIo = this->getByRelation<&lodestone::conversion::identifiers::CHUNK_IO>();
 
         bos.fill(0, (4 * 1024) * 2);
 
@@ -116,15 +116,18 @@ namespace lodestone::minecraft::java::mcregion::region {
                     continue;
 
                 // get the position BEFORE we write the chunk
-                const size_t s = bos.getOffset();
+                const size_t s = bos.position();
 
                 bos.writeLE<int32_t>(0);             // size (temp)
                 bos.writeByte(common::region::ZLIB); // compression
 
                 // create z stream
                 zlib::ozlibstream zs(bos.getStream());
-                const auto res = chunkIo->write(ch, chunk::McRegionChunkIO::WriteOptions{common::conversion::io::options::ChunkOptions{{cx, cz}}, CommonWriteOptions {zs,
-                                                                                   options.version}}); // write w/ zlib
+                const auto res = chunkIo->write(ch, chunk::McRegionChunkIO::WriteOptions{
+                    common::conversion::io::options::ChunkOptions {cx, cz},
+                    zs,
+                    options.version
+                }); // write w/ zlib
                 zs.close();
 
                 if (!res) {
@@ -132,7 +135,7 @@ namespace lodestone::minecraft::java::mcregion::region {
                 }
 
                 // get it after, and get total bytes written
-                const size_t se = bos.getOffset();
+                const size_t se = bos.position();
                 const size_t sz = se - s;
 
                 // and then we calculate some sector shit,
@@ -143,7 +146,7 @@ namespace lodestone::minecraft::java::mcregion::region {
                 bos.fill(0, sc * SECTOR_SIZE - sz);
 
                 // get last position (needed to continue writing)
-                const size_t sa = bos.getOffset();
+                const size_t sa = bos.position();
 
                 // write compressed size
                 bos.seek(s);

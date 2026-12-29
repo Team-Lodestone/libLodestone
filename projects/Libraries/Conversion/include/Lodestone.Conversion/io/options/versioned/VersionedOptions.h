@@ -5,12 +5,17 @@
 #define LODESTONE_VERSIONEDREADFOLDEROPTIONS_H
 #include "Lodestone.Conversion/io/options/OptionsBuilder.h"
 
-namespace lodestone::conversion::io::options::versioned {
-    struct VersionedOptions : IOptions {
-        int version;
+#include <type_traits>
+#include <utility>
 
-        VersionedOptions(const int version) : version(version) {}
+namespace lodestone::conversion::io::options::versioned {
+    template <typename T>
+        requires std::three_way_comparable<std::remove_cvref_t<T>>
+    struct VersionedOptions : IOptions {
+        T version;
+
+        VersionedOptions(T version) : version(std::move(version)) {}
     };
-}
+} // namespace lodestone::conversion::io::options::versioned
 
 #endif // LODESTONE_VERSIONEDREADFOLDEROPTIONS_H

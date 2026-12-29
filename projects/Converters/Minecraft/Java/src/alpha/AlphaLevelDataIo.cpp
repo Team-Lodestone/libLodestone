@@ -12,13 +12,13 @@
 
 namespace lodestone::minecraft::java::conversion::alpha {
     lodestone::common::safety::Result<std::unique_ptr<common::world::data::LevelData>> AlphaLevelDataIO::read(
-        const CommonReadOptions &options) const {
+        const ReadOptions &options) const {
         auto streamReader = nbt::io::stream_reader(options.input, endian::big);
 
         auto [name, root] = streamReader.read_compound();
         nbt::tag_compound &level = root.get()->at("Level").as<nbt::tag_compound>();
 
-        const AlphaNbtLevelDataIO *io = this->getAsByRelation<const AlphaNbtLevelDataIO, &identifiers::NBT_LEVEL_DATA_IO>();
+        const AlphaNbtLevelDataIO *io = this->getByRelation<&identifiers::NBT_LEVEL_DATA_IO>();
 
         return io->read(CommonNbtReadOptions {common::conversion::io::options::NbtReaderOptions {
                 level
@@ -31,13 +31,13 @@ namespace lodestone::minecraft::java::conversion::alpha {
 
     lodestone::common::safety::Status<> AlphaLevelDataIO::write(common::world::data::LevelData *ld,
         const
-        CommonWriteOptions &options) const {
+        CommonWriteOptions<Version> &options) const {
         return lodestone::common::safety::fail<lodestone::common::safety::NotImplementedException>();
     }
 
     lodestone::common::safety::Result<std::unique_ptr<common::world::data::LevelData>> AlphaNbtLevelDataIO::read(
         const
-        CommonNbtReadOptions &options) const {
+        CommonNbtReadOptions<Version> &options) const {
         return lodestone::common::safety::fail<lodestone::common::safety::NotImplementedException>();
     }
 

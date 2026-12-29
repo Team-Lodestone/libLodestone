@@ -11,7 +11,7 @@
 
 namespace lodestone::minecraft::java::mcregion::player {
     lodestone::common::safety::Result<std::unique_ptr<level::entity::Player>>
-    McRegionNbtPlayerIO::read(const CommonNbtFilesystemReadOptions &options) const {
+    McRegionNbtPlayerIO::read(const ReadOptions &options) const {
         // FOR LATER
         // I was accidentally reading from Project Poseidon player files which
         // included some UUID long uuidLeast =
@@ -139,12 +139,12 @@ namespace lodestone::minecraft::java::mcregion::player {
     }
 
     lodestone::common::safety::Result<std::unique_ptr<level::entity::Player>>
-    McRegionPlayerIO::read(const CommonPlayerReadOptions &options) const {
+    McRegionPlayerIO::read(const CommonPlayerReadOptions<Version> &options) const {
         nbt::io::stream_reader streamReader(options.input, endian::big);
         auto root = streamReader.read_compound();
 
-        const McRegionNbtPlayerIO *io = this->getAsByRelation<const McRegionNbtPlayerIO, &identifiers::NBT_PLAYER_IO>();
-        return io->read(CommonNbtFilesystemReadOptions {
+        const McRegionNbtPlayerIO *io = this->getByRelation<&identifiers::NBT_PLAYER_IO>();
+        return io->read(CommonNbtFilesystemReadOptions<Version> {
             CommonNbtReadOptions {common::conversion::io::options::NbtReaderOptions {
                     *root.second
                 },
@@ -161,7 +161,7 @@ namespace lodestone::minecraft::java::mcregion::player {
     }
 
     lodestone::common::safety::Status<> McRegionPlayerIO::write(lodestone::level::entity::Player *p,
-        const CommonWriteOptions &options) const {
+        const WriteOptions &options) const {
     }
 
 } // namespace lodestone::minecraft::java::mcregion::player

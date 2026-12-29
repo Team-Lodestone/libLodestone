@@ -6,7 +6,7 @@
 #include <Lodestone.Conversion/io/IObjectIo.h>
 
 namespace lodestone::minecraft::common::conversion::io::interfaces {
-    struct ILevelDataIO : lodestone::conversion::io::IObjectIO {
+    struct ILevelDataIO : virtual lodestone::conversion::io::IObjectIO {
     };
 }
 

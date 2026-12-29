@@ -4,10 +4,12 @@
 #ifndef LODESTONE_MCREGIONPLAYERIO_H
 #define LODESTONE_MCREGIONPLAYERIO_H
 
-#include <Lodestone.Conversion/io/ObjectIOs.h>
-#include <Lodestone.Minecraft.Common/conversion/io/ObjectIOs.h>
+#include <Lodestone.Conversion/registry/RegistryRelationTypes.h>
+
 #include "Lodestone.Minecraft.Java/Identifiers.h"
 #include "Lodestone.Minecraft.Java/conversion/alpha/AlphaPlayerIo.h"
+#include <Lodestone.Conversion/io/ObjectIOs.h>
+#include <Lodestone.Minecraft.Common/conversion/io/ObjectIOs.h>
 
 #include <libnbt++/tag_compound.h>
 
@@ -19,24 +21,27 @@ namespace lodestone::minecraft::java::mcregion::player {
     using namespace lodestone::common::safety;
     using namespace conversion::registry;
 
+    using lodestone::conversion::registry::IORegistryRelations;
+    using lodestone::conversion::registry::RegistryRelation;
+
     class McRegionNbtPlayerIO;
 
-    class McRegionPlayerIO : public conversion::io::PlayerIO<&identifiers::MCREGION_PLAYER_IO, const CommonPlayerReadOptions, const CommonWriteOptions>,
-    RegistryIdentifierRelations<
-        RegistryIdentifierRelation<&identifiers::NBT_PLAYER_IO, const McRegionNbtPlayerIO, &identifiers::MCREGION_NBT_PLAYER_IO, PlayerIORegistry>
+    class McRegionPlayerIO : public conversion::io::PlayerIO<&identifiers::MCREGION_PLAYER_IO, const CommonPlayerReadOptions<Version>, const CommonWriteOptions<Version>>,
+    IORegistryRelations<
+        RegistryRelation<&identifiers::NBT_PLAYER_IO, const McRegionNbtPlayerIO, &identifiers::MCREGION_NBT_PLAYER_IO, PlayerIORegistry>
         >
     {
       public:
-        Result<std::unique_ptr<level::entity::Player>> read(const CommonPlayerReadOptions &options) const override;
-        Status<> write(level::entity::Player *p, const CommonWriteOptions &options) const override;
+        Result<std::unique_ptr<level::entity::Player>> read(const CommonPlayerReadOptions<Version> &options) const override;
+        Status<> write(level::entity::Player *p, const WriteOptions &options) const override;
     };
 
-    class McRegionNbtPlayerIO : public common::conversion::io::NbtPlayerIO<&identifiers::MCREGION_NBT_PLAYER_IO, const CommonNbtFilesystemReadOptions, const EmptyOptions>,
-    RegistryIdentifierRelations<
-    RegistryIdentifierRelation<&conversion::identifiers::PLAYER_IO, const McRegionPlayerIO, &identifiers::MCREGION_PLAYER_IO, PlayerIORegistry>
+    class McRegionNbtPlayerIO : public common::conversion::io::NbtPlayerIO<&identifiers::MCREGION_NBT_PLAYER_IO, const CommonNbtFilesystemReadOptions<Version>, const EmptyOptions>,
+    IORegistryRelations<
+    RegistryRelation<&conversion::identifiers::PLAYER_IO, const McRegionPlayerIO, &identifiers::MCREGION_PLAYER_IO, PlayerIORegistry>
     > {
     public:
-        Result<std::unique_ptr<level::entity::Player>> read(const CommonNbtFilesystemReadOptions &options) const override;
+        Result<std::unique_ptr<level::entity::Player>> read(const ReadOptions &options) const override;
         Status<> write(level::entity::Player *c, const NbtOutputWriteOptions<const EmptyOptions> &options) const override;
     };
 } // namespace lodestone::minecraft::java::mcregion::player

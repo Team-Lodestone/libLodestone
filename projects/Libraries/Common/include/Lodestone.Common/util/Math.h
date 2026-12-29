@@ -11,7 +11,7 @@
 #include <numbers>
 
 namespace lodestone::common::util {
-    class Math {
+    class Math {//TODO move to namespace instead of class
     private:
         // https://en.wikipedia.org/wiki/Fowler%E2%80%93Noll%E2%80%93Vo_hash_function#FNV-1a_hash
         template <typename I>

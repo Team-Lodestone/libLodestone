@@ -25,11 +25,11 @@
 
 namespace lodestone::minecraft::java::infdev::zone {
     lodestone::common::safety::Result<std::unique_ptr<level::Level>> InfdevZoneIo::read(
-        const CommonChunkReadOptions &options) const {
+        const ReadOptions &options) const {
         auto bis = bio::stream::BinaryInputStream(options.input);
 
         auto zone = std::make_unique<InfdevZone>(options.coords);
-        const InfdevChunkIO *chunkIo = this->getAsByRelation<const InfdevChunkIO, &
+        const InfdevChunkIO *chunkIo = this->getByRelation<&
                                                                     conversion::identifiers::CHUNK_IO>();
 
         if (const uint32_t magic = bis.readBE<uint32_t>(); magic != EXPECTED_MAGIC) {
@@ -55,7 +55,7 @@ namespace lodestone::minecraft::java::infdev::zone {
             const uint64_t readPos = InfdevZone::getSlotOffset(slot);
             bis.seek(readPos);
 
-            auto res = chunkIo->read(CommonReadOptions {
+            auto res = chunkIo->read(CommonReadOptions<Version> {
                                                                                                         conversion::io::options::fs::file::FileReaderOptions {
                                                                                                             options.input,
                                                                                                         },
@@ -79,7 +79,7 @@ namespace lodestone::minecraft::java::infdev::zone {
     }
 
     lodestone::common::safety::Status<> InfdevZoneIo::write(level::Level *c,
-                             const CommonChunkWriteOptions &options)
+                             const WriteOptions &options)
     const {
         bio::stream::BinaryOutputStream bos(options.output);
         const level::types::Vec2i zoneCoordinates = options.coords;
@@ -88,10 +88,10 @@ namespace lodestone::minecraft::java::infdev::zone {
         bos.writeBE<uint32_t>(EXPECTED_MAGIC);
         bos.writeBE<uint16_t>(EXPECTED_VERSION);
 
-        const int idx = bos.getOffset();
+        const int idx = bos.position();
 
         // Write chunk data
-        auto *chunkIo = this->getAsByRelation<const InfdevChunkIO, &conversion::identifiers::CHUNK_IO>();
+        auto *chunkIo = this->getByRelation<&conversion::identifiers::CHUNK_IO>();
 
         int slotCount = 0;
         bio::container::FixedArray<int16_t> slots(InfdevZone::CHUNKS_PER_ZONE);
@@ -110,7 +110,7 @@ namespace lodestone::minecraft::java::infdev::zone {
 
                     const uint64_t writePos = InfdevZone::getSlotOffset(slots[slotIdx]);
                     bos.seek(writePos);
-                    auto status = chunkIo->write(ch, CommonChunkWriteOptions{
+                    chunkIo->write(ch, CommonChunkWriteOptions<Version>{
                                        common::conversion::io::options::ChunkOptions{
                                            {cx, cz}
                                        },
@@ -123,10 +123,6 @@ namespace lodestone::minecraft::java::infdev::zone {
                                            }
                                        }
                                    });
-
-                    if (!status) {
-                        LOG_ERROR(std::format("Failed to write chunk for coordinates: {}, {}", x, z));
-                    }
                 }
             }
         }

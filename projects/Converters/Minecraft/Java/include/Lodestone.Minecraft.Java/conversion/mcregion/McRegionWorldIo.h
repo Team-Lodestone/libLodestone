@@ -25,17 +25,20 @@ namespace lodestone::minecraft::java::mcregion::world {
     using namespace lodestone::common::safety;
     using namespace conversion::registry;
 
+    using lodestone::conversion::registry::IORegistryRelations;
+    using lodestone::conversion::registry::RegistryRelation;
+
     class McRegionWorldIo
-        : public conversion::io::WorldIO<&identifiers::MCREGION_WORLD_IO, const CommonFilesystemOptions, const CommonFilesystemOptions>,
-    public RegistryIdentifierRelations< // allows us to do getByRelation<&identifiers::NBT_CHUNK_IO>() to get McRegionNbtChunkIO
-        RegistryIdentifierRelation<&identifiers::NBT_PLAYER_IO, const player::McRegionNbtPlayerIO, &identifiers::MCREGION_NBT_PLAYER_IO, PlayerIORegistry>, // TODO we don't have a jungle anvil player type yet
-        RegistryIdentifierRelation<&identifiers::NBT_CHUNK_IO, const chunk::McRegionNbtChunkIO, &identifiers::MCREGION_NBT_CHUNK_IO, ChunkIORegistry>,
-        RegistryIdentifierRelation<&conversion::identifiers::CHUNK_IO, const chunk::McRegionChunkIO, &identifiers::MCREGION_CHUNK_IO, ChunkIORegistry>,
-        RegistryIdentifierRelation<&common::identifiers::io::REGION_IO, const region::McRegionRegionIO, &identifiers::MCREGION_REGION_IO, RegionIORegistry>
+        : public conversion::io::WorldIO<&identifiers::MCREGION_WORLD_IO, const CommonFilesystemOptions<Version>, const CommonFilesystemOptions<Version>>,
+    public IORegistryRelations< // allows us to do getByRelation<&identifiers::NBT_CHUNK_IO>() to get McRegionNbtChunkIO
+        RegistryRelation<&identifiers::NBT_PLAYER_IO, const player::McRegionNbtPlayerIO, &identifiers::MCREGION_NBT_PLAYER_IO, PlayerIORegistry>, // TODO we don't have a jungle anvil player type yet
+        RegistryRelation<&identifiers::NBT_CHUNK_IO, const chunk::McRegionNbtChunkIO, &identifiers::MCREGION_NBT_CHUNK_IO, ChunkIORegistry>,
+        RegistryRelation<&conversion::identifiers::CHUNK_IO, const chunk::McRegionChunkIO, &identifiers::MCREGION_CHUNK_IO, ChunkIORegistry>,
+        RegistryRelation<&common::identifiers::io::REGION_IO, const region::McRegionRegionIO, &identifiers::MCREGION_REGION_IO, RegionIORegistry>
     > {
       public:
-        using ReadOptions = CommonFilesystemOptions;
-        using WriteOptions = CommonFilesystemOptions;
+        using ReadOptions = CommonFilesystemOptions<Version>;
+        using WriteOptions = CommonFilesystemOptions<Version>;
 
         Result<std::unique_ptr<level::world::World>> read(const ReadOptions &options) const override;
         Status<> write(level::world::World *w, const WriteOptions &options) const override;
