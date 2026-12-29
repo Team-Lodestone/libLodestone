@@ -3,7 +3,7 @@
 //
 #ifndef LODESTONE_MAIN_H
 #define LODESTONE_MAIN_H
-#include "Lodestone.Minecraft.Java/Version.h"
+#include "Lodestone.Minecraft.Java/versioning/History.h"
 
 #include <Lodestone.Common/registry/Identifiable.h>
 #include <Lodestone.Common/registry/Identifier.h>
@@ -18,7 +18,7 @@
 
 namespace lodestone::minecraft::java {
     inline static constexpr lodestone::common::registry::Identifier IDENTIFIER = {"lodestone", "minecraft/java"};
-    constexpr semver::version<> VERSION {
+    constexpr semver::version VERSION {
         LODESTONE_MINECRAFT_JAVA_MAJOR_VERSION,
         LODESTONE_MINECRAFT_JAVA_MINOR_VERSION,
         LODESTONE_MINECRAFT_JAVA_PATCH_VERSION,

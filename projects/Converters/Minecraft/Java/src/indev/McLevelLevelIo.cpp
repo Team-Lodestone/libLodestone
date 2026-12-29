@@ -5,7 +5,7 @@
 #include "Lodestone.Minecraft.Java/conversion/indev/McLevelLevelIo.h"
 
 #include "Lodestone.Minecraft.Java/block/data/NumericBlockData.h"
-#include <Lodestone.Common/Indexing.h>
+
 
 #include "Lodestone.Level/world/World.h"
 #include "Lodestone.Minecraft.Java/LodestoneJava.h"

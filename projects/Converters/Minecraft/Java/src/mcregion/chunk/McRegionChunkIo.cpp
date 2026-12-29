@@ -12,14 +12,14 @@
 #include "Lodestone.Minecraft.Java/LodestoneJava.h"
 #include "Lodestone.Minecraft.Java/block/data/NumericBlockData.h"
 
-#include <Lodestone.Common/Indexing.h>
+
 #include <Lodestone.Common/io/DataBuffer.h>
 #include <libnbt++/io/stream_reader.h>
 #include <libnbt++/tag_array.h>
 #include <libnbt++/tag_primitive.h>
 
 #include "Lodestone.Minecraft.Java/mcregion/McRegionChunk.h"
-#include <Lodestone.Common/Indexing.h>
+
 #include <libnbt++/tag_list.h>
 
 namespace lodestone::minecraft::java::mcregion::chunk {

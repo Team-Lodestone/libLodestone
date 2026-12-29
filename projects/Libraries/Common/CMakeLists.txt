@@ -18,7 +18,6 @@ set(FILES
 
         include/Lodestone.Common/Defines.h
         include/Lodestone.Common/registry/Identifier.h
-        include/Lodestone.Common/Indexing.h
         include/Lodestone.Common/Constants.h
         include/Lodestone.Common/string/StringSerializable.h
         src/io/DataBuffer.cpp

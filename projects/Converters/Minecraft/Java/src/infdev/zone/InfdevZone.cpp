@@ -17,8 +17,8 @@
 
 namespace lodestone::minecraft::java::infdev::zone {
     std::string InfdevZone::getFilename() const {
-        auto zoneX36 = lodestone::common::util::Math::encodeBase36(this->m_coords.x);
-        auto zoneZ36 = lodestone::common::util::Math::encodeBase36(this->m_coords.y);
+        auto zoneX36 = lodestone::common::util::math::encodeBase36(this->m_coords.x);
+        auto zoneZ36 = lodestone::common::util::math::encodeBase36(this->m_coords.y);
 
         return std::format("zone_{}_{}.dat", zoneX36, zoneZ36);
     }
@@ -34,10 +34,10 @@ namespace lodestone::minecraft::java::infdev::zone {
         std::getline(ss, p, d);
 
         std::getline(ss, p, d);
-        coords.x = lodestone::common::util::Math::decodeBase36(p);
+        coords.x = lodestone::common::util::math::decodeBase36(p);
 
         std::getline(ss, p, d);
-        coords.y = lodestone::common::util::Math::decodeBase36(std::string_view(p.data(), p.find(".dat")));
+        coords.y = lodestone::common::util::math::decodeBase36(std::string_view(p.data(), p.find(".dat")));
 
         return coords;
     }

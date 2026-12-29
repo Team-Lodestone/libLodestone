@@ -9,7 +9,7 @@
 #define LODESTONE_SECTIONCOORDINATES_H
 #include <Lodestone.Common/Defines.h>
 #include <Lodestone.Common/Constants.h>
-#include <Lodestone.Common/Indexing.h>
+
 #include <Lodestone.Common/util/Math.h>
 
 namespace lodestone::level::coords {

@@ -10,7 +10,7 @@
 #include "Lodestone.Level/block/instance/ImmutableBlockInstance.h"
 #include "Lodestone.Level/chunk/ImmutableChunk.h"
 #include "Lodestone.Level/chunk/LevelChunk.h"
-#include <Lodestone.Common/Indexing.h>
+
 
 namespace lodestone::level {
 #pragma region Blocks

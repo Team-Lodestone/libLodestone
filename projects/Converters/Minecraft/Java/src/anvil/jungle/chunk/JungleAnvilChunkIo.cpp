@@ -8,7 +8,7 @@
 #include "Lodestone.Minecraft.Java/anvil/jungle/JungleAnvilChunk.h"
 #include "Lodestone.Minecraft.Java/mcregion/McRegionChunk.h"
 #include "Lodestone.Minecraft.Java/block/data/ExtendedNumericBlockData.h"
-#include <Lodestone.Common/Indexing.h>
+
 
 namespace lodestone::minecraft::java::anvil::jungle::chunk {
     lodestone::common::safety::Result<std::unique_ptr<level::chunk::Chunk>>

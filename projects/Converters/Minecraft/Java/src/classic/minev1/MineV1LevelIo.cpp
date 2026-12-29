@@ -9,7 +9,7 @@
 #include "Lodestone.Level/FiniteLevel.h"
 #include "Lodestone.Minecraft.Java/LodestoneJava.h"
 #include "Lodestone.Minecraft.Java/block/data/ClassicBlockData.h"
-#include <Lodestone.Common/Indexing.h>
+
 
 #include <BinaryIO/stream/BinaryInputStream.h>
 #include <BinaryIO/stream/BinaryOutputStream.h>

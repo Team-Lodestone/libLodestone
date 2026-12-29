@@ -12,7 +12,7 @@
 
 #include "Lodestone.Minecraft.Java/block/data/NumericBlockData.h"
 #include <BinaryIO/stream/BinaryInputStream.h>
-#include <Lodestone.Common/Indexing.h>
+
 
 #include "Lodestone.Minecraft.Java/LodestoneJava.h"
 #include "Lodestone.Minecraft.Java/infdev/InfdevChunk.h"
