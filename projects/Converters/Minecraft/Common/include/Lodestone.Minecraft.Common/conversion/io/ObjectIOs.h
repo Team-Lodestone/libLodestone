@@ -6,6 +6,7 @@
 #include <type_traits>
 
 #include "Lodestone.Common/registry/Identifier.h"
+#include <Lodestone.Level/entity/Player.h>
 #include "Lodestone.Minecraft.Common/conversion/io/interfaces/ILevelDataIo.h"
 #include "Lodestone.Minecraft.Common/conversion/io/interfaces/IRegionIo.h"
 #include "Lodestone.Minecraft.Common/conversion/io/options/NbtOutputOptions.h"

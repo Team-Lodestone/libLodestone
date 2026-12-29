@@ -103,7 +103,7 @@ namespace lodestone::minecraft::common::player {
 
     std::unique_ptr<level::properties::AbstractProperty>
     MinecraftPlayer::getProperty(const std::string &name) {
-        switch (lodestone::common::util::Math::fnv1a64(name.data(),
+        switch (lodestone::common::util::math::fnv1a64(name.data(),
                                                        name.length())) {
             ADD_FIELD_PROPERTY("name", m_name);
             ADD_FIELD_PROPERTY("spawnPos", m_spawnPos);

@@ -10,7 +10,7 @@
 namespace lodestone::level::chunk {
     LevelChunk::LevelChunk(const int height) {
         this->m_sections = std::vector<std::unique_ptr<section::Section>>(
-            common::util::Math::ceilDiv(height,
+            common::util::math::ceilDiv(height,
                                         common::constants::SECTION_HEIGHT));
     }
 
@@ -18,7 +18,7 @@ namespace lodestone::level::chunk {
                            const coords::ChunkCoordinates &coords, ChunkContainer *container)
         : Chunk(coords, container) {
         this->m_sections = std::vector<std::unique_ptr<section::Section>>(
-            common::util::Math::ceilDiv(height,
+            common::util::math::ceilDiv(height,
                                         common::constants::SECTION_HEIGHT));
     }
 

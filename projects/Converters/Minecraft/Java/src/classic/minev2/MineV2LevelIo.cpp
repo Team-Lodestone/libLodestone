@@ -26,8 +26,8 @@ namespace lodestone::minecraft::java::classic::minev2 {
         const int depth = bis.readBE<uint16_t>();
         const int height = bis.readBE<uint16_t>();
 
-        const int chunksX = lodestone::common::util::Math::ceilDiv(width, lodestone::common::constants::CHUNK_WIDTH);
-        const int chunksZ = lodestone::common::util::Math::ceilDiv(depth, lodestone::common::constants::CHUNK_DEPTH);
+        const int chunksX = lodestone::common::util::math::ceilDiv(width, lodestone::common::constants::CHUNK_WIDTH);
+        const int chunksZ = lodestone::common::util::math::ceilDiv(depth, lodestone::common::constants::CHUNK_DEPTH);
 
         auto l = std::make_unique<level::FiniteLevel>(level::types::Bounds2i{
             {0, 0},

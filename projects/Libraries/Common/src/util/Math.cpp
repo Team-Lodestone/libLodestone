@@ -6,13 +6,10 @@
 #include <algorithm>
 #include <ranges>
 
-namespace lodestone::common::util {
-    std::random_device Math::s_randomDevice;
-    std::mt19937_64 Math::s_random(s_randomDevice());
+namespace lodestone::common::util::math {
+    unsigned long random() { return s_random(); }
 
-    unsigned long Math::random() { return Math::s_random(); }
-
-    std::string Math::encodeBase36(signed_size_t value) {
+    std::string encodeBase36(signed_size_t value) {
         if (value == 0)
             return "0"; // gotta get that optimization
 

@@ -10,7 +10,7 @@ namespace lodestone::common::util {
     public:
         Util() = delete;
 
-#define SWITCH_STRING(s) switch(lodestone::common::util::Math::fnv1a64(s))
+#define SWITCH_STRING(s) switch(lodestone::common::util::math::fnv1a64(s))
 
         static constexpr bool strcmpConstexpr(const char *lhs, const char *rhs) {
             while (*lhs || *rhs) {

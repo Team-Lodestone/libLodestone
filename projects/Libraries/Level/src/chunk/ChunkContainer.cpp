@@ -152,8 +152,8 @@ namespace lodestone::level::chunk {
         return {minX,
                 minY,
                 minZ,
-                common::util::Math::ceilDiv(maxX - minX + 1, 1),
-                common::util::Math::ceilDiv(maxY - minY + 1, 1),
-                common::util::Math::ceilDiv(maxZ - minZ + 1, 1)};
+                common::util::math::ceilDiv(maxX - minX + 1, 1),
+                common::util::math::ceilDiv(maxY - minY + 1, 1),
+                common::util::math::ceilDiv(maxZ - minZ + 1, 1)};
     }
 } // namespace lodestone::level::chunk

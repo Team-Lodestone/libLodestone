@@ -60,7 +60,7 @@ namespace lodestone::minecraft::java::mcregion::player {
 
     std::unique_ptr<level::properties::AbstractProperty>
     McRegionPlayer::getProperty(const std::string &name) {
-        switch (lodestone::common::util::Math::fnv1a64(name.data(),
+        switch (lodestone::common::util::math::fnv1a64(name.data(),
                                                        name.length())) {
             ADD_FIELD_PROPERTY("sleepTimer", m_sleepTimer);
             ADD_FIELD_PROPERTY("sleeping", m_isSleeping);

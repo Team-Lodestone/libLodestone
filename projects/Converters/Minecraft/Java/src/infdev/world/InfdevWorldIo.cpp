@@ -199,8 +199,8 @@ namespace lodestone::minecraft::java::infdev::world {
                 // Files are saved with the first loaded chunk as the filename, and the game will use the first loaded chunk in a given zone as the lookup for the zone file
                 // This works fine for the game, because on exit it will save the chunks with their correct filename, and the player will load back in in the same position
                 // which will load the chunks with the correct filename.
-                auto zoneX36 = lodestone::common::util::Math::encodeBase36(cx);
-                auto zoneZ36 = lodestone::common::util::Math::encodeBase36(cz);
+                auto zoneX36 = lodestone::common::util::math::encodeBase36(cx);
+                auto zoneZ36 = lodestone::common::util::math::encodeBase36(cz);
 
                 std::ofstream o(dataDir / ("zone_" + zoneX36 + "_" +
                                            zoneZ36 + ".dat"));

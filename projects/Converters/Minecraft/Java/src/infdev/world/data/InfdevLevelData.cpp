@@ -12,7 +12,7 @@
 
 namespace lodestone::minecraft::java::infdev::world {
     std::unique_ptr<level::properties::AbstractProperty> data::InfdevLevelData::getProperty(const std::string &name) {
-        switch (lodestone::common::util::Math::fnv1a64(name.data(), name.length())) {
+        switch (lodestone::common::util::math::fnv1a64(name.data(), name.length())) {
             default:
                 return LevelData::getProperty(name);
         }

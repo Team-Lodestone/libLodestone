@@ -21,7 +21,7 @@ namespace lodestone::level::coords {
          * The base 2 logarithm of the chunk axis size is equivalent to the amount of bits
          * needed to shift the block coordinate into a chunk position.
          */
-        static constexpr int CHUNK_BITS = common::util::Math::constevalLog(common::constants::CHUNK_AXIS_SIZE, 2);
+        static constexpr int CHUNK_BITS = common::util::math::constevalLog(common::constants::CHUNK_AXIS_SIZE, 2);
 
         constexpr ChunkCoordinates(const int chunkX, const int chunkZ) : types::Vec2i(chunkX, chunkZ) {}
         constexpr ChunkCoordinates(const types::Vec2i &&coords) : types::Vec2i(std::move(coords)) {}

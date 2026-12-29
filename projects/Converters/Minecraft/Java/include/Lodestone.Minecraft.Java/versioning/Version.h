@@ -32,6 +32,10 @@ namespace lodestone::minecraft::java {
 
         constexpr std::strong_ordering operator<=>(const Version& o) const noexcept;
         constexpr bool operator==(const Version& o) const noexcept;
+
+        std::string toString() const {
+            return std::string(name);
+        }
     };
 } // namespace lodestone::minecraft::java
 

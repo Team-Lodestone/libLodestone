@@ -44,7 +44,7 @@
         }
 
 namespace lodestone::minecraft::java::versions {
-        LODESTONE_IMPL_STAGE(pre_classic, LODESTONE_STAGE_PRE_CLASSIC)
+    LODESTONE_IMPL_STAGE(pre_classic, LODESTONE_STAGE_PRE_CLASSIC)
 #undef LODESTONE_STAGE_PRECLASSIC
 
     LODESTONE_IMPL_STAGE(classic, LODESTONE_STAGE_CLASSIC)

@@ -5,7 +5,7 @@
 
 namespace lodestone::minecraft::java::mcregion::world::data {
     std::unique_ptr<level::properties::AbstractProperty> McRegionLevelData::getProperty(const std::string &name) {
-        switch (lodestone::common::util::Math::fnv1a64(name.data(),
+        switch (lodestone::common::util::math::fnv1a64(name.data(),
                                                name.length())) {
             ADD_FIELD_PROPERTY("raining", isRaining);
             ADD_FIELD_PROPERTY("rainTime", rainTime);
