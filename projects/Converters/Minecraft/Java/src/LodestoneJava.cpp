@@ -10,6 +10,9 @@
 
 #include <Lodestone.Minecraft.Common/LodestoneMinecraftCommon.h>
 
+#include <Lodestone.Minecraft.Common/block/Blocks.h>
+
+#include "Lodestone.Minecraft.Java/Version.h"
 #include "Lodestone.Minecraft.Java/conversion/alpha/AlphaPlayerIo.h"
 #include "Lodestone.Minecraft.Java/conversion/alpha/AlphaWorldIo.h"
 #include "Lodestone.Minecraft.Java/conversion/anvil/jungle/JungleAnvilChunkIo.h"
@@ -25,6 +28,7 @@
 
 #include <Lodestone.Conversion/registry/Registries.h>
 #include <Lodestone.Minecraft.Common/conversion/registry/Registries.h>
+#include <Lodestone.Minecraft.Common/conversion/io/ObjectIOs.h>
 
 #include "Lodestone.Minecraft.Java/conversion/infdev/InfdevWorldIo.h"
 #include "Lodestone.Minecraft.Java/io/JavaIODelegate.h"
@@ -41,31 +45,6 @@
 
 namespace lodestone::minecraft::java {
 #define REG_PUT(r, n) lodestone::conversion::registry::r::getInstance().put(*n::getIdentifier(), std::make_unique<n>())
-
-    // TODO: Do something with this
-    const std::vector<std::string> AllVersions = [] {
-        std::vector<std::string> result;
-
-        const Stage* stages[] = {
-            &stages::pre_classic,
-            &stages::classic,
-            &stages::indev,
-            &stages::infdev,
-            &stages::alpha,
-            &stages::beta,
-            &stages::release,
-            &stages::flattened,
-            &stages::gamma
-        };
-
-        for (const Stage* stage : stages) {
-            for (const Version& version : stage->versions) {
-                result.emplace_back(version.name);
-            }
-        }
-
-        return result;
-    }();
 
     LodestoneJava::LodestoneJava() {
         // Initialize supported versions

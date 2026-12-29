@@ -129,7 +129,7 @@ namespace lodestone::minecraft::java::anvil::jungle::region {
                     continue;
 
                 // get the position BEFORE we write the chunk
-                const size_t s = bos.position();
+                const size_t s = bos.getOffset();
 
                 bos.writeLE<int32_t>(0); // size (temp)
                 bos.writeByte(common::region::ZLIB); // compression
@@ -156,7 +156,7 @@ namespace lodestone::minecraft::java::anvil::jungle::region {
                 zs.close();
 
                 // get it after, and get total bytes written
-                const size_t se = bos.position();
+                const size_t se = bos.getOffset();
                 const size_t sz = se - s;
 
                 // and then we calculate some sector shit,
@@ -167,7 +167,7 @@ namespace lodestone::minecraft::java::anvil::jungle::region {
                 bos.fill(0, sc * SECTOR_SIZE - sz);
 
                 // get last position (needed to continue writing)
-                const size_t sa = bos.position();
+                const size_t sa = bos.getOffset();
 
                 // write compressed size
                 bos.seek(s);

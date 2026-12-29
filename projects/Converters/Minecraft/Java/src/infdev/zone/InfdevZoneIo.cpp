@@ -88,7 +88,7 @@ namespace lodestone::minecraft::java::infdev::zone {
         bos.writeBE<uint32_t>(EXPECTED_MAGIC);
         bos.writeBE<uint16_t>(EXPECTED_VERSION);
 
-        const int idx = bos.position();
+        const int idx = bos.getOffset();
 
         // Write chunk data
         auto *chunkIo = this->getAsByRelation<const InfdevChunkIO, &conversion::identifiers::CHUNK_IO>();

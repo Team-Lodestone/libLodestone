@@ -8,7 +8,6 @@
 #include <Lodestone.Conversion/io/options/versioned/VersionedOptions.h>
 #include <Lodestone.Minecraft.Common/conversion/io/options/OptionPresets.h>
 #include "Lodestone.Minecraft.Java/io/JavaIOVersionResolver.h"
-#include "Lodestone.Minecraft.Java/versioning/Version.h"
 
 // TODO: Make these detect version and return false if unsupported.
 bool lodestone::minecraft::java::io::JavaIODelegate::canReadWorld(const std::filesystem::path &path) {
@@ -24,7 +23,6 @@ lodestone::minecraft::java::io::JavaIODelegate::readWorld(
     const conversion::io::options::fs::FilesystemPathOptions &filesystem,
     const conversion::io::options::versioned::VersionedOptions &version
 ) const {
-
     const auto worldVersion = static_cast<Version>(version.version);
 
     const auto &worldIo = resolveWorldIo(worldVersion);

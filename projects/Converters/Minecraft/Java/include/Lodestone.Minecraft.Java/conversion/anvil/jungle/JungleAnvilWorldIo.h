@@ -11,6 +11,7 @@
 #include <Lodestone.Minecraft.Common/Identifiers.h>
 
 #include "Lodestone.Minecraft.Java/Identifiers.h"
+#include "Lodestone.Minecraft.Java/Version.h"
 #include "Lodestone.Minecraft.Java/conversion/anvil/jungle/JungleAnvilChunkIo.h"
 #include "Lodestone.Minecraft.Java/conversion/anvil/jungle/JungleAnvilRegionIo.h"
 #include "Lodestone.Minecraft.Java/conversion/mcregion/McRegionPlayerIo.h"

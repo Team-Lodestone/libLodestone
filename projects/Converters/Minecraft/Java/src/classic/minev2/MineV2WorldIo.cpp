@@ -5,6 +5,7 @@
 
 #include <Lodestone.Common/util/Util.h>
 #include "Lodestone.Minecraft.Java/Identifiers.h"
+#include "Lodestone.Minecraft.Java/Version.h"
 #include "Lodestone.Minecraft.Java/conversion/classic/minev2/MineV2LevelIo.h"
 #include "Lodestone.Minecraft.Java/classic/minev2/MineV2World.h"
 #include <BinaryIO/buffer/BinaryBuffer.h>

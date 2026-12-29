@@ -20,12 +20,16 @@
 #include "Lodestone.Minecraft.Java/mcregion/McRegionPlayer.h"
 #include "Lodestone.Minecraft.Java/conversion/mcregion/McRegionPlayerIo.h"
 #include "Lodestone.Minecraft.Java/mcregion/McRegionRegion.h"
+#include "Lodestone.Minecraft.Java/conversion/mcregion/McRegionRegionIo.h"
 #include <libnbt++/io/izlibstream.h>
 #include <libnbt++/io/stream_reader.h>
 #include <libnbt++/nbt_tags.h>
 #include <Lodestone.Threading/Threading.h>
 #include THREADING_HEADER
+#include "Lodestone.Minecraft.Java/Version.h"
+
 #include <format>
+
 #include <fstream>
 
 namespace lodestone::minecraft::java::anvil::jungle::world {

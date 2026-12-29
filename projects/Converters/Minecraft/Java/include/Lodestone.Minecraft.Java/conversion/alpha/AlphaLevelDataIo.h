@@ -11,6 +11,7 @@
 #include <Lodestone.Minecraft.Common/conversion/registry/Registries.h>
 
 #include "Lodestone.Minecraft.Java/Identifiers.h"
+#include "Lodestone.Minecraft.Java/Version.h"
 #include <Lodestone.Minecraft.Common/conversion/io/ObjectIOs.h>
 
 namespace lodestone::minecraft::java::conversion::alpha {

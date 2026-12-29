@@ -8,10 +8,13 @@
 #include <Lodestone.Conversion/registry/RegistryRelations.h>
 
 #include "Lodestone.Minecraft.Java/Identifiers.h"
+#include "Lodestone.Minecraft.Java/Version.h"
 #include <Lodestone.Conversion/io/ObjectIOs.h>
 #include <Lodestone.Minecraft.Common/conversion/io/ObjectIOs.h>
 
 #include <Lodestone.Minecraft.Common/conversion/io/options/OptionPresets.h>
+
+#include <libnbt++/nbt_tags.h>
 
 namespace lodestone::minecraft::java::indev {
     using namespace common::conversion::io::options::presets;
