@@ -8,6 +8,8 @@ using System.CommandLine;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Nodes;
+using System.Text.Json.Schema;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using Serilog;
@@ -59,7 +61,9 @@ internal static partial class Program
         ReadCommentHandling = JsonCommentHandling.Skip,
         AllowTrailingCommas = true,
         PropertyNamingPolicy = JsonNamingPolicy.SnakeCaseLower,
-        Converters = { new JsonStringEnumConverter(JsonNamingPolicy.SnakeCaseLower) }
+        Converters = { new JsonStringEnumConverter(JsonNamingPolicy.SnakeCaseLower) },
+        IndentSize = 2,
+        WriteIndented = true
     };
     private static readonly string[] MetaExtensions = [".json", ".jsonc"];
 
@@ -140,6 +144,10 @@ internal static partial class Program
                     Log.Error(e, "Failed to deserialize '{Path}'", f);
                 }
             }
+
+            FileInfo sf = new(Path.Combine(i.FullName, ".stage.schema.json"));
+            JsonNode sc = Options.GetJsonSchemaAsNode(typeof(Stage));
+            await File.WriteAllTextAsync(sf.FullName, sc.ToJsonString(Options));
 
             StageGenerator stageGenerator = new();
             await stageGenerator.WriteAsync(o.FullName, stages);
