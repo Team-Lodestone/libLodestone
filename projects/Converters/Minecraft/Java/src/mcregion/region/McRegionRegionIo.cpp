@@ -160,7 +160,7 @@ namespace lodestone::minecraft::java::mcregion::region {
 
                 // write timestamp
                 bos.seek(idx + SECTOR_SIZE);
-                bos.writeBE<int32_t>(lodestone::common::util::Util::getCurrentTimeMillis());
+                bos.writeBE<int32_t>(lodestone::common::util::getCurrentTimeMillis());
 
                 // seek back and write next one
                 bos.seek(sa);

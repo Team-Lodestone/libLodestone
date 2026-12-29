@@ -56,7 +56,7 @@ namespace lodestone::common::util {
         }
 
         constexpr uint64_t fnv1a64(const char *s) {
-            return fnv1a64(s, Util::strlenConstexpr(s));
+            return fnv1a64(s, strlenConstexpr(s));
         }
 
         constexpr uint32_t fnv1a32(const std::string_view &s) {
@@ -64,7 +64,7 @@ namespace lodestone::common::util {
         }
 
         constexpr uint32_t fnv1a32(const char *s) {
-            return fnv1a32(s, Util::strlenConstexpr(s));
+            return fnv1a32(s, strlenConstexpr(s));
         }
 
         consteval size_t constevalLog(size_t value, const size_t base) {

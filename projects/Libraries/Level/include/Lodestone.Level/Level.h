@@ -78,7 +78,7 @@ namespace lodestone::level {
         level::types::Vec3i m_spawnPos{0, 64, 0};
         world::World *m_world = nullptr;
 
-        std::uint64_t m_creationTime = lodestone::common::util::Util::getCurrentTimeMillis();
+        std::uint64_t m_creationTime = lodestone::common::util::getCurrentTimeMillis();
     };
 } // namespace lodestone::level
 
