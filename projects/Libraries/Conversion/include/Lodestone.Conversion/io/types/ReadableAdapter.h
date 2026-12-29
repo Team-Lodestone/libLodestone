@@ -14,7 +14,7 @@
 namespace lodestone::conversion::io::types {
     class ReadableAdapter {
     public:
-        virtual ~ReadableAdapter() = default;
+        constexpr virtual ~ReadableAdapter() = default;
 
         struct ReallyAny : pro::facade_builder
         ::support_relocation<pro::constraint_level::nontrivial>

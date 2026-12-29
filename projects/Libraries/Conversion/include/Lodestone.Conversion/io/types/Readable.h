@@ -8,11 +8,20 @@ namespace lodestone::conversion::io::types {
     template <typename R, typename RO = void>
     class Readable {
     public:
-        using ReadOptions = RO;
+        using ReadOptions = std::remove_cvref_t<RO>;
+        using ReadOptionsParam = std::remove_reference_t<RO>&;
 
         virtual ~Readable() = default;
 
-        virtual lodestone::common::safety::Result<R> read(RO& options) const = 0;
+        virtual lodestone::common::safety::Result<R> read(ReadOptionsParam options) const = 0;
+    };
+
+    template <typename R>
+    class Readable<R, void> {
+    public:
+        virtual ~Readable() = default;
+
+        virtual lodestone::common::safety::Result<R> read() const = 0;
     };
 }
 
