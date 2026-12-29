@@ -10,7 +10,7 @@
 namespace lodestone::level::material {
     class Material : public common::string::StringSerializable {
       public:
-        constexpr Material(const types::Color &color) : m_color(color) {};
+        constexpr explicit(false) Material(const types::Color &color) : m_color(color) {};
 
         template <typename... Args>
         explicit constexpr Material(Args&&... args) : m_color(std::forward<Args>(args)...) {}

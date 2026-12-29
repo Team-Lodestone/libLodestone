@@ -24,7 +24,7 @@ namespace lodestone::level::block::instance {
         static const map_t<common::registry::Identifier, level::properties::AbstractProperty *>
             EMPTY_PROPERTIES;
 
-        BlockInstance(const Block *block) : m_block(block) {};
+        explicit(false) BlockInstance(const Block *block) : m_block(block) {};
 
         BlockInstance(const BlockInstance& other)
     : m_block(other.m_block),

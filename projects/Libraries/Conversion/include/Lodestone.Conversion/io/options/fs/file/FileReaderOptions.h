@@ -11,7 +11,7 @@ namespace lodestone::conversion::io::options::fs::file {
     struct FileReaderOptions : IOptions {
         std::istream &input;
 
-        FileReaderOptions(std::istream &input) : input(input) {}
+        explicit(false) FileReaderOptions(std::istream &input) : input(input) {}
     };
 }
 

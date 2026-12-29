@@ -109,11 +109,14 @@ namespace lodestone::level::types {
 
         constexpr char getFromPixelType(const PixelFormat::EPixelType type) const {
             switch (type) {
-            case PixelFormat::EPixelType::RED: return this->r;
-            case PixelFormat::EPixelType::GREEN: return this->g;
-            case PixelFormat::EPixelType::BLUE: return this->b;
-            case PixelFormat::EPixelType::ALPHA: return this->a;
+                case PixelFormat::EPixelType::RED: return this->r;
+                case PixelFormat::EPixelType::GREEN: return this->g;
+                case PixelFormat::EPixelType::BLUE: return this->b;
+                case PixelFormat::EPixelType::ALPHA: return this->a;
             }
+
+            assert(false && "Unknown EPixelType");
+            std::unreachable();
         }
 
         constexpr explicit(false) operator unsigned char *() { return &r; }

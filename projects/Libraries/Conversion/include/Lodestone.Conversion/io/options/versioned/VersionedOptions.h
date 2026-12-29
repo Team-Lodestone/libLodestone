@@ -14,7 +14,7 @@ namespace lodestone::conversion::io::options::versioned {
     struct VersionedOptions : IOptions {
         T version;
 
-        VersionedOptions(T version) : version(std::move(version)) {}
+        explicit(false) VersionedOptions(T version) : version(std::move(version)) {}
     };
 } // namespace lodestone::conversion::io::options::versioned
 

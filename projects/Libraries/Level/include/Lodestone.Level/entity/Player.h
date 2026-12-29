@@ -32,6 +32,8 @@ namespace lodestone::level::entity {
         std::unique_ptr<level::properties::AbstractProperty>
         getProperty(const std::string &name) override;
 
+        const common::registry::Identifier *getType() const override;
+
       protected:
         /** Sets the player's level
          *
@@ -46,8 +48,6 @@ namespace lodestone::level::entity {
          * player will be moved to the default level.
          */
         void setWorld(world::World *world, bool resetCoords = true);
-
-        const common::registry::Identifier *getType() const override;
 
       private:
         world::World *m_world = nullptr;

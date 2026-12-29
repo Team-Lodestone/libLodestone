@@ -24,7 +24,7 @@ namespace lodestone::level::coords {
         static constexpr int CHUNK_BITS = common::util::math::constevalLog(common::constants::CHUNK_AXIS_SIZE, 2);
 
         constexpr ChunkCoordinates(const int chunkX, const int chunkZ) : types::Vec2i(chunkX, chunkZ) {}
-        constexpr ChunkCoordinates(const types::Vec2i &&coords) : types::Vec2i(std::move(coords)) {}
+        constexpr explicit(false) ChunkCoordinates(const types::Vec2i &&coords) : types::Vec2i(std::move(coords)) {}
         constexpr ChunkCoordinates(const ChunkCoordinates &coords) : types::Vec2i(coords) {}
 
         static constexpr ChunkCoordinates fromBlockCoordinates(const signed_size_t blockX, const signed_size_t blockZ) {
@@ -43,7 +43,7 @@ namespace lodestone::level::coords {
             return blockCoord >> CHUNK_BITS;
         }
 
-        static constexpr int blockToLocalChunkCoord(const signed_size_t blockX, size_t size) {
+        static constexpr int blockToLocalChunkCoord(const signed_size_t blockX, const size_t size) {
             return blockX & size;
         }
 

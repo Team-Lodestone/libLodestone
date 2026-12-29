@@ -37,7 +37,7 @@ namespace lodestone::level::world {
 
         explicit World(const std::string &name = "New World") : m_name(name) {}
 
-        World(std::unique_ptr<Level> primaryLevel,
+        explicit World(std::unique_ptr<Level> primaryLevel,
               const std::string &name = "New World")
             : World(name) {
             this->addLevel(LevelIdentifiers::PRIMARY, std::move(primaryLevel));

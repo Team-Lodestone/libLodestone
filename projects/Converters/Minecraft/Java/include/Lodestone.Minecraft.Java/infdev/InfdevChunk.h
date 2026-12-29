@@ -53,7 +53,7 @@ namespace lodestone::minecraft::java::infdev::chunk {
         explicit InfdevChunk(const int64_t lastUpdate = 0, const bool isPopulated = true)
             : LevelChunk(128), m_lastUpdate(lastUpdate), m_terrainPopulated(isPopulated) {}
 
-        InfdevChunk(const level::coords::ChunkCoordinates &coords,
+        explicit(false) InfdevChunk(const level::coords::ChunkCoordinates &coords,
                       const int64_t lastUpdate = 0, const bool isPopulated = true, level::chunk::ChunkContainer *container = nullptr)
             : LevelChunk(128, coords, container), m_lastUpdate(lastUpdate), m_terrainPopulated(isPopulated) {}
 

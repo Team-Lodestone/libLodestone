@@ -17,7 +17,7 @@ namespace lodestone::level::coords {
     public:
         static constexpr int SECTION_BITS = common::util::math::constevalLog(lodestone::common::constants::SECTION_HEIGHT, 2);
 
-        constexpr SectionCoordinates(const int y) : m_sectionY(y) {}
+        constexpr explicit(false) SectionCoordinates(const int y) : m_sectionY(y) {}
 
         static constexpr SectionCoordinates fromBlockCoordinates(const signed_size_t blockY) {
             return SectionCoordinates(blockToSectionCoord(blockY));

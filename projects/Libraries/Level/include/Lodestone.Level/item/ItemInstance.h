@@ -17,9 +17,9 @@ namespace lodestone::level::item {
                            std::unique_ptr<properties::AbstractProperty>>
             EMPTY_PROPERTIES;
 
-        ItemInstance(const Item *block) : m_item(block) {};
+        explicit(false) ItemInstance(const Item *block) : m_item(block) {};
 
-        ItemInstance(const common::registry::Identifier *id)
+        explicit(false) ItemInstance(const common::registry::Identifier *id)
             : m_item(ItemRegistry::getInstance().getItem(id)) {};
 
         ItemInstance() : m_item(ItemRegistry::sDefaultItem) {}

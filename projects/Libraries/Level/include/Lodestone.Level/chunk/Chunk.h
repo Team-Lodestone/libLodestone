@@ -36,7 +36,7 @@ namespace lodestone::level::chunk {
             return std::format("Chunk");
         };
 
-        Chunk(const coords::ChunkCoordinates &coords, ChunkContainer *container = nullptr);
+        explicit(false) Chunk(const coords::ChunkCoordinates &coords, ChunkContainer *container = nullptr);
 
         ~Chunk() override;
 

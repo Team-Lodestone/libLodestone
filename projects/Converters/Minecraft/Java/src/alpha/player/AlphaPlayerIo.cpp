@@ -110,7 +110,7 @@ namespace lodestone::minecraft::java::alpha::player {
                           ->getValue()
                     : level::world::World::LevelIdentifiers::PRIMARY);
 
-        auto fallDistance = plr->getProperty("fallDistance");
+        const auto fallDistance = plr->getProperty("fallDistance");
         options.output["FallDistance"] =
             fallDistance
                 ? fallDistance
@@ -119,6 +119,8 @@ namespace lodestone::minecraft::java::alpha::player {
                 : static_cast<short>(0);
 
         options.output["OnGround"] = plr->isOnGround();
+
+        return {};
     }
 
     lodestone::common::safety::Result<std::unique_ptr<level::entity::Player>>

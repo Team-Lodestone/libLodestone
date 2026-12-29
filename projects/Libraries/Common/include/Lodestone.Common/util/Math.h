@@ -170,7 +170,7 @@ namespace lodestone::common::util {
         struct BasicFixedString {
             TChar data[Size]{};
 
-            constexpr BasicFixedString(const TChar (&str)[Size]) {
+            constexpr explicit(false) BasicFixedString(const TChar (&str)[Size]) {
                 std::copy_n(str, Size, data);
             }
 

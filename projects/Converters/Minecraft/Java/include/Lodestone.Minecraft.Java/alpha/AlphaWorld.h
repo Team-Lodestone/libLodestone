@@ -14,7 +14,7 @@ namespace lodestone::minecraft::java::alpha::world {
 
     class AlphaWorld final : public common::world::MinecraftWorld<data::AlphaLevelData> {
       public:
-        explicit AlphaWorld(const std::string &name, data::AlphaLevelData levelData);
+        explicit AlphaWorld(const std::string &name, const data::AlphaLevelData &levelData);
         explicit AlphaWorld(const std::string &name);
     };
 

@@ -7,6 +7,7 @@
 
 namespace lodestone::common::exception {
     class InvalidPaletteReferenceCountException : public std::exception {
+    public:
         const char *what() const noexcept override {
             return "Invalid palette reference count";
         };

@@ -11,7 +11,7 @@ namespace lodestone::minecraft::common::conversion::io::options {
     struct NbtReaderOptions : lodestone::conversion::io::options::IOptions {
         nbt::tag_compound &input;
 
-        NbtReaderOptions(nbt::tag_compound &input) : input(input) {};
+        explicit(false) NbtReaderOptions(nbt::tag_compound &input) : input(input) {};
     };
 }
 
