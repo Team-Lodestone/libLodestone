@@ -21,11 +21,11 @@ namespace lodestone::level::world {
     class World : public common::string::StringSerializable,
                   public properties::ReflectiveProperties {
       public:
-        class Dimension {
+        class LevelIdentifiers {
             // just a class full of constants for now
           public:
             static constexpr const common::registry::Identifier
-                OVERWORLD = {"lodestone", "overworld"};
+                PRIMARY = {"lodestone", "primary"};
             static constexpr const common::registry::Identifier
                 NETHER = {"lodestone", "nether"};
             static constexpr const common::registry::Identifier END =
@@ -37,10 +37,10 @@ namespace lodestone::level::world {
 
         explicit World(const std::string &name = "New World") : m_name(name) {}
 
-        World(std::unique_ptr<Level> overworldLevel,
+        World(std::unique_ptr<Level> primaryLevel,
               const std::string &name = "New World")
             : World(name) {
-            this->addLevel(Dimension::OVERWORLD, std::move(overworldLevel));
+            this->addLevel(LevelIdentifiers::PRIMARY, std::move(primaryLevel));
         }
 
         World(const std::string &name,

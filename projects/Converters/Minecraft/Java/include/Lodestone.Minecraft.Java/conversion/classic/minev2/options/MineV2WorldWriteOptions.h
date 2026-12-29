@@ -11,7 +11,7 @@
 
 namespace lodestone::minecraft::java::classic::minev2::options {
     struct MineV2WorldWriteOptions : virtual conversion::io::options::IOptions {
-        lodestone::common::registry::Identifier level = lodestone::level::world::World::Dimension::OVERWORLD;
+        lodestone::common::registry::Identifier level = lodestone::level::world::World::LevelIdentifiers::PRIMARY;
 
         explicit MineV2WorldWriteOptions(const lodestone::common::registry::Identifier &level);
     };

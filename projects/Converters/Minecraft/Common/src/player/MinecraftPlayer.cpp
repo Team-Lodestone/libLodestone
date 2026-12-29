@@ -12,7 +12,7 @@ namespace lodestone::minecraft::common::player {
     MinecraftPlayer::MinecraftPlayer(const std::string &name)
         : m_name(name), m_deathTime(0), m_hurtTime(0), m_attackTime(0),
           m_fireTime(0), m_breathingTime(0),
-          m_dimension(level::world::World::Dimension::OVERWORLD),
+          m_dimension(level::world::World::LevelIdentifiers::PRIMARY),
           m_fallDistance(0) {}
 
     const std::string &MinecraftPlayer::getId() const { return m_name; }

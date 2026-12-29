@@ -28,27 +28,27 @@ namespace lodestone::minecraft::java::mcregion::player {
     McRegionPlayer::dimensionIdToIdentifier(const int id) {
         switch (id) {
         case -1:
-            return level::world::World::Dimension::NETHER;
+            return level::world::World::LevelIdentifiers::NETHER;
         case 0:
-            return level::world::World::Dimension::OVERWORLD;
+            return level::world::World::LevelIdentifiers::PRIMARY;
         case 1:
-            return level::world::World::Dimension::END;
+            return level::world::World::LevelIdentifiers::END;
         default:
-            return level::world::World::Dimension::UNKNOWN;
+            return level::world::World::LevelIdentifiers::UNKNOWN;
         }
     }
 
     // FIXME: we could make another id converter but I don't want to right now
     int McRegionPlayer::identifierToDimensionId(
         const lodestone::common::registry::Identifier &str) {
-        return str == level::world::World::Dimension::NETHER // if nether return
+        return str == level::world::World::LevelIdentifiers::NETHER // if nether return
                                                              // -1
                    ? -1
-                   : str == level::world::World::Dimension::END // if end return
+                   : str == level::world::World::LevelIdentifiers::END // if end return
                                                                 // 1
                          ? 1
-                         : str == level::world::World::Dimension::
-                                       OVERWORLD // otherwise overworld (0)
+                         : str == level::world::World::LevelIdentifiers::
+                                       PRIMARY // otherwise overworld (0)
                                ? 0
                                : 0x7FFFFFFF;
     }

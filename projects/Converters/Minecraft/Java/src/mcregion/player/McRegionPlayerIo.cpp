@@ -90,7 +90,7 @@ namespace lodestone::minecraft::java::mcregion::player {
         const auto deathTime = c->getPropertyOr("DeathTime", 0)->getValue();
         playerTag.put("DeathTime", static_cast<int16_t>(deathTime));
 
-        const auto dimension = c->getPropertyOr("dimension", level::world::World::Dimension::OVERWORLD)->getValue();
+        const auto dimension = c->getPropertyOr("dimension", level::world::World::LevelIdentifiers::PRIMARY)->getValue();
         playerTag.put("Dimension",  McRegionPlayer::identifierToDimensionId(dimension));
 
         const auto fallDistance = c->getPropertyOr("FallDistance", 0.0F)->getValue();

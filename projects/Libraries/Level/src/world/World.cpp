@@ -44,7 +44,7 @@ namespace lodestone::level::world {
     void World::setName(const std::string &n) { this->m_name = n; }
 
     level::Level *World::getDefaultLevel() const {
-        return getLevel(Dimension::OVERWORLD);
+        return getLevel(LevelIdentifiers::PRIMARY);
     }
 
     size_t World::getPlayerCount() const { return m_players.size(); }

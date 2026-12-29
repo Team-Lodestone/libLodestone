@@ -99,7 +99,7 @@ namespace lodestone::minecraft::java::infdev::world {
 
                 auto defaultLevel = world->getDefaultLevel();
                 if (!defaultLevel) {
-                    world->addLevel(level::world::World::Dimension::OVERWORLD, std::move(level));
+                    world->addLevel(level::world::World::LevelIdentifiers::PRIMARY, std::move(level));
                 } else {
                     defaultLevel->merge(std::move(level));
                 }

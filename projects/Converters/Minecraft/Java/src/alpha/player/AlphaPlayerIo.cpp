@@ -108,7 +108,7 @@ namespace lodestone::minecraft::java::alpha::player {
                           ->as<level::properties::TemplatedProperty<
                               lodestone::common::registry::Identifier>>()
                           ->getValue()
-                    : level::world::World::Dimension::OVERWORLD);
+                    : level::world::World::LevelIdentifiers::PRIMARY);
 
         auto fallDistance = plr->getProperty("fallDistance");
         options.output["FallDistance"] =

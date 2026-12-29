@@ -162,7 +162,7 @@ namespace lodestone::minecraft::java::alpha::world {
 
             lodestone::common::registry::Identifier d =
                     mcregion::player::McRegionPlayer::dimensionIdToIdentifier(id);
-            if (d == level::world::World::Dimension::UNKNOWN)
+            if (d == level::world::World::LevelIdentifiers::UNKNOWN)
                 d = lodestone::common::registry::Identifier(
                     "lodestone", ("unknown_dim_" + std::to_string(t)).c_str());
             world->addLevel(d,
