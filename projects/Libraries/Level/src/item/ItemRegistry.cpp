@@ -24,7 +24,7 @@ namespace lodestone::level::item {
                 std::format("Item '{}' is already registered", *id));
 
         m_items[id] = item;
-        // LOG_DEBUG("Registered item '" << *id << "'");
+        LODESTONE_TRACE("Registered item '{}'", *id);
 
         this->itemRegisteredEvent.notify(id, item);
     }
@@ -37,7 +37,7 @@ namespace lodestone::level::item {
 
         m_items[id] = item;
 
-        // LOG_DEBUG("Registered item '" << *id << "'");
+        LODESTONE_TRACE("Registered item '{}'", *id);
         this->itemRegisteredEvent.notify(id, item);
 
         return true;

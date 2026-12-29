@@ -88,12 +88,11 @@ namespace lodestone::minecraft::java::anvil::jungle::region {
                 std::string name = bis.readStringWithLength<char>(bio::util::ByteOrder::BIG, bio::util::string::StringLengthEncoding::LENGTH_PREFIX); // who cares about mutf8 :trolley:
                 // who cares about mutf8 :trolley:
 
-                LOG_WARNING("Unsupported compression type '" << name << "'");
+                LODESTONE_WARN("Unsupported compression type '{}'", name);
                 continue;
             }
             default:
-                LOG_WARNING("Unsupported compression type "
-                            << static_cast<int>(compression));
+                LODESTONE_WARN("Unsupported compression type {}", static_cast<int>(compression));
             }
         }
 
@@ -178,5 +177,7 @@ namespace lodestone::minecraft::java::anvil::jungle::region {
                 bos.seek(sa);
             }
         }
+
+        return {};
     }
 } // namespace lodestone::minecraft::java::anvil::jungle::region

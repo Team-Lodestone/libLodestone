@@ -22,8 +22,8 @@ namespace lodestone::level::types {
             return std::format("Vec3[x={}, y={}, z={}]", x, y, z);
         };
 
-        constexpr operator T *() { return &x; }
-        constexpr operator const T *() const { return &x; }
+        constexpr explicit(false) operator T *() { return &x; }
+        constexpr explicit(false) operator const T *() const { return &x; }
 
         constexpr bool operator==(const Vec3 &rhs) const {
             return x == rhs.x && y == rhs.y && z == rhs.z;

@@ -3,7 +3,8 @@
 //
 #ifndef LODESTONE_UTIL_H
 #define LODESTONE_UTIL_H
-#include <cstring>
+
+#include <cstddef>
 
 namespace lodestone::common::util {
     class Util {
@@ -30,7 +31,7 @@ namespace lodestone::common::util {
             return l;
         }
 
-        template <size_t Len>
+        template <std::size_t Len>
         static consteval size_t strlenCompileTime(const char (&)[Len]) {
             return Len-1;
         }

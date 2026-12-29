@@ -49,15 +49,10 @@ namespace lodestone::level::container {
     };
 } // namespace lodestone::level::container
 
-namespace std {
-    template <>
-    struct hash<lodestone::level::container::ItemContainer> {
-        size_t operator()(
-            const lodestone::level::container::ItemContainer &s) const noexcept {
-            return std::hash<int>{}(s.getCount())
-                 ^ std::hash<const lodestone::level::item::ItemInstance *>{}(s.getItems()) << 8;
-        }
-    };
-}
+template <> struct std::hash<lodestone::level::container::ItemContainer> {
+    size_t operator()(const lodestone::level::container::ItemContainer &s) const noexcept {
+        return std::hash<int>{}(s.getCount()) ^ std::hash<const lodestone::level::item::ItemInstance *>{}(s.getItems()) << 8;
+    }
+};
 
 #endif // LODESTONE_ITEMCONTAINER_H

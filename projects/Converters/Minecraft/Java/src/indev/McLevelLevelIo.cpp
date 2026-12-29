@@ -9,7 +9,8 @@
 
 #include "Lodestone.Level/world/World.h"
 #include "Lodestone.Minecraft.Java/LodestoneJava.h"
-#include <libnbt++/io/ozlibstream.h>
+#include <libnbt++/io/stream_reader.h>
+#include <libnbt++/nbt_tags.h>
 
 namespace lodestone::minecraft::java::indev {
 

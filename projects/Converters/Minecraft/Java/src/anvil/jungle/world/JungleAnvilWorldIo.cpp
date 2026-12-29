@@ -92,7 +92,7 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
             int ver = data["version"].get().as<nbt::tag_int>();
             int64_t lastPlayed = data["LastPlayed"].get().as<nbt::tag_long>();
 
-            LOG_DEBUG(w->toString());
+            LODESTONE_DEBUG(w->toString());
             world = std::move(w);
             dat.close();
         }
@@ -119,7 +119,7 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
                             f
                     }); // todo return value?
 
-                LOG_DEBUG(res->toString());
+                LODESTONE_DEBUG((*res)->toString());
 
                 world->addPlayer(std::move(*res), false);
                 ifs.close();
@@ -135,7 +135,7 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
                 !std::filesystem::is_directory(pth / "region"))
                 continue;
 
-                LOG_DEBUG(pth);
+                LODESTONE_DEBUG(pth);
 
                 level::Level *dim = new level::Level();
                 std::vector<std::filesystem::path> paths;
@@ -168,7 +168,7 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
                             }
                         }); // todo return value?
 
-                    LOG_DEBUG(res->toString());
+                    LODESTONE_DEBUG((*res)->toString());
 
                     dim->merge(std::move(*res));
                     ifs.close();

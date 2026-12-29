@@ -94,7 +94,7 @@ namespace lodestone::minecraft::java::mcregion::world {
 
             // TODO
 
-            LOG_DEBUG(w->toString());
+            LODESTONE_DEBUG(w->toString());
             world = std::move(w);
             dat.close();
         }
@@ -128,7 +128,7 @@ namespace lodestone::minecraft::java::mcregion::world {
                     }); // todo return value?
 
 
-                LOG_DEBUG(*res->toString());
+                LODESTONE_DEBUG((*res)->toString());
 
                 world->addPlayer(std::move(*res), false);
                 ifs.close();
@@ -143,7 +143,7 @@ namespace lodestone::minecraft::java::mcregion::world {
             if (std::filesystem::exists(pth / "region") &&
                 std::filesystem::is_directory(pth / "region")) {
 
-                LOG_DEBUG(pth);
+                LODESTONE_DEBUG(pth);
 
                 level::Level *dim = new level::Level();
                 std::vector<std::filesystem::path> paths;
@@ -176,7 +176,7 @@ namespace lodestone::minecraft::java::mcregion::world {
                             }
                         }); // todo return value?
 
-                    LOG_DEBUG(res->toString());
+                    LODESTONE_DEBUG((*res)->toString());
 
                     dim->merge(std::move(*res));
                     ifs.close();

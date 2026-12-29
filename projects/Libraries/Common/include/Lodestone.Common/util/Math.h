@@ -174,7 +174,7 @@ namespace lodestone::common::util {
                 std::copy_n(str, Size, data);
             }
 
-            constexpr operator const TChar*() const { return data; }
+            constexpr explicit(false) operator const TChar*() const { return data; }
         };
 
         template <std::size_t Size>

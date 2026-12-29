@@ -12,7 +12,7 @@ void SimpleRegistry<Identifier, Type, Stored>::put(const common::registry::Ident
 
     this->m_registry[id] = std::move(io);
 
-    // LOG_DEBUG("Registered " << Identifier->getString() << " '" << id << "'");
+    LODESTONE_TRACE("Registered {} '{}'", *Identifier, id);
     objectRegisteredEvent.notify(id);
 }
 
@@ -22,7 +22,7 @@ const Type *SimpleRegistry<Identifier, Type, Stored>::get(common::registry::Iden
     it != m_registry.end())
         return it->second.get();
 
-    LOG_DEBUG("Attempted to get value from nonexistent key '" << Identifier->getString() << "'");
+    LODESTONE_DEBUG_WARN("Attempted to get value from nonexistent key '{}'", *Identifier);
     return nullptr;
 }
 

@@ -121,7 +121,7 @@ namespace lodestone::visualizer {
                          *>(generateMap(level.get())), (w * d) * 3);
             o2.close();
 
-            LOG_INFO("Wrote raw TGA: " + file.string());
+            LODESTONE_INFO("Wrote raw TGA: {}", file.string());
         }
     }
 
@@ -141,7 +141,7 @@ namespace lodestone::visualizer {
             o3.write(reinterpret_cast<const char *>(getHeightmap(level.get())), (w * d) * 2);
             o3.close();
 
-            LOG_INFO("Wrote heightmap: " + file.string());
+            LODESTONE_INFO("Wrote heightmap: " + file.string());
         }
     }
 

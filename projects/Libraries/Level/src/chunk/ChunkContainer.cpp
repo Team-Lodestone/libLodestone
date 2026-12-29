@@ -10,6 +10,7 @@
 #include <Lodestone.Common/util/Math.h>
 
 #include <Lodestone.Common/util/Logging.h>
+#include <spdlog/spdlog.h>
 
 namespace lodestone::level::chunk {
     bool ChunkContainer::hasChunk(const coords::ChunkCoordinates &coords) const {
@@ -32,7 +33,7 @@ namespace lodestone::level::chunk {
         chunk::Chunk *c = ch.get();
         m_chunks[coords] = std::move(ch);
 
-        LOG_DEBUG("Created chunk at X: " << coords.x << ", Z: " << coords.y);
+        LODESTONE_TRACE("Created chunk at X: {}, Z: {}", coords.x, coords.y);
 
         return c;
     }
@@ -55,6 +56,8 @@ namespace lodestone::level::chunk {
 
         chunk->attach(this);
         m_chunks[coords] = std::move(chunk);
+
+        LODESTONE_TRACE("Added chunk at X: {}, Z: {}", coords.x, coords.y);
     }
 
     void ChunkContainer::addChunk(const coords::ChunkCoordinates &coords,
@@ -69,6 +72,7 @@ namespace lodestone::level::chunk {
 
         chunk->attach(this, coords);
         m_chunks[coords] = std::move(chunk);
+        LODESTONE_TRACE("Added chunk at X: {}, Z: {}", coords.x, coords.y);
     }
 
     chunk::Chunk *ChunkContainer::getChunk(const coords::ChunkCoordinates &coords) {
@@ -108,14 +112,16 @@ namespace lodestone::level::chunk {
 
         m_chunks.erase(it);
 
+        LODESTONE_TRACE("Detached chunk at X: {}, Z: {}", coords.x, coords.y);
         return chunk;
     }
 
     void ChunkContainer::removeChunk(const coords::ChunkCoordinates &coords) {
         m_chunks.erase(coords);
+        LODESTONE_TRACE("Removed chunk at X: {}, Z: {}", coords.x, coords.y);
     }
 
-    void ChunkContainer::merge(std::unique_ptr<ChunkContainer> rhs) {
+    void ChunkContainer::merge(const std::unique_ptr<ChunkContainer> &rhs) {
         for (auto it = rhs->m_chunks.begin(); it != rhs->m_chunks.end();) {
             if (auto dest = m_chunks.find(it->first);
                 dest == m_chunks.end() && this->isChunkInBounds(it->first)) {

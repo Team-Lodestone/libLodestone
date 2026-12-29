@@ -23,12 +23,14 @@
 #include <TestFramework/TestFramework.h>
 
 int main(const int argc, char **argv) {
-    LOG_INFO(lodestone::common::lodestone_get_library_string());
-    LOG_INFO(bio::bio_get_library_string());
+    using lodestone::tests::util::LOGGER;
+
+    LOGGER->info(lodestone::common::lodestone_get_library_string());
+    LOGGER->info(bio::bio_get_library_string());
 
     lodestone::core::loader::NativeExtensionLoader l("./extensions", lodestone::core::Lodestone::getInstance());
     l.extensionLoadedEvent += [](const lodestone::core::LodestoneExtension *ext) {
-        std::print("Initialized extension '{}' {}\n", ext->getIdentifier(), ext->getVersion().toString());
+        LOGGER->info("Initialized extension '{}' {}\n", ext->getIdentifier(), ext->getVersion().to_string());
     };
 
     l.loadExtension(lodestone::minecraft::java::lodestoneInit);

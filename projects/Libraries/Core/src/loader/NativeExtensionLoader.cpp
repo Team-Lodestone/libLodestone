@@ -17,12 +17,6 @@
 #include "Lodestone.Core/loader/exception/LoadLibraryException.h"
 
 namespace lodestone::core::loader {
-    static constexpr std::array<std::string_view, 3> VALID_EXTENSIONS = {
-        ".so",
-        ".dylib",
-        ".dll"
-    };
-
     void NativeExtensionLoader::load() {
 #ifdef LODESTONE_BUILD_SHARED_LIBS
         if (!std::filesystem::exists(this->m_extensionsDirectory)) {

@@ -75,7 +75,7 @@ namespace lodestone::minecraft::java::alpha::world {
 
             common::world::data::LevelData *d = new common::world::data::LevelData{seed, lastPlayed, time};
 
-            LOG_DEBUG(w->toString());
+            LODESTONE_DEBUG(w->toString());
             world = std::move(w);
             dat.close();
         }
@@ -107,7 +107,7 @@ namespace lodestone::minecraft::java::alpha::world {
 
                 auto r = std::move(*res);
 
-                LOG_DEBUG(r->toString());
+                LODESTONE_DEBUG(r->toString());
 
                 world->addPlayer(std::move(r), false);
                 ifs.close();
@@ -119,7 +119,7 @@ namespace lodestone::minecraft::java::alpha::world {
         const mcregion::chunk::McRegionChunkIO *chunkIo = this->getByRelation<&lodestone::conversion::identifiers::CHUNK_IO>();
         for (auto [id, pth]: dims) {
             level::Level *dim = new level::Level();
-            LOG_DEBUG("Reading " << dim->toString());
+            LODESTONE_DEBUG("Reading {}", dim->toString());
 
             for (std::filesystem::recursive_directory_iterator it{pth}, end{};
                  it != end; ++it) {
@@ -150,8 +150,8 @@ namespace lodestone::minecraft::java::alpha::world {
                 lodestone::common::util::casts::static_unique_pointer_cast<mcregion::chunk::McRegionChunk>(
                                         std::move(*res));
 
-                LOG_DEBUG(file.string());
-                LOG_DEBUG(c->toString());
+                LODESTONE_DEBUG(file.string());
+                LODESTONE_DEBUG(c->toString());
 
                 // BEWARE: Do not remove variable...
                 auto coords = c->getCoords().value();

@@ -21,8 +21,8 @@ namespace lodestone::level::types {
 
         constexpr ~Vec2() = default;
 
-        constexpr operator T *() { return &x; }
-        constexpr operator const T *() const { return &x; }
+        constexpr explicit(false) operator T *() { return &x; }
+        constexpr explicit(false) operator const T *() const { return &x; }
 
         constexpr bool operator==(const Vec2 &rhs) const {
             return x == rhs.x && y == rhs.y;

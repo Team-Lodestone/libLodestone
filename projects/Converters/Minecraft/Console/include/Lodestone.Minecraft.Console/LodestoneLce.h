@@ -16,7 +16,7 @@
 #include <Lodestone.Common/Defines.h>
 
 namespace lodestone::minecraft::console {
-    inline static constexpr lodestone::common::registry::Identifier IDENTIFIER = {"lodestone", "minecraft/legacy_console"};
+    inline constexpr lodestone::common::registry::Identifier IDENTIFIER = {"lodestone", "minecraft/legacy_console"};
 
     class LODESTONE_API LodestoneLCE : public core::LodestoneExtension, public common::registry::Identifiable<&IDENTIFIER> {
     private:

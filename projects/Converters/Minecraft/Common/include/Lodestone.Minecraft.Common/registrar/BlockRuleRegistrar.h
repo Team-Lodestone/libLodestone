@@ -27,9 +27,9 @@ namespace lodestone::minecraft::common::registrar {
             const lodestone::common::registry::Identifier* id,
             Args&&... args
         ) {
-#ifndef NDEBUG
+#if SPDLOG_ACTIVE_LEVEL <= SPDLOG_LEVEL_DEBUG
             if (!v.hasEnd())
-                LOG_WARNING("Block with ID '" << id->toString() << "' starting in version '" << v.start().toString() << "' was registered with an open end." << "\nThis will allow this block rule to run in future versions (new.range >= range) that may not expect it.");
+                LODESTONE_DEBUG_WARN("Block with ID '{}' was registered with an open-ended range ('{}').\nThis will allow this block rule to run in future versions (new.range >= range) that may not expect it.", *id, v);
 #endif
 
             p.registerTypeRule(

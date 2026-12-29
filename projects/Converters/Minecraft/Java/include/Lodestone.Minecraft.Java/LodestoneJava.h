@@ -17,7 +17,7 @@
 
 
 namespace lodestone::minecraft::java {
-    inline static constexpr lodestone::common::registry::Identifier IDENTIFIER = {"lodestone", "minecraft/java"};
+    inline constexpr lodestone::common::registry::Identifier IDENTIFIER = {"lodestone", "minecraft/java"};
     constexpr semver::version VERSION {
         LODESTONE_MINECRAFT_JAVA_MAJOR_VERSION,
         LODESTONE_MINECRAFT_JAVA_MINOR_VERSION,

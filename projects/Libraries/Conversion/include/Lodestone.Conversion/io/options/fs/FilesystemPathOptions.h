@@ -8,7 +8,7 @@
 #include <filesystem>
 
 namespace lodestone::conversion::io::options::fs {
-    struct FilesystemPathOptions : virtual public IOptions {
+    struct FilesystemPathOptions : public IOptions {
         std::filesystem::path path;
 
         FilesystemPathOptions(const std::filesystem::path &path) : path(path) {}

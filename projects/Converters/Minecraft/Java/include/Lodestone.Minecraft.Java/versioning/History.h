@@ -137,13 +137,22 @@ struct lodestone::level::types::RangeLimits<lodestone::minecraft::java::Stage> {
     }
 };
 
-template <>
-struct std::formatter<lodestone::minecraft::java::Version> {
+template<>
+struct std::formatter<lodestone::minecraft::java::Version, char> : std::formatter<std::string_view> {
     template <typename FormatContext>
-    auto format(const lodestone::minecraft::java::Version& v, FormatContext& ctx) const {
-        return std::format_to(ctx.out(), "{}", v.name);
+    auto format(const lodestone::minecraft::java::Version& r, FormatContext& ctx) const {
+        return std::formatter<std::string_view>::format(r.name, ctx);
     }
 };
+
+template<>
+struct fmt::formatter<lodestone::minecraft::java::Version, char> : formatter<std::string_view> {
+    template <typename FormatContext>
+    auto format(const lodestone::minecraft::java::Version& r, FormatContext& ctx) const {
+        return formatter<std::string_view>::format(r.name, ctx);
+    }
+};
+
 
 template <>
 struct std::hash<lodestone::minecraft::java::Version> {

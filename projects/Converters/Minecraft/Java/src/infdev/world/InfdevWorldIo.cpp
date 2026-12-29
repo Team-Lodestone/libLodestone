@@ -65,7 +65,7 @@ namespace lodestone::minecraft::java::infdev::world {
             d->seed = seed;
             d->lastPlayed = lastPlayed;
 
-            LOG_DEBUG(w->toString());
+            LODESTONE_DEBUG(w->toString());
             world = std::move(w);
             dat.close();
         }

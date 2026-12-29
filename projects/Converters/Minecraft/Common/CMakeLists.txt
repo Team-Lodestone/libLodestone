@@ -32,6 +32,7 @@ set(FILES
         include/Lodestone.Minecraft.Common/conversion/io/interfaces/IRegionIo.h
         include/Lodestone.Minecraft.Common/material/Materials.h
         include/Lodestone.Minecraft.Common/item/Items.h
+        include/Lodestone.Minecraft.Common/registrar/BlockRuleRegistrar.h
 )
 
 if (BUILD_SHARED_LIBS)

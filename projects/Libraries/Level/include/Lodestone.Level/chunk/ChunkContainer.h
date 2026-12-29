@@ -112,7 +112,7 @@ namespace lodestone::level::chunk {
 
         void removeChunk(const int x, const int z) { removeChunk({x, z}); };
 
-        void merge(std::unique_ptr<ChunkContainer> rhs);
+        void merge(const std::unique_ptr<ChunkContainer> &rhs);
 
         map_t<coords::ChunkCoordinates, std::unique_ptr<Chunk>> &getChunks() {
             return m_chunks;

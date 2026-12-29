@@ -9,6 +9,7 @@
 #include "Lodestone.Level/types/Vec2.h"
 
 #include <generator>
+#include <fmt/format.h>
 
 namespace lodestone::level::types {
     template <typename T> struct RangeLimits {
@@ -256,5 +257,29 @@ namespace lodestone::level::types {
         requires std::is_enum_v<TEnum> && std::is_scalar_v<std::underlying_type_t<TEnum>>
     using EnumRange = EnumRangeOfUnderlying<std::underlying_type_t<TEnum>>;
 } // namespace lodestone::level::types
+
+template <typename T>
+struct std::formatter<lodestone::level::types::Range<T>, char> : std::formatter<std::string_view> {
+    template <typename FormatContext>
+    auto format(const lodestone::level::types::Range<T>& r, FormatContext& ctx) const {
+        if (!r.hasEnd()) {
+            return std::formatter<std::string_view>::format(std::format("[{}...]", r.start), ctx);
+        }
+
+        return std::formatter<std::string_view>::format(std::format("[{}...{}]", r.start, r.end), ctx);
+    }
+};
+
+template <typename T>
+struct fmt::formatter<lodestone::level::types::Range<T>, char> : formatter<std::string_view> {
+    template <typename FormatContext>
+    auto format(const lodestone::level::types::Range<T>& r, FormatContext& ctx) const {
+        if (!r.hasEnd()) {
+            return formatter<std::string_view>::format(fmt::format("[{}...]", r.start()), ctx);
+        }
+
+        return formatter<std::string_view>::format(fmt::format("[{}...{}]", r.start(), r.end()), ctx);
+    }
+};
 
 #endif // LODESTONE_BOUNDED_H

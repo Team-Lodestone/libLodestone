@@ -11,7 +11,7 @@
 #define LODESTONE_STRINGIFY(x) _LODESTONE_STRINGIFY(x)
 
 namespace lodestone::common {
-    constexpr semver::version<> VERSION {
+    constexpr semver::version VERSION {
         LODESTONE_MAJOR_VERSION,
         LODESTONE_MINOR_VERSION,
         LODESTONE_PATCH_VERSION,

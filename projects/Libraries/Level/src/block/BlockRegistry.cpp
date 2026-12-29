@@ -30,11 +30,12 @@ namespace lodestone::level::block {
             throw std::runtime_error(
                 std::format("Block '{}' is already registered", *id));
 
-        item::ItemRegistry::getInstance().registerItem(id, block->getItem());
         m_blocks[id] = block;
-        // LOG_DEBUG("Registered block '" << *id << "'");
+        LODESTONE_TRACE("Registered block '{}'", *id);
 
         this->blockRegisteredEvent.notify(id, block);
+
+        item::ItemRegistry::getInstance().registerItem(id, block->getItem());
     }
 
     bool BlockRegistry::registerBlockIfNonExistent(
@@ -43,11 +44,12 @@ namespace lodestone::level::block {
         if (m_blocks.contains(id))
             return false;
 
-        item::ItemRegistry::getInstance().registerItemIfNonExistent(
-            id, block->getItem());
         m_blocks[id] = std::move(block);
+        LODESTONE_TRACE("Registered block '{}'", *id);
 
         this->blockRegisteredEvent.notify(id, block);
+
+        item::ItemRegistry::getInstance().registerItemIfNonExistent(id, block->getItem());
         return true;
     }
 

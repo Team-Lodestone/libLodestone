@@ -8,17 +8,16 @@
 #include <format>
 
 #include "Lodestone.Common/util/Math.h"
+#include <fmt/format.h>
 
 // this class required me to upgrade to c++20
 namespace lodestone::common::registry {
     class Identifier : public string::StringSerializable {
       protected:
-        explicit constexpr Identifier(const char *name) noexcept
-            : m_namespace("lodestone"), m_path(name) {};
+        explicit constexpr Identifier(const char *name) noexcept : m_namespace("lodestone"), m_path(name) {};
 
       public:
-        constexpr Identifier(const char *_namespace, const char *path) noexcept
-            : m_namespace(_namespace), m_path(path) {}
+        constexpr Identifier(const char *_namespace, const char *path) noexcept : m_namespace(_namespace), m_path(path) {}
 
         constexpr std::string_view getPath() const noexcept { return m_path; }
 
@@ -39,17 +38,11 @@ namespace lodestone::common::registry {
 
         constexpr std::string toString() const override { return getString(); };
 
-        constexpr bool operator==(const Identifier& rhs) const noexcept {
-            return std::string_view{m_path} == rhs.m_path &&
-                   std::string_view{m_namespace} == rhs.m_namespace;
-        }
+        constexpr bool operator==(const Identifier &rhs) const noexcept { return std::string_view{m_path} == rhs.m_path && std::string_view{m_namespace} == rhs.m_namespace; }
 
-        constexpr operator std::string() const noexcept {
-            return getString();
-        }
+        constexpr operator std::string() const noexcept { return getString(); }
 
-        constexpr friend std::ostream &
-        operator<<(std::ostream &os, const Identifier &s) {
+        constexpr friend std::ostream &operator<<(std::ostream &os, const Identifier &s) {
             os << s.getString();
             return os;
         }
@@ -60,26 +53,26 @@ namespace lodestone::common::registry {
     };
 } // namespace lodestone::common::registry
 
-template <>
-struct std::formatter<lodestone::common::registry::Identifier>
-    : formatter<string> {
-    static std::format_context::iterator
-    format(const lodestone::common::registry::Identifier &s,
-           format_context &c) {
-        return std::format_to(
-            c.out(),
-            "{}:{}",
-            s.getNamespace(),
-            s.getPath());
+template<>
+struct std::formatter<lodestone::common::registry::Identifier, char> : std::formatter<std::string_view> {
+    template <typename FormatContext>
+    auto format(const lodestone::common::registry::Identifier& r, FormatContext& ctx) const {
+        return std::format_to(ctx.out(), "{}:{}", r.getNamespace(), r.getPath());
     }
 };
 
-template <>
-struct std::hash<lodestone::common::registry::Identifier> {
-    size_t operator()(
-        const lodestone::common::registry::Identifier &s) const noexcept {
-        return std::hash<std::string_view>{}(s.getPath()) ^
-               (std::hash<std::string_view>{}(s.getNamespace()) << 1);
+template<>
+struct fmt::formatter<lodestone::common::registry::Identifier, char> : formatter<std::string_view> {
+    template <typename FormatContext>
+    auto format(const lodestone::common::registry::Identifier& r, FormatContext& ctx) const {
+        return fmt::format_to(ctx.out(), "{}:{}", r.getNamespace(), r.getPath());
+    }
+};
+
+
+template <> struct std::hash<lodestone::common::registry::Identifier> {
+    size_t operator()(const lodestone::common::registry::Identifier &s) const noexcept {
+        return std::hash<std::string_view>{}(s.getPath()) ^ (std::hash<std::string_view>{}(s.getNamespace()) << 1);
     }
 };
 

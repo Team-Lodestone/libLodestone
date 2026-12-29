@@ -36,7 +36,7 @@
 #define CAST_UNIQUE_PTR(to, var)                                               \
     std::unique_ptr<to>(static_cast<to *>(var.release()));
 
-typedef long signed int signed_size_t;
+using signed_size_t = long signed int;
 
 template <typename... T>
 #ifdef CMAKE_BUILD_DEBUG
