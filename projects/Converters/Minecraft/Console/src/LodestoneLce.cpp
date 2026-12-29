@@ -26,7 +26,7 @@ namespace lodestone::minecraft::console {
         return IDENTIFIER;
     }
 
-    lodestone::common::util::Semver LodestoneLCE::getVersion() const {
+    semver::version<> LodestoneLCE::getVersion() const {
         return VERSION;
     }
 

@@ -119,7 +119,7 @@ namespace lodestone::minecraft::java {
 
     lodestone::common::registry::Identifier LodestoneJava::getIdentifier() const { return *Identifiable::getIdentifier(); }
 
-    lodestone::common::util::Semver LodestoneJava::getVersion() const { return VERSION; }
+    semver::version<> LodestoneJava::getVersion() const { return VERSION; }
 
 #ifdef LODESTONE_BUILD_SHARED_LIBS
     core::LodestoneExtension *lodestoneInit() { return LodestoneJava::getInstance(); }

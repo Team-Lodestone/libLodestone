@@ -18,11 +18,12 @@
 
 namespace lodestone::minecraft::java {
     inline static constexpr lodestone::common::registry::Identifier IDENTIFIER = {"lodestone", "minecraft/java"};
-    static constexpr lodestone::common::util::Semver VERSION = {
+    constexpr semver::version<> VERSION {
         LODESTONE_MINECRAFT_JAVA_MAJOR_VERSION,
         LODESTONE_MINECRAFT_JAVA_MINOR_VERSION,
         LODESTONE_MINECRAFT_JAVA_PATCH_VERSION,
-        LODESTONE_MINECRAFT_JAVA_DEV_VERSION
+        LODESTONE_MINECRAFT_JAVA_DEV_VERSION_STR,
+        LODESTONE_MINECRAFT_JAVA_GIT_HASH
     };
 
     class LODESTONE_API LodestoneJava : public core::LodestoneExtension, public lodestone::common::registry::Identifiable<&IDENTIFIER> {
@@ -38,9 +39,9 @@ namespace lodestone::minecraft::java {
         void initItems();
 
         lodestone::common::registry::Identifier getIdentifier() const override;
-        lodestone::common::util::Semver getVersion() const override;
 
         lodestone::conversion::block::version::VersionedBlockIO m_blockIo;
+        semver::version<> getVersion() const override;
     };
 
 #ifdef LODESTONE_BUILD_SHARED_LIBS

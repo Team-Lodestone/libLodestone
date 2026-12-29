@@ -14,7 +14,6 @@
 #include <Lodestone.Common/registry/Identifier.h>
 #include <Lodestone.Core/LodestoneExtension.h>
 #include <Lodestone.Common/Defines.h>
-#include <Lodestone.Common/util/Semver.h>
 
 namespace lodestone::minecraft::console {
     inline static constexpr lodestone::common::registry::Identifier IDENTIFIER = {"lodestone", "minecraft/legacy_console"};
@@ -23,11 +22,12 @@ namespace lodestone::minecraft::console {
     private:
         LodestoneLCE();
     public:
-        static constexpr common::util::Semver VERSION = {
+        static constexpr semver::version<> VERSION {
             LODESTONE_MINECRAFT_CONSOLE_MAJOR_VERSION,
             LODESTONE_MINECRAFT_CONSOLE_MINOR_VERSION,
             LODESTONE_MINECRAFT_CONSOLE_PATCH_VERSION,
-            LODESTONE_MINECRAFT_CONSOLE_DEV_VERSION
+            LODESTONE_MINECRAFT_CONSOLE_DEV_VERSION_STR,
+            LODESTONE_MINECRAFT_CONSOLE_GIT_HASH
         };
 
         static LodestoneLCE *getInstance();
@@ -35,7 +35,7 @@ namespace lodestone::minecraft::console {
         void initialize() override;
 
         lodestone::common::registry::Identifier getIdentifier() const override;
-        lodestone::common::util::Semver getVersion() const override;
+        semver::version<> getVersion() const override;
     };
 
 #ifdef LODESTONE_BUILD_SHARED_LIBS

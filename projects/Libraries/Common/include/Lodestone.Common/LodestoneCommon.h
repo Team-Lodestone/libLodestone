@@ -5,15 +5,20 @@
 #define LODESTONE_LODESTONECOMMON_H
 
 #include "Lodestone.Common/Defines.h"
-#include "Lodestone.Common/util/Semver.h"
+#include <semver.hpp>
+
+#define _LODESTONE_STRINGIFY(x) #x
+#define LODESTONE_STRINGIFY(x) _LODESTONE_STRINGIFY(x)
 
 namespace lodestone::common {
-    constexpr util::Semver VERSION {
+    constexpr semver::version<> VERSION {
         LODESTONE_MAJOR_VERSION,
         LODESTONE_MINOR_VERSION,
         LODESTONE_PATCH_VERSION,
-        LODESTONE_DEV_VERSION
+        LODESTONE_DEV_VERSION_STR,
+        LODESTONE_GIT_HASH
     };
+
 
     constexpr const char *const LIBRARY_STRING =
         "libLodestone v" LODESTONE_VERSION " (" LODESTONE_COMPILER_NAME
@@ -28,7 +33,7 @@ namespace lodestone::common {
         LODESTONE_API NO_DISCARD constexpr const char *lodestone_get_platform_arch(); // NOLINT
         LODESTONE_API NO_DISCARD constexpr const char *lodestone_get_platform(); // NOLINT
         LODESTONE_API NO_DISCARD constexpr const char *lodestone_get_version_string(); // NOLINT
-        LODESTONE_API NO_DISCARD constexpr util::Semver lodestone_get_version(); // NOLINT
+        LODESTONE_API NO_DISCARD constexpr semver::version<> lodestone_get_version(); // NOLINT
         LODESTONE_API NO_DISCARD constexpr const char *lodestone_get_library_string(); // NOLINT
     }
     // clang-format on

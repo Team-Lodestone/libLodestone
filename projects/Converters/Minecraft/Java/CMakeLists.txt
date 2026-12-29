@@ -159,24 +159,18 @@ target_link_libraries(Lodestone.Minecraft.Java PRIVATE Lodestone.Level Lodestone
 target_link_libraries(Lodestone.Minecraft.Java PUBLIC Lodestone.Core Lodestone.Minecraft.Common Lodestone.Threading)
 add_dependencies(Lodestone.Minecraft.Java StageCodegen)
 
-set(VERSIONS
-        MAJOR
-        MINOR
-        PATCH
-        DEV
-)
+getGitHash(LODESTONE_MINECRAFT_JAVA_GIT_HASH)
 
-foreach(k IN LISTS VERSIONS)
-    if (DEFINED PROJECT_VERSION_${k})
-        target_compile_definitions(Lodestone.Minecraft.Java PUBLIC
-                LODESTONE_MINECRAFT_JAVA_${k}_VERSION=${PROJECT_VERSION_${k}}
-        )
-    else()
-        target_compile_definitions(Lodestone.Minecraft.Java PUBLIC
-                LODESTONE_MINECRAFT_JAVA_${k}_VERSION=-1
-        )
-    endif()
-endforeach ()
+addVersionDefinitions(Lodestone.Minecraft.Java LODESTONE_MINECRAFT_JAVA)
+addVersionPart(PROJECT_VERSION_DEV_SUFFIX "-" "dev" "${PROJECT_VERSION_DEV}")
+addVersionPart(PROJECT_VERSION_GIT_SUFFIX "+" "" "${LODESTONE_MINECRAFT_JAVA_GIT_HASH}")
+
+# DEFINITIONS
+target_compile_definitions(Lodestone.Minecraft.Java PUBLIC
+        LODESTONE_MINECRAFT_JAVA_GIT_HASH="${LODESTONE_MINECRAFT_JAVA_GIT_HASH}"
+        LODESTONE_MINECRAFT_JAVA_DEV_VERSION_STR="${PROJECT_VERSION_DEV_SUFFIX_RAW}"
+        LODESTONE_MINECRAFT_JAVA_VERSION="${PROJECT_VERSION}${PROJECT_VERSION_DEV_SUFFIX}${PROJECT_VERSION_GIT_SUFFIX}"
+)
 
 option(ENABLE_RISKY_OPTIMIZATIONS "Enable risky optimizations" ON)
 if (ENABLE_RISKY_OPTIMIZATIONS STREQUAL ON)

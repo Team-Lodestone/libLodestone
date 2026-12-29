@@ -3,6 +3,15 @@ project(Lodestone.Common)
 
 set(CMAKE_CXX_STANDARD 23)
 
+include(FetchContent)
+FetchContent_Declare(
+        semver
+        GIT_REPOSITORY https://github.com/Neargye/semver
+        GIT_TAG v1.0.1
+        FIND_PACKAGE_ARGS CONFIG
+)
+FetchContent_MakeAvailable(semver)
+
 set(FILES
         include/Lodestone.Common/LodestoneCommon.h
         src/LodestoneCommon.cpp
@@ -46,6 +55,7 @@ else()
     add_library(Lodestone.Common STATIC ${FILES})
 endif()
 target_link_libraries(Lodestone.Common PRIVATE gtl)
+target_link_libraries(Lodestone.Common PUBLIC semver::semver)
 target_include_directories(Lodestone.Common
         PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
