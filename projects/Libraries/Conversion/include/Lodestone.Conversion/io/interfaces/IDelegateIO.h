@@ -17,6 +17,8 @@ namespace lodestone::conversion::io::interfaces {
         World
     };
 
+    template <typename T>
+        requires std::three_way_comparable<std::remove_cvref_t<T>>
     class IDelegateIO : virtual public IObjectIO {
     public:
         // TODO: This is weird af
@@ -26,26 +28,26 @@ namespace lodestone::conversion::io::interfaces {
 
         [[nodiscard]] virtual common::safety::Result<std::unique_ptr<lodestone::level::world::World>> readWorld(
             const options::fs::FilesystemPathOptions &filesystem,
-            const options::versioned::VersionedOptions &version
+            const options::versioned::VersionedOptions<T> &version
         ) const = 0;
 
         // TODO: Replace return type with Result or something
         virtual common::safety::Status<> writeWorld(const options::fs::FilesystemPathOptions &filesystem,
-                                                    const options::versioned::VersionedOptions &version,
+                                                    const options::versioned::VersionedOptions<T> &version,
                                                     const std::unique_ptr<level::world::World> &world) const
         = 0;
 
         [[nodiscard]] virtual common::safety::Result<std::unique_ptr<level::Level>> readLevel(
             const options::fs::FilesystemPathOptions &filesystem,
-            const options::versioned::VersionedOptions &version
+            const options::versioned::VersionedOptions<T> &version
         ) const = 0;
 
         virtual common::safety::Status<> writeLevel(const options::fs::FilesystemPathOptions &filesystem,
-                                                    const options::versioned::VersionedOptions &version,
+                                                    const options::versioned::VersionedOptions<T> &version,
                                                     const std::unique_ptr<level::Level> &level) const
         = 0;
 
-        [[nodiscard]] virtual SaveType getSaveType(const options::versioned::VersionedOptions &version) const = 0;
+        [[nodiscard]] virtual SaveType getSaveType(const options::versioned::VersionedOptions<T> &version) const = 0;
     };
 }
 

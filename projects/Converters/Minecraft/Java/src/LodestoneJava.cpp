@@ -48,7 +48,15 @@ namespace lodestone::minecraft::java {
         // Initialize supported versions
         core::Lodestone* lodestone = core::Lodestone::getInstance();
         core::version::VersionRegistry* versionRegistry = &lodestone->getVersionRegistry();
-        versionRegistry->registerEdition("java", AllVersions);
+
+        std::vector<std::string> allVersions;
+        for (const auto stage : stages::all) {
+            for (auto versions = stage->versions; auto version : versions) {
+                allVersions.push_back(std::string(version.id));
+            }
+        }
+
+        versionRegistry->registerEdition("java", allVersions);
     }
 
     LodestoneJava *LodestoneJava::getInstance() {
@@ -96,7 +104,7 @@ namespace lodestone::minecraft::java {
         REG_PUT(ChunkIORegistry, anvil::jungle::chunk::JungleAnvilNbtChunkIO);
         REG_PUT(RegionIORegistry, anvil::jungle::region::JungleAnvilRegionIO);
         REG_PUT(WorldIORegistry, anvil::jungle::world::JungleAnvilWorldIo);
-        REG_PUT(IODelegateRegistry, io::JavaIODelegate);
+        // REG_PUT(IODelegateRegistry, io::JavaIODelegate);
     }
 
     void LodestoneJava::initBlocks() {

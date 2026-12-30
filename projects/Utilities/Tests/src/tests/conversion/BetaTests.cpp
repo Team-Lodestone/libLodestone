@@ -9,7 +9,6 @@
 
 #include <Lodestone.Conversion/registry/Registries.h>
 #include <Lodestone.Minecraft.Common/conversion/io/options/OptionPresets.h>
-#include <Lodestone.Minecraft.Java/Version.h>
 #include <Lodestone.Minecraft.Java/conversion/mcregion/McRegionWorldIo.h>
 
 #include "Lodestone.Tests/util.h"
@@ -18,7 +17,8 @@
 
 namespace lodestone::tests::test {
     void BetaTests::registerMethods(tfw::test::ITestRegistrar &reg) {
-        reg.addTest<READ_BETA_SERVER_WORLD, readBetaServerWorld>("Read Beta Server World (Zero)");//TODO refactor to take structure of metadata, add desc and other stuff to it.
+        reg.addTest<READ_BETA_SERVER_WORLD, readBetaServerWorld>("Read Beta Server World (Zero)");
+        //TODO refactor to take structure of metadata, add desc and other stuff to it.
         reg.addTest<WRITE_BETA_SUPERFLAT_WORLD, writeSuperflatWorld>("Write Beta Superflat World");
     }
 
@@ -34,10 +34,10 @@ namespace lodestone::tests::test {
 
         const auto *inputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const
             minecraft::java::mcregion::world::McRegionWorldIo>(minecraft::java::identifiers::MCREGION_WORLD_IO);
-        const auto wld = inputIo->read(minecraft::common::conversion::io::options::presets::CommonFilesystemOptions {
-            conversion::io::options::fs::FilesystemPathOptions { temp_dir },
-conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraft::java::BetaStage::b1_3) }
-            });
+        const auto wld = inputIo->read(minecraft::common::conversion::io::options::presets::CommonFilesystemOptions{
+            conversion::io::options::fs::FilesystemPathOptions{temp_dir},
+            conversion::io::options::versioned::VersionedOptions{minecraft::java::versions::beta::b1_3}
+        });
 
         return util::constructResult(wld);
     }
@@ -69,15 +69,17 @@ conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraf
                 }
             }
         }
-        wld->addLevel(level::world::World::Dimension::OVERWORLD, std::move(defaultLvl));
+        wld->addLevel(level::world::World::LevelIdentifiers::PRIMARY, std::move(defaultLvl));
 
         const conversion::registry::WorldIORegistry &r = conversion::registry::WorldIORegistry::getInstance();
         const auto io = r.getAs<const minecraft::java::mcregion::world::McRegionWorldIo>(
             minecraft::java::identifiers::MCREGION_WORLD_IO);
-        auto res = io->write(wld.get(), minecraft::common::conversion::io::options::presets::CommonFilesystemOptions {
-            conversion::io::options::fs::FilesystemPathOptions { outputFolder },
-conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraft::java::BetaStage::b1_3) }
-                  });
+        auto res = io->write(wld.get(), minecraft::common::conversion::io::options::presets::CommonFilesystemOptions{
+                                 conversion::io::options::fs::FilesystemPathOptions{outputFolder},
+                                 conversion::io::options::versioned::VersionedOptions{
+                                     minecraft::java::versions::beta::b1_3
+                                 }
+                             });
 
         return util::constructResult(res);
     }

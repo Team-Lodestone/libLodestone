@@ -87,7 +87,7 @@ namespace lodestone::conversion::pipeline::block {
             if (!rule)
                 return;
 
-            LODESTONE_TRACE("Registered block type rule with scope '{}'", rule.scopes);
+            LODESTONE_TRACE("Registered block type rule with scope '{}'", rule.scope);
             this->lockedInvoke([&] {
                 insertRuleSort(m_typeRules, std::move(rule));
             });
@@ -98,7 +98,7 @@ namespace lodestone::conversion::pipeline::block {
             if (!rule)
                 return;
 
-            LODESTONE_TRACE("Registered block instance rule with scope '{}'", rule.scopes);
+            LODESTONE_TRACE("Registered block instance rule with scope '{}'", rule.scope);
             this->lockedInvoke([&] {
                 insertRuleSort(m_instanceRules, std::move(rule));
             });

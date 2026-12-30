@@ -7,7 +7,6 @@
 #include <filesystem>
 
 #include <Lodestone.Conversion/registry/Registries.h>
-#include <Lodestone.Minecraft.Java/Version.h>
 #include <Lodestone.Minecraft.Java/conversion/alpha/AlphaWorldIo.h>
 #include <TestFramework/TestFramework.h>
 #include <TestFramework/test/logging/loggers/ITestLogger.h>
@@ -33,10 +32,11 @@ namespace lodestone::tests::test {
 
         logger << "Input: " << temp_dir << std::endl;
 
-        const auto *inputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const minecraft::java::alpha::world::AlphaWorldIo>(minecraft::java::identifiers::ALPHA_WORLD_IO);
-        const auto wld = inputIo->read(minecraft::java::alpha::world::AlphaWorldIo::ReadOptions {
-            conversion::io::options::fs::FilesystemPathOptions { temp_dir },
-conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraft::java::InfdevStage::inf20100629) }
+        const auto *inputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const
+            minecraft::java::alpha::world::AlphaWorldIo>(minecraft::java::identifiers::ALPHA_WORLD_IO);
+        const auto wld = inputIo->read(minecraft::java::alpha::world::AlphaWorldIo::ReadOptions{
+            conversion::io::options::fs::FilesystemPathOptions{temp_dir},
+            conversion::io::options::versioned::VersionedOptions{minecraft::java::versions::infdev::inf20100629}
         });
 
         return util::constructResult(wld);
@@ -53,13 +53,14 @@ conversion::io::options::versioned::VersionedOptions { static_cast<int>(minecraf
 
         logger << "Input: " << temp_dir << std::endl;
 
-        const auto *inputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const minecraft::java::alpha::world::AlphaWorldIo>(minecraft::java::identifiers::ALPHA_WORLD_IO);
-        const auto wld = inputIo->read(minecraft::java::alpha::world::AlphaWorldIo::ReadOptions {
-            conversion::io::options::fs::FilesystemPathOptions {
+        const auto *inputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const
+            minecraft::java::alpha::world::AlphaWorldIo>(minecraft::java::identifiers::ALPHA_WORLD_IO);
+        const auto wld = inputIo->read(minecraft::java::alpha::world::AlphaWorldIo::ReadOptions{
+            conversion::io::options::fs::FilesystemPathOptions{
                 temp_dir
             },
-            conversion::io::options::versioned::VersionedOptions {
-                static_cast<int>(minecraft::java::InfdevStage::inf20100629)
+            conversion::io::options::versioned::VersionedOptions{
+                minecraft::java::versions::infdev::inf20100629
             }
         });
 

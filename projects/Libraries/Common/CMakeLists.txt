@@ -3,6 +3,8 @@ project(Lodestone.Common)
 
 set(CMAKE_CXX_STANDARD 23)
 
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+
 include(FetchContent)
 FetchContent_Declare(
         semver

@@ -23,5 +23,5 @@ namespace lodestone::conversion::registry {
     LODESTONE_IMPLEMENT_REGISTRY_ALIAS(SingletonRegistry<&identifiers::LEVEL_IO_REGISTRY, const io::interfaces::ILevelIO>);
     LODESTONE_IMPLEMENT_REGISTRY_ALIAS(SingletonRegistry<&identifiers::CHUNK_IO_REGISTRY, const io::interfaces::IChunkIO>);
     LODESTONE_IMPLEMENT_REGISTRY_ALIAS(SingletonRegistry<&identifiers::WORLD_IO_REGISTRY, const io::interfaces::IWorldIO>);
-    LODESTONE_IMPLEMENT_REGISTRY_ALIAS(SingletonRegistry<&identifiers::IO_REGISTRY, const io::interfaces::IDelegateIO>);
+    // LODESTONE_IMPLEMENT_REGISTRY_ALIAS(SingletonRegistry<&identifiers::IO_REGISTRY, const io::interfaces::IDelegateIO>);
 }

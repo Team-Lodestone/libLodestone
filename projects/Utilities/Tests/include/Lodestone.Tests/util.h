@@ -12,7 +12,11 @@
 #include <Lodestone.Common/string/StringSerializable.h>
 #include <TestFramework/test/result/TestResult.h>
 
+#include <Lodestone.Common/util/Logging.h>
+
 namespace lodestone::tests::util {
+    inline const std::shared_ptr<spdlog::logger> LOGGER = lodestone::common::util::logging::get()->clone("Lodestone.Tests");
+
 #define _OPEN_FILE_STREAM(path, out, name)                                     \
     std::ifstream name(util::INPUT_FOLDER / path, std::ifstream::binary);      \
                                                                                \

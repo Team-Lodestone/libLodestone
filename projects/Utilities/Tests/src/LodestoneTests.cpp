@@ -5,17 +5,12 @@
 #include <TestFramework/ui/headless/HeadlessUserInterface.h>
 #include <TestFramework/ui/tui/TerminalUserInterface.h>
 
-#include <Lodestone.Common/util/Logging.h>
-
 #include <BinaryIO/Exports.h>
 #include <Lodestone.Common/LodestoneCommon.h>
 #include <Lodestone.Core/loader/NativeExtensionLoader.h>
 #include <Lodestone.Level/chunk/Chunk.h>
 #include <Lodestone.Minecraft.Java/LodestoneJava.h>
 #include <filesystem>
-#include <iostream>
-#include <ostream>
-#include <print>
 
 #include "Lodestone.Tests/tests/ParserTests.h"
 #include "Lodestone.Tests/tests/conversion/ConversionTests.h"

@@ -57,6 +57,9 @@ namespace lodestone::minecraft::common {
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::CHARTREUSE_WOOL, materials::COLOR_LIGHT_GREEN, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::LIME_WOOL, materials::COLOR_LIGHT_GREEN, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::SPRING_GREEN_WOOL, materials::COLOR_CYAN, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::BLUE_WOOL, materials::COLOR_BLUE, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::BROWN_WOOL, materials::COLOR_BROWN, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::BLACK_WOOL, materials::COLOR_BLACK, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::GREEN_WOOL, materials::COLOR_GREEN, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::CYAN_WOOL, materials::COLOR_CYAN, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::CAPRI_WOOL, materials::COLOR_CYAN, nullptr);
@@ -155,6 +158,10 @@ namespace lodestone::minecraft::common {
                                materials::NONE, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::REDSTONE_TORCH,
                                materials::NONE, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::REDSTONE_ORE,
+                               materials::STONE, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::REDSTONE_LAMP,
+                               materials::TERRACOTTA_ORANGE, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::STONE_BUTTON,
                                materials::STONE, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::STONE_PRESSURE_PLATE,
@@ -195,6 +202,8 @@ namespace lodestone::minecraft::common {
                                materials::STONE, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::LAPIS_BLOCK,
                                materials::LAPIS, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::LAPIS_ORE,
+                               materials::STONE, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::NOTE_BLOCK,
                                materials::WOOD, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::CORAL,
@@ -244,6 +253,8 @@ namespace lodestone::minecraft::common {
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::STONE_BRICK_STAIRS,
                                materials::STONE, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::CRACKED_STONE_BRICKS,
+                               materials::STONE, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::CHISELED_STONE_BRICKS,
                                materials::STONE, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::MOSSY_STONE_BRICKS,
                                materials::STONE, nullptr);
