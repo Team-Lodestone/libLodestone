@@ -12,6 +12,15 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(semver)
 
+include(FetchContent)
+FetchContent_Declare(
+        fmt
+        GIT_REPOSITORY https://github.com/fmtlib/fmt.git
+        GIT_TAG        12.2.1
+        FIND_PACKAGE_ARGS NAMES fmt
+)
+FetchContent_MakeAvailable(fmt)
+
 find_package(spdlog QUIET)
 if(NOT spdlog_FOUND)
     include(FetchContent)
@@ -68,7 +77,7 @@ else()
     add_library(Lodestone.Common STATIC ${FILES})
 endif()
 target_link_libraries(Lodestone.Common PRIVATE gtl)
-target_link_libraries(Lodestone.Common PUBLIC semver::semver spdlog::spdlog_header_only)
+target_link_libraries(Lodestone.Common PUBLIC semver::semver fmt::fmt spdlog::spdlog_header_only)
 target_include_directories(Lodestone.Common
         PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
