@@ -765,7 +765,9 @@
     X(r1_21_11_rc3_deobf, .id = "1.21.11-rc3-deobf", .displayName = "1.21.11 Release Candidate 3 Unobfuscated", .dataVersion = 4670, .saveFormatVersion = 19133) \
     X(r1_21_11_rc3, .id = "1.21.11-rc3", .displayName = "1.21.11 Release Candidate 3", .dataVersion = 4670, .saveFormatVersion = 19133) \
     X(r1_21_11_deobf, .id = "1.21.11-deobf", .displayName = "1.21.11 Unobfuscated", .dataVersion = 4671, .saveFormatVersion = 19133) \
-    X(r1_21_11, .id = "1.21.11", .dataVersion = 4671, .saveFormatVersion = 19133) \
+    X(r1_21_11, .id = "1.21.11", .dataVersion = 4671, .saveFormatVersion = 19133)
+
+#define LODESTONE_STAGE_GAMMA(X) \
     X(snap_26_1_snap1, .id = "26.1-snap1", .displayName = "26.1 Snapshot 1", .dataVersion = 4764, .saveFormatVersion = 19133) \
     X(snap_26_1_snap2, .id = "26.1-snap2", .displayName = "26.1 Snapshot 2", .dataVersion = 4765, .saveFormatVersion = 19133) \
     X(snap_26_1_snap3, .id = "26.1-snap3", .displayName = "26.1 Snapshot 3", .dataVersion = 4767, .saveFormatVersion = 19133) \
@@ -843,8 +845,5 @@
     X(r26_4_1_rc3, .id = "26.4.1-rc3", .displayName = "26.4.1 Release Candidate 3", .dataVersion = 5139, .saveFormatVersion = 19133) \
     X(r26_4_1_rc4, .id = "26.4.1-rc4", .displayName = "26.4.1 Release Candidate 4", .dataVersion = 5140, .saveFormatVersion = 19133) \
     X(r26_4_1, .id = "26.4.1", .dataVersion = 5141, .saveFormatVersion = 19133)
-
-#define LODESTONE_STAGE_GAMMA(X) \
-    X(r26_1, .id = "26.1", .dataVersion = 4786, .saveFormatVersion = 19133)
 
 #endif // LODESTONE_VERSION_VERSIONS_H
