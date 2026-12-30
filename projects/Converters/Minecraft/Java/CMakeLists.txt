@@ -127,11 +127,6 @@ set(FILES
         include/Lodestone.Minecraft.Java/block/data/ExtendedNumericBlockData.h
 
         ${STAGE_CODEGEN_OUTPUTS}
-        include/Lodestone.Minecraft.Java/versioning/History.h
-        include/Lodestone.Minecraft.Java/versioning/Version.h
-        include/Lodestone.Minecraft.Java/versioning/Version.Implementations.inl
-        include/Lodestone.Minecraft.Java/versioning/Stage.h
-        include/Lodestone.Minecraft.Java/versioning/Stage.Implementations.inl
 )
 
 if (NOT TARGET JavaObjectStreams)

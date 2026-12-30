@@ -22,7 +22,7 @@ namespace lodestone::conversion::block {
                     continue;
                 }
 
-                LOG_DEBUG("Registered block '" << blk->toString() << "' ('" << internal->toString() << "') for version " << std::to_string(version));
+                LODESTONE_TRACE("Registered block '{}' ('{}') for version {}", blk->toString(), internal->toString(), version);
                 io->registerBlockIfNotExist(internal, blk);
             }
         }
