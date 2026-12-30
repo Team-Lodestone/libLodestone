@@ -6,6 +6,7 @@
 #define LODESTONE_COLOR_H
 
 #include <Lodestone.Common/string/StringSerializable.h>
+#include <cassert>
 #include <format>
 #include <functional>
 #include <ranges>

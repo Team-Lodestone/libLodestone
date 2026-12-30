@@ -15,11 +15,14 @@ namespace lodestone::minecraft::java {
     struct Version {
         uint32_t ordinal;
         const Stage* stage;
-        std::string_view name;
+        std::string_view id;
+        std::string_view displayName = id;
         /** -1 for versions that dont have it */
         int32_t dataVersion = -1;
         /** -1 for versions that dont have it */
         int32_t saveFormatVersion = -1;
+        /** NaN for versions that dont have it */
+        float dataPackVersion = NAN;
 
         std::initializer_list<const std::string_view> aliases = {};//TODO does this actually work though?
 
@@ -34,7 +37,7 @@ namespace lodestone::minecraft::java {
         constexpr bool operator==(const Version& o) const noexcept;
 
         std::string toString() const {
-            return std::string(name);
+            return std::string(id);
         }
     };
 } // namespace lodestone::minecraft::java

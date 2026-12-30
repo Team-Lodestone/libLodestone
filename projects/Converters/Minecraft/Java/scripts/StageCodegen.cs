@@ -22,16 +22,21 @@ public enum VersionType
 {
     Release,
     Snapshot,
-    PreRelease
+    PreRelease,
+    ReleaseCandidate,
+    CombatTest,
+    Experimental
 }
 
 public readonly record struct Version(
-    [property: JsonPropertyName("id")] string? Id = null,
+    [property: JsonPropertyName("display_name")] string? DisplayName = null,
     [property: JsonPropertyName("type")] VersionType Type = VersionType.Release,
     [property: JsonPropertyName("data_version")]
     int? DataVersion = null,
     [property: JsonPropertyName("save_format_version")]
     int? SaveFormatVersion = null,
+    [property: JsonPropertyName("data_pack_version")]
+    float? DataPackVersion = null,
     [property: JsonPropertyName("aliases")]
     List<string>? Aliases = null)
 {
@@ -40,9 +45,11 @@ public readonly record struct Version(
         List<string> fields = [];
         List<string>? aliases = Aliases?.Where(a => !string.IsNullOrWhiteSpace(a)).Select(a => $"\"{a}\"").ToList();
         
-        fields.Add($".name = \"{name}\"");
+        fields.Add($".id = \"{name}\"");
+        if (!string.IsNullOrWhiteSpace(DisplayName)) fields.Add($".displayName = \"{DisplayName}\"");
         if (DataVersion.HasValue) fields.Add($".dataVersion = {DataVersion.Value}");
         if (SaveFormatVersion.HasValue) fields.Add($".saveFormatVersion = {SaveFormatVersion.Value}");
+        if (DataPackVersion.HasValue) fields.Add($".dataPackVersion = {DataPackVersion.Value}");
         if (aliases is { Count: > 0 }) fields.Add($".aliases = {{ {string.Join(", ", aliases)} }}");
 
         return string.Join(", ", fields);
@@ -81,6 +88,9 @@ internal static partial class Program
         //shitty rules cuz im half asleep and want to go to sleep now
         SymbolFormatter.Instance.Register(VersionType.Snapshot, (s, _, _) => $"snap{s}");
         SymbolFormatter.Instance.Register(VersionType.Release, (s, _, _) => $"r{s.TrimStart('_')}", (_, stage) => stage.Key is "release" or "flattened" or "gamma");
+        SymbolFormatter.Instance.Register(VersionType.PreRelease, (s, _, _) => $"r{s.TrimStart('_')}", (_, stage) => stage.Key is "release" or "flattened" or "gamma");
+        SymbolFormatter.Instance.Register(VersionType.ReleaseCandidate, (s, _, _) => $"r{s.TrimStart('_')}", (_, stage) => stage.Key is "release" or "flattened" or "gamma");
+        SymbolFormatter.Instance.Register(VersionType.Experimental, (s, _, _) => $"r{s.TrimStart('_')}", (_, stage) => stage.Key is "release" or "flattened" or "gamma");
         SymbolFormatter.Instance.Register(VersionType.Release,
           (s, _, _) => s.StartsWith("in_", StringComparison.Ordinal) ? s.Remove(2, 1) : s,
           (_, stage) => stage.Key.Equals("indev", StringComparison.OrdinalIgnoreCase)
@@ -284,8 +294,8 @@ public class SymbolFormatter
     
     public string Format(KeyValuePair<string, Version> version, KeyValuePair<string, Stage> stage)
     {
-        if (!string.IsNullOrEmpty(version.Value.Id))
-            return version.Value.Id;
+        // if (!string.IsNullOrEmpty(version.Value.DisplayName))
+        //     return version.Value.DisplayName;
         
         string sym = Sanitize(version.Key);
         if (!_rules.TryGetValue(version.Value.Type, out var rules)) return sym;

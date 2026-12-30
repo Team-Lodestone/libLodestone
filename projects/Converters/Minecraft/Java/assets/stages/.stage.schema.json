@@ -9,7 +9,7 @@
       "additionalProperties": {
         "type": "object",
         "properties": {
-          "id": {
+          "display_name": {
             "type": [
               "string",
               "null"
@@ -19,7 +19,10 @@
             "enum": [
               "release",
               "snapshot",
-              "pre_release"
+              "pre_release",
+              "release_candidate",
+              "combat_test",
+              "experimental"
             ]
           },
           "data_version": {
@@ -31,6 +34,12 @@
           "save_format_version": {
             "type": [
               "integer",
+              "null"
+            ]
+          },
+          "data_pack_version": {
+            "type": [
+              "number",
               "null"
             ]
           },

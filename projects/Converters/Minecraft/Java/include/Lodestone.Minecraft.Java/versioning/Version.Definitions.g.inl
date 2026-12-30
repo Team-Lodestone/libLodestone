@@ -2,245 +2,849 @@
 * 
 * @file Version.Definitions.g.inl
 * @generator StageCodegen.cs
-* @date 12/28/2026
+* @date 12/29/2026
 */
 
 #ifndef LODESTONE_VERSION_VERSIONS_H
 #define LODESTONE_VERSION_VERSIONS_H
 
 #define LODESTONE_STAGE_PRE_CLASSIC(X) \
-    X(rd131655, .name = "rd-131655") \
-    X(rd132211, .name = "rd-132211") \
-    X(rd132328, .name = "rd-132328") \
-    X(rd20090515, .name = "rd-20090515") \
-    X(rd160052, .name = "rd-160052") \
-    X(rd161348, .name = "rd-161348")
+    X(rd131655, .id = "rd-131655") \
+    X(rd132211, .id = "rd-132211") \
+    X(rd132328, .id = "rd-132328") \
+    X(rd20090515, .id = "rd-20090515") \
+    X(rd160052, .id = "rd-160052") \
+    X(rd161348, .id = "rd-161348")
 
 #define LODESTONE_STAGE_CLASSIC(X) \
-    X(c0_0_2a, .name = "c0.0.2a") \
-    X(c0_0_3a, .name = "c0.0.3a") \
-    X(c0_0_9a, .name = "c0.0.9a") \
-    X(c0_0_10a, .name = "c0.0.10a") \
-    X(c0_0_11a, .name = "c0.0.11a") \
-    X(c0_0_12a, .name = "c0.0.12a") \
-    X(c0_0_12a_01, .name = "c0.0.12a_01") \
-    X(c0_0_12a_02, .name = "c0.0.12a_02") \
-    X(c0_0_12a_03, .name = "c0.0.12a_03") \
-    X(c0_0_13a, .name = "c0.0.13a") \
-    X(c0_0_13a_03, .name = "c0.0.13a_03") \
-    X(c0_0_14a, .name = "c0.0.14a") \
-    X(c0_0_14a_01, .name = "c0.0.14a_01") \
-    X(c0_0_14a_03, .name = "c0.0.14a_03") \
-    X(c0_0_14a_04, .name = "c0.0.14a_04") \
-    X(c0_0_14a_05, .name = "c0.0.14a_05") \
-    X(c0_0_14a_06, .name = "c0.0.14a_06") \
-    X(c0_0_14a_07, .name = "c0.0.14a_07") \
-    X(c0_0_14a_08, .name = "c0.0.14a_08") \
-    X(c0_0_15a, .name = "c0.0.15a") \
-    X(c0_0_15a_mp2, .name = "c0.0.15a-mp2") \
-    X(c0_0_15a_mp3, .name = "c0.0.15a-mp3") \
-    X(c0_0_15a_mp4, .name = "c0.0.15a-mp4") \
-    X(c0_0_15a_mp5, .name = "c0.0.15a-mp5") \
-    X(c0_0_15a_mp6, .name = "c0.0.15a-mp6") \
-    X(c0_0_15a_mp7, .name = "c0.0.15a-mp7") \
-    X(c0_0_15a_mp8, .name = "c0.0.15a-mp8") \
-    X(c0_0_15a_01, .name = "c0.0.15a_01") \
-    X(c0_0_15a_02, .name = "c0.0.15a_02") \
-    X(c0_0_15a_03, .name = "c0.0.15a_03") \
-    X(c0_0_16a, .name = "c0.0.16a") \
-    X(c0_0_16a_01, .name = "c0.0.16a_01") \
-    X(c0_0_16a_02, .name = "c0.0.16a_02") \
-    X(c0_0_17a, .name = "c0.0.17a") \
-    X(c0_0_18a, .name = "c0.0.18a") \
-    X(c0_0_18a_01, .name = "c0.0.18a_01") \
-    X(c0_0_18a_02, .name = "c0.0.18a_02") \
-    X(c0_0_19a, .name = "c0.0.19a") \
-    X(c0_0_19a_01, .name = "c0.0.19a_01") \
-    X(c0_0_19a_02, .name = "c0.0.19a_02") \
-    X(c0_0_19a_03, .name = "c0.0.19a_03") \
-    X(c0_0_19a_04, .name = "c0.0.19a_04") \
-    X(c0_0_19a_05, .name = "c0.0.19a_05") \
-    X(c0_0_19a_06, .name = "c0.0.19a_06") \
-    X(c0_0_20a, .name = "c0.0.20a") \
-    X(c0_0_20a_01, .name = "c0.0.20a_01") \
-    X(c0_0_20a_02, .name = "c0.0.20a_02") \
-    X(c0_0_21a, .name = "c0.0.21a") \
-    X(c0_0_21a_01, .name = "c0.0.21a_01") \
-    X(c0_0_22a, .name = "c0.0.22a") \
-    X(c0_0_22a_01, .name = "c0.0.22a_01") \
-    X(c0_0_22a_02, .name = "c0.0.22a_02") \
-    X(c0_0_22a_03, .name = "c0.0.22a_03") \
-    X(c0_0_22a_04, .name = "c0.0.22a_04") \
-    X(c0_0_22a_05, .name = "c0.0.22a_05") \
-    X(c0_0_23a, .name = "c0.0.23a") \
-    X(c0_0_23a_01, .name = "c0.0.23a_01") \
-    X(c0_24st, .name = "c0.24st") \
-    X(c0_24st_01, .name = "c0.24st_01") \
-    X(c0_24st_02, .name = "c0.24st_02") \
-    X(c0_24st_03, .name = "c0.24st_03") \
-    X(c0_25st, .name = "c0.25st") \
-    X(c0_25st_02, .name = "c0.25st_02") \
-    X(c0_25st_03, .name = "c0.25st_03") \
-    X(c0_25st_04, .name = "c0.25st_04") \
-    X(c0_25st_05, .name = "c0.25st_05") \
-    X(c0_26st, .name = "c0.26st") \
-    X(c0_27st, .name = "c0.27st") \
-    X(c0_28, .name = "c0.28") \
-    X(c0_28_01, .name = "c0.28_01") \
-    X(c0_29, .name = "c0.29") \
-    X(c0_29_01, .name = "c0.29_01") \
-    X(c0_29_02, .name = "c0.29_02") \
-    X(c0_30, .name = "c0.30") \
-    X(c0_30_01, .name = "c0.30_01") \
-    X(c0_30_CPE, .name = "c0.30_CPE")
+    X(c0_0_2a, .id = "c0.0.2a") \
+    X(c0_0_3a, .id = "c0.0.3a") \
+    X(c0_0_9a, .id = "c0.0.9a") \
+    X(c0_0_10a, .id = "c0.0.10a") \
+    X(c0_0_11a, .id = "c0.0.11a") \
+    X(c0_0_12a, .id = "c0.0.12a") \
+    X(c0_0_12a_01, .id = "c0.0.12a_01") \
+    X(c0_0_12a_02, .id = "c0.0.12a_02") \
+    X(c0_0_12a_03, .id = "c0.0.12a_03") \
+    X(c0_0_13a, .id = "c0.0.13a") \
+    X(c0_0_13a_03, .id = "c0.0.13a_03") \
+    X(c0_0_14a, .id = "c0.0.14a") \
+    X(c0_0_14a_01, .id = "c0.0.14a_01") \
+    X(c0_0_14a_03, .id = "c0.0.14a_03") \
+    X(c0_0_14a_04, .id = "c0.0.14a_04") \
+    X(c0_0_14a_05, .id = "c0.0.14a_05") \
+    X(c0_0_14a_06, .id = "c0.0.14a_06") \
+    X(c0_0_14a_07, .id = "c0.0.14a_07") \
+    X(c0_0_14a_08, .id = "c0.0.14a_08") \
+    X(c0_0_15a, .id = "c0.0.15a") \
+    X(c0_0_15a_mp2, .id = "c0.0.15a-mp2") \
+    X(c0_0_15a_mp3, .id = "c0.0.15a-mp3") \
+    X(c0_0_15a_mp4, .id = "c0.0.15a-mp4") \
+    X(c0_0_15a_mp5, .id = "c0.0.15a-mp5") \
+    X(c0_0_15a_mp6, .id = "c0.0.15a-mp6") \
+    X(c0_0_15a_mp7, .id = "c0.0.15a-mp7") \
+    X(c0_0_15a_mp8, .id = "c0.0.15a-mp8") \
+    X(c0_0_15a_01, .id = "c0.0.15a_01") \
+    X(c0_0_15a_02, .id = "c0.0.15a_02") \
+    X(c0_0_15a_03, .id = "c0.0.15a_03") \
+    X(c0_0_16a, .id = "c0.0.16a") \
+    X(c0_0_16a_01, .id = "c0.0.16a_01") \
+    X(c0_0_16a_02, .id = "c0.0.16a_02") \
+    X(c0_0_17a, .id = "c0.0.17a") \
+    X(c0_0_18a, .id = "c0.0.18a") \
+    X(c0_0_18a_01, .id = "c0.0.18a_01") \
+    X(c0_0_18a_02, .id = "c0.0.18a_02") \
+    X(c0_0_19a, .id = "c0.0.19a") \
+    X(c0_0_19a_01, .id = "c0.0.19a_01") \
+    X(c0_0_19a_02, .id = "c0.0.19a_02") \
+    X(c0_0_19a_03, .id = "c0.0.19a_03") \
+    X(c0_0_19a_04, .id = "c0.0.19a_04") \
+    X(c0_0_19a_05, .id = "c0.0.19a_05") \
+    X(c0_0_19a_06, .id = "c0.0.19a_06") \
+    X(c0_0_20a, .id = "c0.0.20a") \
+    X(c0_0_20a_01, .id = "c0.0.20a_01") \
+    X(c0_0_20a_02, .id = "c0.0.20a_02") \
+    X(c0_0_21a, .id = "c0.0.21a") \
+    X(c0_0_21a_01, .id = "c0.0.21a_01") \
+    X(c0_0_22a, .id = "c0.0.22a") \
+    X(c0_0_22a_01, .id = "c0.0.22a_01") \
+    X(c0_0_22a_02, .id = "c0.0.22a_02") \
+    X(c0_0_22a_03, .id = "c0.0.22a_03") \
+    X(c0_0_22a_04, .id = "c0.0.22a_04") \
+    X(c0_0_22a_05, .id = "c0.0.22a_05") \
+    X(c0_0_23a, .id = "c0.0.23a") \
+    X(c0_0_23a_01, .id = "c0.0.23a_01") \
+    X(c0_24st, .id = "c0.24st") \
+    X(c0_24st_01, .id = "c0.24st_01") \
+    X(c0_24st_02, .id = "c0.24st_02") \
+    X(c0_24st_03, .id = "c0.24st_03") \
+    X(c0_25st, .id = "c0.25st") \
+    X(c0_25st_02, .id = "c0.25st_02") \
+    X(c0_25st_03, .id = "c0.25st_03") \
+    X(c0_25st_04, .id = "c0.25st_04") \
+    X(c0_25st_05, .id = "c0.25st_05") \
+    X(c0_26st, .id = "c0.26st") \
+    X(c0_27st, .id = "c0.27st") \
+    X(c0_28, .id = "c0.28") \
+    X(c0_28_01, .id = "c0.28_01") \
+    X(c0_29, .id = "c0.29") \
+    X(c0_29_01, .id = "c0.29_01") \
+    X(c0_29_02, .id = "c0.29_02") \
+    X(c0_30, .id = "c0.30") \
+    X(c0_30_01, .id = "c0.30_01") \
+    X(c0_30_CPE, .id = "c0.30_CPE")
 
 #define LODESTONE_STAGE_INDEV(X) \
-    X(in20091223_1457, .name = "in-20091223-1457") \
-    X(in20100109_1939, .name = "in-20100109-1939") \
-    X(in20100114, .name = "in-20100114") \
-    X(in20100122_2251, .name = "in-20100122-2251") \
-    X(in20100124_2119, .name = "in-20100124-2119") \
-    X(in20100128_2200, .name = "in-20100128-2200") \
-    X(in20100129_2332, .name = "in-20100129-2332") \
-    X(in20100206_2034, .name = "in-20100206-2034") \
-    X(in20100219, .name = "in-20100219")
+    X(in20091223_1457, .id = "in-20091223-1457") \
+    X(in20100109_1939, .id = "in-20100109-1939") \
+    X(in20100114, .id = "in-20100114") \
+    X(in20100122_2251, .id = "in-20100122-2251") \
+    X(in20100124_2119, .id = "in-20100124-2119") \
+    X(in20100128_2200, .id = "in-20100128-2200") \
+    X(in20100129_2332, .id = "in-20100129-2332") \
+    X(in20100206_2034, .id = "in-20100206-2034") \
+    X(in20100219, .id = "in-20100219")
 
 #define LODESTONE_STAGE_INFDEV(X) \
-    X(inf20100607, .name = "inf-20100607") \
-    X(inf20100618, .name = "inf-20100618") \
-    X(inf20100624, .name = "inf-20100624") \
-    X(inf20100625_1917, .name = "inf-20100625-1917", .aliases = { "inf-20100625" }) \
-    X(inf20100629, .name = "inf-20100629")
+    X(inf20100607, .id = "inf-20100607") \
+    X(inf20100618, .id = "inf-20100618") \
+    X(inf20100624, .id = "inf-20100624") \
+    X(inf20100625_1917, .id = "inf-20100625-1917", .aliases = { "inf-20100625" }) \
+    X(inf20100629, .id = "inf-20100629")
 
 #define LODESTONE_STAGE_ALPHA(X) \
-    X(a1_0_1, .name = "a1.0.1") \
-    X(a1_0_1_01, .name = "a1.0.1_01") \
-    X(a1_0_2, .name = "a1.0.2") \
-    X(a1_0_2_01, .name = "a1.0.2_01") \
-    X(a1_0_2_02, .name = "a1.0.2_02") \
-    X(a1_0_3, .name = "a1.0.3") \
-    X(a1_0_4, .name = "a1.0.4") \
-    X(a1_0_5, .name = "a1.0.5") \
-    X(a1_0_5_01, .name = "a1.0.5_01") \
-    X(a1_0_6, .name = "a1.0.6") \
-    X(a1_0_6_01, .name = "a1.0.6_01") \
-    X(a1_0_6_02, .name = "a1.0.6_02") \
-    X(a1_0_6_03, .name = "a1.0.6_03") \
-    X(a1_0_7, .name = "a1.0.7") \
-    X(a1_0_8, .name = "a1.0.8") \
-    X(a1_0_8_01, .name = "a1.0.8_01") \
-    X(a1_0_9, .name = "a1.0.9") \
-    X(a1_0_10, .name = "a1.0.10") \
-    X(a1_0_11, .name = "a1.0.11") \
-    X(a1_0_12, .name = "a1.0.12") \
-    X(a1_0_13, .name = "a1.0.13") \
-    X(a1_0_13_01, .name = "a1.0.13_01") \
-    X(a1_0_14, .name = "a1.0.14") \
-    X(a1_0_15, .name = "a1.0.15") \
-    X(a1_0_16, .name = "a1.0.16") \
-    X(a1_0_16_01, .name = "a1.0.16_01") \
-    X(a1_0_16_02, .name = "a1.0.16_02") \
-    X(a1_0_17, .name = "a1.0.17") \
-    X(a1_0_17_01, .name = "a1.0.17_01") \
-    X(a1_0_17_02, .name = "a1.0.17_02") \
-    X(a1_0_17_03, .name = "a1.0.17_03") \
-    X(a1_0_17_04, .name = "a1.0.17_04") \
-    X(a1_1_0, .name = "a1.1.0") \
-    X(a1_1_1, .name = "a1.1.1") \
-    X(a1_1_2, .name = "a1.1.2") \
-    X(a1_1_2_01, .name = "a1.1.2_01") \
-    X(a1_2_0, .name = "a1.2.0") \
-    X(a1_2_0_01, .name = "a1.2.0_01") \
-    X(a1_2_0_02, .name = "a1.2.0_02") \
-    X(a1_2_1, .name = "a1.2.1") \
-    X(a1_2_1_01, .name = "a1.2.1_01") \
-    X(a1_2_2, .name = "a1.2.2") \
-    X(a1_2_3, .name = "a1.2.3") \
-    X(a1_2_3_01, .name = "a1.2.3_01") \
-    X(a1_2_3_02, .name = "a1.2.3_02") \
-    X(a1_2_3_04, .name = "a1.2.3_04") \
-    X(a1_2_3_05, .name = "a1.2.3_05") \
-    X(a1_2_4_01, .name = "a1.2.4_01") \
-    X(a1_2_5, .name = "a1.2.5") \
-    X(a1_2_6, .name = "a1.2.6")
+    X(a1_0_1, .id = "a1.0.1") \
+    X(a1_0_1_01, .id = "a1.0.1_01") \
+    X(a1_0_2, .id = "a1.0.2") \
+    X(a1_0_2_01, .id = "a1.0.2_01") \
+    X(a1_0_2_02, .id = "a1.0.2_02") \
+    X(a1_0_3, .id = "a1.0.3") \
+    X(a1_0_4, .id = "a1.0.4") \
+    X(a1_0_5, .id = "a1.0.5") \
+    X(a1_0_5_01, .id = "a1.0.5_01") \
+    X(a1_0_6, .id = "a1.0.6") \
+    X(a1_0_6_01, .id = "a1.0.6_01") \
+    X(a1_0_6_02, .id = "a1.0.6_02") \
+    X(a1_0_6_03, .id = "a1.0.6_03") \
+    X(a1_0_7, .id = "a1.0.7") \
+    X(a1_0_8, .id = "a1.0.8") \
+    X(a1_0_8_01, .id = "a1.0.8_01") \
+    X(a1_0_9, .id = "a1.0.9") \
+    X(a1_0_10, .id = "a1.0.10") \
+    X(a1_0_11, .id = "a1.0.11") \
+    X(a1_0_12, .id = "a1.0.12") \
+    X(a1_0_13, .id = "a1.0.13") \
+    X(a1_0_13_01, .id = "a1.0.13_01") \
+    X(a1_0_14, .id = "a1.0.14") \
+    X(a1_0_15, .id = "a1.0.15") \
+    X(a1_0_16, .id = "a1.0.16") \
+    X(a1_0_16_01, .id = "a1.0.16_01") \
+    X(a1_0_16_02, .id = "a1.0.16_02") \
+    X(a1_0_17, .id = "a1.0.17") \
+    X(a1_0_17_01, .id = "a1.0.17_01") \
+    X(a1_0_17_02, .id = "a1.0.17_02") \
+    X(a1_0_17_03, .id = "a1.0.17_03") \
+    X(a1_0_17_04, .id = "a1.0.17_04") \
+    X(a1_1_0, .id = "a1.1.0") \
+    X(a1_1_1, .id = "a1.1.1") \
+    X(a1_1_2, .id = "a1.1.2") \
+    X(a1_1_2_01, .id = "a1.1.2_01") \
+    X(a1_2_0, .id = "a1.2.0") \
+    X(a1_2_0_01, .id = "a1.2.0_01") \
+    X(a1_2_0_02, .id = "a1.2.0_02") \
+    X(a1_2_1, .id = "a1.2.1") \
+    X(a1_2_1_01, .id = "a1.2.1_01") \
+    X(a1_2_2, .id = "a1.2.2") \
+    X(a1_2_3, .id = "a1.2.3") \
+    X(a1_2_3_01, .id = "a1.2.3_01") \
+    X(a1_2_3_02, .id = "a1.2.3_02") \
+    X(a1_2_3_04, .id = "a1.2.3_04") \
+    X(a1_2_3_05, .id = "a1.2.3_05") \
+    X(a1_2_4_01, .id = "a1.2.4_01") \
+    X(a1_2_5, .id = "a1.2.5") \
+    X(a1_2_6, .id = "a1.2.6")
 
 #define LODESTONE_STAGE_BETA(X) \
-    X(b1_0, .name = "b1.0") \
-    X(b1_0_01, .name = "b1.0_01") \
-    X(b1_0_2, .name = "b1.0.2") \
-    X(b1_1, .name = "b1.1") \
-    X(b1_1_01, .name = "b1.1_01") \
-    X(b1_1_02, .name = "b1.1_02") \
-    X(b1_2, .name = "b1.2") \
-    X(b1_2_01, .name = "b1.2_01") \
-    X(b1_2_02, .name = "b1.2_02") \
-    X(b1_2_02_20110517, .name = "b1.2_02-20110517") \
-    X(b1_3, .name = "b1.3", .saveFormatVersion = 19132) \
-    X(b1_3_01, .name = "b1.3_01", .saveFormatVersion = 19132) \
-    X(b1_3_01_pcgamer, .name = "b1.3_01-pcgamer", .saveFormatVersion = 19132) \
-    X(b1_4, .name = "b1.4", .saveFormatVersion = 19132) \
-    X(b1_4_01, .name = "b1.4_01", .saveFormatVersion = 19132) \
-    X(b1_5, .name = "b1.5", .saveFormatVersion = 19132) \
-    X(b1_5_01, .name = "b1.5_01", .saveFormatVersion = 19132) \
-    X(b1_5_02, .name = "b1.5_02", .saveFormatVersion = 19132) \
-    X(b1_6, .name = "b1.6", .saveFormatVersion = 19132) \
-    X(b1_6_1, .name = "b1.6.1", .saveFormatVersion = 19132) \
-    X(b1_6_2, .name = "b1.6.2", .saveFormatVersion = 19132) \
-    X(b1_6_3, .name = "b1.6.3", .saveFormatVersion = 19132) \
-    X(b1_6_4, .name = "b1.6.4", .saveFormatVersion = 19132) \
-    X(b1_6_5, .name = "b1.6.5", .saveFormatVersion = 19132) \
-    X(b1_6_6, .name = "b1.6.6", .saveFormatVersion = 19132) \
-    X(b1_7, .name = "b1.7", .saveFormatVersion = 19132) \
-    X(b1_7_01, .name = "b1.7_01", .saveFormatVersion = 19132) \
-    X(b1_7_2, .name = "b1.7.2", .saveFormatVersion = 19132) \
-    X(b1_7_3, .name = "b1.7.3", .saveFormatVersion = 19132) \
-    X(b1_8, .name = "b1.8", .saveFormatVersion = 19132) \
-    X(b1_8_1, .name = "b1.8.1", .saveFormatVersion = 19132) \
-    X(b1_9_pre1, .name = "b1.9-pre1", .saveFormatVersion = 19132) \
-    X(b1_9_pre2, .name = "b1.9-pre2", .saveFormatVersion = 19132) \
-    X(b1_9_pre3, .name = "b1.9-pre3", .saveFormatVersion = 19132) \
-    X(b1_9_pre4, .name = "b1.9-pre4", .saveFormatVersion = 19132) \
-    X(b1_9_pre6, .name = "b1.9-pre6", .saveFormatVersion = 19132)
+    X(b1_0, .id = "b1.0") \
+    X(b1_0_01, .id = "b1.0_01") \
+    X(b1_0_2, .id = "b1.0.2") \
+    X(b1_1, .id = "b1.1") \
+    X(b1_1_01, .id = "b1.1_01") \
+    X(b1_1_02, .id = "b1.1_02") \
+    X(b1_2, .id = "b1.2") \
+    X(b1_2_01, .id = "b1.2_01") \
+    X(b1_2_02, .id = "b1.2_02") \
+    X(b1_2_02_20110517, .id = "b1.2_02-20110517") \
+    X(b1_3, .id = "b1.3", .saveFormatVersion = 19132) \
+    X(b1_3_01, .id = "b1.3_01", .saveFormatVersion = 19132) \
+    X(b1_3_01_pcgamer, .id = "b1.3_01-pcgamer", .saveFormatVersion = 19132) \
+    X(b1_4, .id = "b1.4", .saveFormatVersion = 19132) \
+    X(b1_4_01, .id = "b1.4_01", .saveFormatVersion = 19132) \
+    X(b1_5, .id = "b1.5", .saveFormatVersion = 19132) \
+    X(b1_5_01, .id = "b1.5_01", .saveFormatVersion = 19132) \
+    X(b1_5_02, .id = "b1.5_02", .saveFormatVersion = 19132) \
+    X(b1_6, .id = "b1.6", .saveFormatVersion = 19132) \
+    X(b1_6_1, .id = "b1.6.1", .saveFormatVersion = 19132) \
+    X(b1_6_2, .id = "b1.6.2", .saveFormatVersion = 19132) \
+    X(b1_6_3, .id = "b1.6.3", .saveFormatVersion = 19132) \
+    X(b1_6_4, .id = "b1.6.4", .saveFormatVersion = 19132) \
+    X(b1_6_5, .id = "b1.6.5", .saveFormatVersion = 19132) \
+    X(b1_6_6, .id = "b1.6.6", .saveFormatVersion = 19132) \
+    X(b1_7, .id = "b1.7", .saveFormatVersion = 19132) \
+    X(b1_7_01, .id = "b1.7_01", .saveFormatVersion = 19132) \
+    X(b1_7_2, .id = "b1.7.2", .saveFormatVersion = 19132) \
+    X(b1_7_3, .id = "b1.7.3", .saveFormatVersion = 19132) \
+    X(b1_8, .id = "b1.8", .saveFormatVersion = 19132) \
+    X(b1_8_1, .id = "b1.8.1", .saveFormatVersion = 19132) \
+    X(b1_9_pre1, .id = "b1.9-pre1", .saveFormatVersion = 19132) \
+    X(b1_9_pre2, .id = "b1.9-pre2", .saveFormatVersion = 19132) \
+    X(b1_9_pre3, .id = "b1.9-pre3", .saveFormatVersion = 19132) \
+    X(b1_9_pre4, .id = "b1.9-pre4", .saveFormatVersion = 19132) \
+    X(b1_9_pre6, .id = "b1.9-pre6", .saveFormatVersion = 19132)
 
 #define LODESTONE_STAGE_RELEASE(X) \
-    X(r1_0_0, .name = "1.0.0", .saveFormatVersion = 19132) \
-    X(r1_0_1, .name = "1.0.1", .saveFormatVersion = 19132) \
-    X(snap_11w47a, .name = "11w47a", .saveFormatVersion = 19132) \
-    X(snap_11w48a, .name = "11w48a", .saveFormatVersion = 19132) \
-    X(snap_11w49a, .name = "11w49a", .saveFormatVersion = 19132) \
-    X(snap_11w50a, .name = "11w50a", .saveFormatVersion = 19132) \
-    X(snap_12w01a, .name = "12w01a", .saveFormatVersion = 19132) \
-    X(r1_1, .name = "1.1", .saveFormatVersion = 19132) \
-    X(snap_12w03a, .name = "12w03a", .saveFormatVersion = 19132) \
-    X(snap_12w04a, .name = "12w04a", .saveFormatVersion = 19132) \
-    X(snap_12w05a, .name = "12w05a", .saveFormatVersion = 19132) \
-    X(snap_12w05b, .name = "12w05b", .saveFormatVersion = 19132) \
-    X(snap_12w06a, .name = "12w06a", .saveFormatVersion = 19132) \
-    X(snap_12w07a, .name = "12w07a", .saveFormatVersion = 19133) \
-    X(snap_12w07b, .name = "12w07b", .saveFormatVersion = 19133) \
-    X(snap_12w08a, .name = "12w08a", .saveFormatVersion = 19133) \
-    X(r1_2, .name = "1.2", .saveFormatVersion = 19133) \
-    X(r1_2_1, .name = "1.2.1", .saveFormatVersion = 19133) \
-    X(r1_2_2, .name = "1.2.2", .saveFormatVersion = 19133) \
-    X(r1_2_3, .name = "1.2.3", .saveFormatVersion = 19133) \
-    X(r1_2_4, .name = "1.2.4", .saveFormatVersion = 19133) \
-    X(r1_2_5, .name = "1.2.5", .saveFormatVersion = 19133) \
-    X(r1_3_1, .name = "1.3.1", .saveFormatVersion = 19133) \
-    X(r1_3_2, .name = "1.3.2", .saveFormatVersion = 19133) \
-    X(r1_4_2, .name = "1.4.2", .saveFormatVersion = 19133) \
-    X(r1_4_4, .name = "1.4.4", .saveFormatVersion = 19133) \
-    X(r1_4_5, .name = "1.4.5", .saveFormatVersion = 19133) \
-    X(r1_4_6, .name = "1.4.6", .saveFormatVersion = 19133) \
-    X(r1_4_7, .name = "1.4.7", .saveFormatVersion = 19133) \
-    X(r1_5, .name = "1.5", .saveFormatVersion = 19133) \
-    X(r1_5_1, .name = "1.5.1", .saveFormatVersion = 19133) \
-    X(r1_5_2, .name = "1.5.2", .saveFormatVersion = 19133)
+    X(r1_0_0, .id = "1.0.0", .saveFormatVersion = 19132) \
+    X(r1_0_1, .id = "1.0.1", .saveFormatVersion = 19132) \
+    X(snap_11w47a, .id = "11w47a", .saveFormatVersion = 19132) \
+    X(snap_11w48a, .id = "11w48a", .saveFormatVersion = 19132) \
+    X(snap_11w49a, .id = "11w49a", .saveFormatVersion = 19132) \
+    X(snap_11w50a, .id = "11w50a", .saveFormatVersion = 19132) \
+    X(snap_12w01a, .id = "12w01a", .saveFormatVersion = 19132) \
+    X(r1_1, .id = "1.1", .saveFormatVersion = 19132) \
+    X(snap_12w03a, .id = "12w03a", .saveFormatVersion = 19132) \
+    X(snap_12w04a, .id = "12w04a", .saveFormatVersion = 19132) \
+    X(snap_12w05a, .id = "12w05a", .saveFormatVersion = 19132) \
+    X(snap_12w05b, .id = "12w05b", .saveFormatVersion = 19132) \
+    X(snap_12w06a, .id = "12w06a", .saveFormatVersion = 19132) \
+    X(snap_12w07a, .id = "12w07a", .saveFormatVersion = 19133) \
+    X(snap_12w07b, .id = "12w07b", .saveFormatVersion = 19133) \
+    X(snap_12w08a, .id = "12w08a", .saveFormatVersion = 19133) \
+    X(r1_2, .id = "1.2", .saveFormatVersion = 19133) \
+    X(r1_2_1, .id = "1.2.1", .saveFormatVersion = 19133) \
+    X(r1_2_2, .id = "1.2.2", .saveFormatVersion = 19133) \
+    X(r1_2_3, .id = "1.2.3", .saveFormatVersion = 19133) \
+    X(r1_2_4, .id = "1.2.4", .saveFormatVersion = 19133) \
+    X(r1_2_5, .id = "1.2.5", .saveFormatVersion = 19133) \
+    X(r1_3_1, .id = "1.3.1", .saveFormatVersion = 19133) \
+    X(r1_3_2, .id = "1.3.2", .saveFormatVersion = 19133) \
+    X(r1_4_2, .id = "1.4.2", .saveFormatVersion = 19133) \
+    X(r1_4_4, .id = "1.4.4", .saveFormatVersion = 19133) \
+    X(r1_4_5, .id = "1.4.5", .saveFormatVersion = 19133) \
+    X(r1_4_6, .id = "1.4.6", .saveFormatVersion = 19133) \
+    X(r1_4_7, .id = "1.4.7", .saveFormatVersion = 19133) \
+    X(r1_5, .id = "1.5", .saveFormatVersion = 19133) \
+    X(r1_5_1, .id = "1.5.1", .saveFormatVersion = 19133) \
+    X(r1_5_2, .id = "1.5.2", .saveFormatVersion = 19133)
 
 #define LODESTONE_STAGE_FLATTENED(X) \
-    X(snap_17w47a, .name = "17w47a", .dataVersion = 1451, .saveFormatVersion = 19133) \
-    X(r1_13, .name = "1.13", .dataVersion = 1519, .saveFormatVersion = 19133)
+    X(snap_17w47a, .id = "17w47a", .dataVersion = 1451, .saveFormatVersion = 19133) \
+    X(snap_17w47b, .id = "17w47b", .dataVersion = 1452, .saveFormatVersion = 19133) \
+    X(snap_17w48a, .id = "17w48a", .dataVersion = 1453, .saveFormatVersion = 19133) \
+    X(snap_17w49a, .id = "17w49a", .dataVersion = 1454, .saveFormatVersion = 19133) \
+    X(snap_17w49b, .id = "17w49b", .dataVersion = 1455, .saveFormatVersion = 19133) \
+    X(snap_17w50a, .id = "17w50a", .dataVersion = 1457, .saveFormatVersion = 19133) \
+    X(snap_18w01a, .id = "18w01a", .dataVersion = 1459, .saveFormatVersion = 19133) \
+    X(snap_18w02a, .id = "18w02a", .dataVersion = 1461, .saveFormatVersion = 19133) \
+    X(snap_18w03a, .id = "18w03a", .dataVersion = 1462, .saveFormatVersion = 19133) \
+    X(snap_18w03b, .id = "18w03b", .dataVersion = 1463, .saveFormatVersion = 19133) \
+    X(snap_18w05a, .id = "18w05a", .dataVersion = 1464, .saveFormatVersion = 19133) \
+    X(snap_18w06a, .id = "18w06a", .dataVersion = 1466, .saveFormatVersion = 19133) \
+    X(snap_18w07a, .id = "18w07a", .dataVersion = 1467, .saveFormatVersion = 19133) \
+    X(snap_18w07b, .id = "18w07b", .dataVersion = 1468, .saveFormatVersion = 19133) \
+    X(snap_18w07c, .id = "18w07c", .dataVersion = 1469, .saveFormatVersion = 19133) \
+    X(snap_18w08a, .id = "18w08a", .dataVersion = 1470, .saveFormatVersion = 19133) \
+    X(snap_18w08b, .id = "18w08b", .dataVersion = 1471, .saveFormatVersion = 19133) \
+    X(snap_18w09a, .id = "18w09a", .dataVersion = 1472, .saveFormatVersion = 19133) \
+    X(snap_18w10a, .id = "18w10a", .dataVersion = 1473, .saveFormatVersion = 19133) \
+    X(snap_18w10b, .id = "18w10b", .dataVersion = 1474, .saveFormatVersion = 19133) \
+    X(snap_18w10c, .id = "18w10c", .dataVersion = 1476, .saveFormatVersion = 19133) \
+    X(snap_18w10d, .id = "18w10d", .dataVersion = 1477, .saveFormatVersion = 19133) \
+    X(snap_18w11a, .id = "18w11a", .dataVersion = 1478, .saveFormatVersion = 19133) \
+    X(snap_18w14a, .id = "18w14a", .dataVersion = 1479, .saveFormatVersion = 19133) \
+    X(snap_18w14b, .id = "18w14b", .dataVersion = 1481, .saveFormatVersion = 19133) \
+    X(snap_18w15a, .id = "18w15a", .dataVersion = 1482, .saveFormatVersion = 19133) \
+    X(snap_18w16a, .id = "18w16a", .dataVersion = 1483, .saveFormatVersion = 19133) \
+    X(snap_18w19a, .id = "18w19a", .dataVersion = 1484, .saveFormatVersion = 19133) \
+    X(snap_18w19b, .id = "18w19b", .dataVersion = 1485, .saveFormatVersion = 19133) \
+    X(snap_18w20a, .id = "18w20a", .dataVersion = 1489, .saveFormatVersion = 19133) \
+    X(snap_18w20b, .id = "18w20b", .dataVersion = 1491, .saveFormatVersion = 19133) \
+    X(snap_18w20c, .id = "18w20c", .dataVersion = 1493, .saveFormatVersion = 19133) \
+    X(snap_18w21a, .id = "18w21a", .dataVersion = 1495, .saveFormatVersion = 19133) \
+    X(snap_18w21b, .id = "18w21b", .dataVersion = 1496, .saveFormatVersion = 19133) \
+    X(snap_18w22a, .id = "18w22a", .dataVersion = 1497, .saveFormatVersion = 19133) \
+    X(snap_18w22b, .id = "18w22b", .dataVersion = 1498, .saveFormatVersion = 19133) \
+    X(snap_18w22c, .id = "18w22c", .dataVersion = 1499, .saveFormatVersion = 19133) \
+    X(r1_13_pre1, .id = "1.13-pre1", .dataVersion = 1501, .saveFormatVersion = 19133) \
+    X(r1_13_pre2, .id = "1.13-pre2", .dataVersion = 1502, .saveFormatVersion = 19133) \
+    X(r1_13_pre3, .id = "1.13-pre3", .dataVersion = 1503, .saveFormatVersion = 19133) \
+    X(r1_13_pre4, .id = "1.13-pre4", .dataVersion = 1504, .saveFormatVersion = 19133) \
+    X(r1_13_pre5, .id = "1.13-pre5", .dataVersion = 1511, .saveFormatVersion = 19133) \
+    X(r1_13_pre6, .id = "1.13-pre6", .dataVersion = 1512, .saveFormatVersion = 19133) \
+    X(r1_13_pre7, .id = "1.13-pre7", .dataVersion = 1513, .saveFormatVersion = 19133) \
+    X(r1_13_pre8, .id = "1.13-pre8", .dataVersion = 1516, .saveFormatVersion = 19133) \
+    X(r1_13_pre9, .id = "1.13-pre9", .dataVersion = 1517, .saveFormatVersion = 19133) \
+    X(r1_13_pre10, .id = "1.13-pre10", .dataVersion = 1518, .saveFormatVersion = 19133) \
+    X(r1_13, .id = "1.13", .dataVersion = 1519, .saveFormatVersion = 19133) \
+    X(snap_18w30a, .id = "18w30a", .dataVersion = 1620, .saveFormatVersion = 19133) \
+    X(snap_18w30b, .id = "18w30b", .dataVersion = 1621, .saveFormatVersion = 19133) \
+    X(snap_18w31a, .id = "18w31a", .dataVersion = 1622, .saveFormatVersion = 19133) \
+    X(snap_18w32a, .id = "18w32a", .dataVersion = 1623, .saveFormatVersion = 19133) \
+    X(snap_18w33a, .id = "18w33a", .dataVersion = 1625, .saveFormatVersion = 19133) \
+    X(r1_13_1_pre1, .id = "1.13.1-pre1", .dataVersion = 1626, .saveFormatVersion = 19133) \
+    X(r1_13_1_pre2, .id = "1.13.1-pre2", .dataVersion = 1627, .saveFormatVersion = 19133) \
+    X(r1_13_1, .id = "1.13.1", .dataVersion = 1628, .saveFormatVersion = 19133) \
+    X(r1_13_2_pre1, .id = "1.13.2-pre1", .dataVersion = 1629, .saveFormatVersion = 19133) \
+    X(r1_13_2_pre2, .id = "1.13.2-pre2", .dataVersion = 1630, .saveFormatVersion = 19133) \
+    X(r1_13_2, .id = "1.13.2", .dataVersion = 1631, .saveFormatVersion = 19133) \
+    X(snap_18w43a, .id = "18w43a", .dataVersion = 1901, .saveFormatVersion = 19133) \
+    X(snap_18w43b, .id = "18w43b", .dataVersion = 1902, .saveFormatVersion = 19133) \
+    X(snap_18w43c, .id = "18w43c", .dataVersion = 1903, .saveFormatVersion = 19133) \
+    X(snap_18w44a, .id = "18w44a", .dataVersion = 1907, .saveFormatVersion = 19133) \
+    X(snap_18w45a, .id = "18w45a", .dataVersion = 1908, .saveFormatVersion = 19133) \
+    X(snap_18w46a, .id = "18w46a", .dataVersion = 1910, .saveFormatVersion = 19133) \
+    X(snap_18w47a, .id = "18w47a", .dataVersion = 1912, .saveFormatVersion = 19133) \
+    X(snap_18w47b, .id = "18w47b", .dataVersion = 1913, .saveFormatVersion = 19133) \
+    X(snap_18w48a, .id = "18w48a", .dataVersion = 1914, .saveFormatVersion = 19133) \
+    X(snap_18w48b, .id = "18w48b", .dataVersion = 1915, .saveFormatVersion = 19133) \
+    X(snap_18w49a, .id = "18w49a", .dataVersion = 1916, .saveFormatVersion = 19133) \
+    X(snap_18w50a, .id = "18w50a", .dataVersion = 1919, .saveFormatVersion = 19133) \
+    X(snap_19w02a, .id = "19w02a", .dataVersion = 1921, .saveFormatVersion = 19133) \
+    X(snap_19w03a, .id = "19w03a", .dataVersion = 1922, .saveFormatVersion = 19133) \
+    X(snap_19w03b, .id = "19w03b", .dataVersion = 1923, .saveFormatVersion = 19133) \
+    X(snap_19w03c, .id = "19w03c", .dataVersion = 1924, .saveFormatVersion = 19133) \
+    X(snap_19w04a, .id = "19w04a", .dataVersion = 1926, .saveFormatVersion = 19133) \
+    X(snap_19w04b, .id = "19w04b", .dataVersion = 1927, .saveFormatVersion = 19133) \
+    X(snap_19w05a, .id = "19w05a", .dataVersion = 1930, .saveFormatVersion = 19133) \
+    X(snap_19w06a, .id = "19w06a", .dataVersion = 1931, .saveFormatVersion = 19133) \
+    X(snap_19w07a, .id = "19w07a", .dataVersion = 1932, .saveFormatVersion = 19133) \
+    X(snap_19w08a, .id = "19w08a", .dataVersion = 1933, .saveFormatVersion = 19133) \
+    X(snap_19w08b, .id = "19w08b", .dataVersion = 1934, .saveFormatVersion = 19133) \
+    X(snap_19w09a, .id = "19w09a", .dataVersion = 1935, .saveFormatVersion = 19133) \
+    X(snap_19w11a, .id = "19w11a", .dataVersion = 1937, .saveFormatVersion = 19133) \
+    X(snap_19w11b, .id = "19w11b", .dataVersion = 1938, .saveFormatVersion = 19133) \
+    X(snap_19w12a, .id = "19w12a", .dataVersion = 1940, .saveFormatVersion = 19133) \
+    X(snap_19w12b, .id = "19w12b", .dataVersion = 1941, .saveFormatVersion = 19133) \
+    X(snap_19w13a, .id = "19w13a", .dataVersion = 1942, .saveFormatVersion = 19133) \
+    X(snap_19w13b, .id = "19w13b", .dataVersion = 1943, .saveFormatVersion = 19133) \
+    X(snap_19w14a, .id = "19w14a", .dataVersion = 1944, .saveFormatVersion = 19133) \
+    X(snap_19w14b, .id = "19w14b", .dataVersion = 1945, .saveFormatVersion = 19133) \
+    X(r1_14_pre1, .id = "1.14-pre1", .displayName = "1.14 Pre-Release 1", .dataVersion = 1947, .saveFormatVersion = 19133) \
+    X(r1_14_pre2, .id = "1.14-pre2", .displayName = "1.14 Pre-Release 2", .dataVersion = 1948, .saveFormatVersion = 19133) \
+    X(r1_14_pre3, .id = "1.14-pre3", .displayName = "1.14 Pre-Release 3", .dataVersion = 1949, .saveFormatVersion = 19133) \
+    X(r1_14_pre4, .id = "1.14-pre4", .displayName = "1.14 Pre-Release 4", .dataVersion = 1950, .saveFormatVersion = 19133) \
+    X(r1_14_pre5, .id = "1.14-pre5", .displayName = "1.14 Pre-Release 5", .dataVersion = 1951, .saveFormatVersion = 19133) \
+    X(r1_14, .id = "1.14", .dataVersion = 1952, .saveFormatVersion = 19133) \
+    X(r1_14_1_pre1, .id = "1.14.1-pre1", .displayName = "1.14.1 Pre-Release 1", .dataVersion = 1955, .saveFormatVersion = 19133) \
+    X(r1_14_1_pre2, .id = "1.14.1-pre2", .displayName = "1.14.1 Pre-Release 2", .dataVersion = 1956, .saveFormatVersion = 19133) \
+    X(r1_14_1, .id = "1.14.1", .dataVersion = 1957, .saveFormatVersion = 19133) \
+    X(r1_14_2_pre1, .id = "1.14.2-pre1", .displayName = "1.14.2 Pre-Release 1", .dataVersion = 1958, .saveFormatVersion = 19133) \
+    X(r1_14_2_pre2, .id = "1.14.2-pre2", .displayName = "1.14.2 Pre-Release 2", .dataVersion = 1959, .saveFormatVersion = 19133) \
+    X(r1_14_2_pre3, .id = "1.14.2-pre3", .displayName = "1.14.2 Pre-Release 3", .dataVersion = 1960, .saveFormatVersion = 19133) \
+    X(r1_14_2_pre4, .id = "1.14.2-pre4", .displayName = "1.14.2 Pre-Release 4", .dataVersion = 1962, .saveFormatVersion = 19133) \
+    X(r1_14_2, .id = "1.14.2", .dataVersion = 1963, .saveFormatVersion = 19133) \
+    X(r1_14_3_pre1, .id = "1.14.3-pre1", .displayName = "1.14.3 Pre-Release 1", .dataVersion = 1964, .saveFormatVersion = 19133) \
+    X(r1_14_3_pre2, .id = "1.14.3-pre2", .displayName = "1.14.3 Pre-Release 2", .dataVersion = 1965, .saveFormatVersion = 19133) \
+    X(r1_14_3_pre3, .id = "1.14.3-pre3", .displayName = "1.14.3 Pre-Release 3", .dataVersion = 1966, .saveFormatVersion = 19133) \
+    X(r1_14_3_pre4, .id = "1.14.3-pre4", .displayName = "1.14.3 Pre-Release 4", .dataVersion = 1967, .saveFormatVersion = 19133) \
+    X(r1_14_3, .id = "1.14.3", .dataVersion = 1968, .saveFormatVersion = 19133) \
+    X(r1_14_4_pre1, .id = "1.14.4-pre1", .displayName = "1.14.4 Pre-Release 1", .dataVersion = 1969, .saveFormatVersion = 19133) \
+    X(r1_14_4_pre2, .id = "1.14.4-pre2", .displayName = "1.14.4 Pre-Release 2", .dataVersion = 1970, .saveFormatVersion = 19133) \
+    X(r1_14_4_pre3, .id = "1.14.4-pre3", .displayName = "1.14.4 Pre-Release 3", .dataVersion = 1971, .saveFormatVersion = 19133) \
+    X(r1_14_4_pre4, .id = "1.14.4-pre4", .displayName = "1.14.4 Pre-Release 4", .dataVersion = 1972, .saveFormatVersion = 19133) \
+    X(r1_14_4_pre5, .id = "1.14.4-pre5", .displayName = "1.14.4 Pre-Release 5", .dataVersion = 1973, .saveFormatVersion = 19133) \
+    X(r1_14_4_pre6, .id = "1.14.4-pre6", .displayName = "1.14.4 Pre-Release 6", .dataVersion = 1974, .saveFormatVersion = 19133) \
+    X(r1_14_4_pre7, .id = "1.14.4-pre7", .displayName = "1.14.4 Pre-Release 7", .dataVersion = 1975, .saveFormatVersion = 19133) \
+    X(r1_14_4, .id = "1.14.4", .dataVersion = 1976, .saveFormatVersion = 19133) \
+    X(_1_14_3_Combat_Test, .id = "1.14.3 - Combat Test", .dataVersion = 2067, .saveFormatVersion = 19133) \
+    X(Combat_Test_2, .id = "Combat Test 2", .dataVersion = 2068, .saveFormatVersion = 19133) \
+    X(Combat_Test_3, .id = "Combat Test 3", .dataVersion = 2069, .saveFormatVersion = 19133) \
+    X(snap_19w34a, .id = "19w34a", .dataVersion = 2200, .saveFormatVersion = 19133) \
+    X(snap_19w35a, .id = "19w35a", .dataVersion = 2201, .saveFormatVersion = 19133) \
+    X(snap_19w36a, .id = "19w36a", .dataVersion = 2203, .saveFormatVersion = 19133) \
+    X(snap_19w37a, .id = "19w37a", .dataVersion = 2204, .saveFormatVersion = 19133) \
+    X(snap_19w38a, .id = "19w38a", .dataVersion = 2205, .saveFormatVersion = 19133) \
+    X(snap_19w38b, .id = "19w38b", .dataVersion = 2206, .saveFormatVersion = 19133) \
+    X(snap_19w39a, .id = "19w39a", .dataVersion = 2207, .saveFormatVersion = 19133) \
+    X(snap_19w40a, .id = "19w40a", .dataVersion = 2208, .saveFormatVersion = 19133) \
+    X(snap_19w41a, .id = "19w41a", .dataVersion = 2210, .saveFormatVersion = 19133) \
+    X(snap_19w42a, .id = "19w42a", .dataVersion = 2212, .saveFormatVersion = 19133) \
+    X(snap_19w44a, .id = "19w44a", .dataVersion = 2213, .saveFormatVersion = 19133) \
+    X(snap_19w45a, .id = "19w45a", .dataVersion = 2214, .saveFormatVersion = 19133) \
+    X(snap_19w45b, .id = "19w45b", .dataVersion = 2215, .saveFormatVersion = 19133) \
+    X(snap_19w46a, .id = "19w46a", .dataVersion = 2216, .saveFormatVersion = 19133) \
+    X(snap_19w46b, .id = "19w46b", .dataVersion = 2217, .saveFormatVersion = 19133) \
+    X(r1_15_pre1, .id = "1.15-pre1", .displayName = "1.15 Pre-release 1", .dataVersion = 2218, .saveFormatVersion = 19133) \
+    X(r1_15_pre2, .id = "1.15-pre2", .displayName = "1.15 Pre-Release 2", .dataVersion = 2219, .saveFormatVersion = 19133) \
+    X(r1_15_pre3, .id = "1.15-pre3", .displayName = "1.15 Pre-release 3", .dataVersion = 2220, .saveFormatVersion = 19133) \
+    X(r1_15_pre4, .id = "1.15-pre4", .displayName = "1.15 Pre-release 4", .dataVersion = 2221, .saveFormatVersion = 19133) \
+    X(r1_15_pre5, .id = "1.15-pre5", .displayName = "1.15 Pre-release 5", .dataVersion = 2222, .saveFormatVersion = 19133) \
+    X(r1_15_pre6, .id = "1.15-pre6", .displayName = "1.15 Pre-release 6", .dataVersion = 2223, .saveFormatVersion = 19133) \
+    X(r1_15_pre7, .id = "1.15-pre7", .displayName = "1.15 Pre-release 7", .dataVersion = 2224, .saveFormatVersion = 19133) \
+    X(r1_15, .id = "1.15", .dataVersion = 2225, .saveFormatVersion = 19133) \
+    X(r1_15_1_pre1, .id = "1.15.1-pre1", .displayName = "1.15.1 Pre-release 1", .dataVersion = 2226, .saveFormatVersion = 19133) \
+    X(r1_15_1, .id = "1.15.1", .dataVersion = 2227, .saveFormatVersion = 19133) \
+    X(r1_15_2_pre1, .id = "1.15.2-pre1", .displayName = "1.15.2 Pre-Release 1", .dataVersion = 2228, .saveFormatVersion = 19133) \
+    X(r1_15_2_pre2, .id = "1.15.2-pre2", .displayName = "1.15.2 Pre-release 2", .dataVersion = 2229, .saveFormatVersion = 19133) \
+    X(r1_15_2, .id = "1.15.2", .dataVersion = 2230, .saveFormatVersion = 19133) \
+    X(Combat_Test_4, .id = "Combat Test 4", .dataVersion = 2320, .saveFormatVersion = 19133) \
+    X(Combat_Test_5, .id = "Combat Test 5", .dataVersion = 2321, .saveFormatVersion = 19133) \
+    X(snap_20w06a, .id = "20w06a", .displayName = "Snapshot 20w06a", .dataVersion = 2504, .saveFormatVersion = 19133) \
+    X(snap_20w07a, .id = "20w07a", .dataVersion = 2506, .saveFormatVersion = 19133) \
+    X(snap_20w08a, .id = "20w08a", .dataVersion = 2507, .saveFormatVersion = 19133) \
+    X(snap_20w09a, .id = "20w09a", .dataVersion = 2510, .saveFormatVersion = 19133) \
+    X(snap_20w10a, .id = "20w10a", .dataVersion = 2512, .saveFormatVersion = 19133) \
+    X(snap_20w11a, .id = "20w11a", .dataVersion = 2513, .saveFormatVersion = 19133) \
+    X(snap_20w12a, .id = "20w12a", .dataVersion = 2515, .saveFormatVersion = 19133) \
+    X(snap_20w13a, .id = "20w13a", .dataVersion = 2520, .saveFormatVersion = 19133) \
+    X(snap_20w13b, .id = "20w13b", .dataVersion = 2521, .saveFormatVersion = 19133) \
+    X(snap_20w14a, .id = "20w14a", .dataVersion = 2524, .saveFormatVersion = 19133) \
+    X(snap_20w15a, .id = "20w15a", .dataVersion = 2525, .saveFormatVersion = 19133) \
+    X(snap_20w16a, .id = "20w16a", .dataVersion = 2526, .saveFormatVersion = 19133) \
+    X(snap_20w17a, .id = "20w17a", .dataVersion = 2529, .saveFormatVersion = 19133) \
+    X(snap_20w18a, .id = "20w18a", .dataVersion = 2532, .saveFormatVersion = 19133) \
+    X(snap_20w19a, .id = "20w19a", .dataVersion = 2534, .saveFormatVersion = 19133) \
+    X(snap_20w20a, .id = "20w20a", .dataVersion = 2536, .saveFormatVersion = 19133) \
+    X(snap_20w20b, .id = "20w20b", .dataVersion = 2537, .saveFormatVersion = 19133) \
+    X(snap_20w21a, .id = "20w21a", .dataVersion = 2554, .saveFormatVersion = 19133) \
+    X(snap_20w22a, .id = "20w22a", .dataVersion = 2555, .saveFormatVersion = 19133) \
+    X(r1_16_pre1, .id = "1.16-pre1", .displayName = "1.16 Pre-release 1", .dataVersion = 2556, .saveFormatVersion = 19133) \
+    X(r1_16_pre2, .id = "1.16-pre2", .displayName = "1.16 Pre-release 2", .dataVersion = 2557, .saveFormatVersion = 19133) \
+    X(r1_16_pre3, .id = "1.16-pre3", .displayName = "1.16 Pre-release 3", .dataVersion = 2559, .saveFormatVersion = 19133) \
+    X(r1_16_pre4, .id = "1.16-pre4", .displayName = "1.16 Pre-release 4", .dataVersion = 2560, .saveFormatVersion = 19133) \
+    X(r1_16_pre5, .id = "1.16-pre5", .displayName = "1.16 Pre-release 5", .dataVersion = 2561, .saveFormatVersion = 19133) \
+    X(r1_16_pre6, .id = "1.16-pre6", .displayName = "1.16 Pre-release 6", .dataVersion = 2562, .saveFormatVersion = 19133) \
+    X(r1_16_pre7, .id = "1.16-pre7", .displayName = "1.16 Pre-release 7", .dataVersion = 2563, .saveFormatVersion = 19133) \
+    X(r1_16_pre8, .id = "1.16-pre8", .displayName = "1.16 Pre-release 8", .dataVersion = 2564, .saveFormatVersion = 19133) \
+    X(r1_16_rc1, .id = "1.16-rc1", .displayName = "1.16 Release Candidate 1", .dataVersion = 2565, .saveFormatVersion = 19133) \
+    X(r1_16, .id = "1.16", .dataVersion = 2566, .saveFormatVersion = 19133) \
+    X(r1_16_1, .id = "1.16.1", .dataVersion = 2567, .saveFormatVersion = 19133) \
+    X(snap_20w27a, .id = "20w27a", .dataVersion = 2569, .saveFormatVersion = 19133) \
+    X(snap_20w28a, .id = "20w28a", .dataVersion = 2570, .saveFormatVersion = 19133) \
+    X(snap_20w29a, .id = "20w29a", .dataVersion = 2571, .saveFormatVersion = 19133) \
+    X(snap_20w30a, .id = "20w30a", .dataVersion = 2572, .saveFormatVersion = 19133) \
+    X(r1_16_2_pre1, .id = "1.16.2-pre1", .displayName = "1.16.2 Pre-release 1", .dataVersion = 2573, .saveFormatVersion = 19133) \
+    X(r1_16_2_pre2, .id = "1.16.2-pre2", .displayName = "1.16.2 Pre-release 2", .dataVersion = 2574, .saveFormatVersion = 19133) \
+    X(r1_16_2_pre3, .id = "1.16.2-pre3", .displayName = "1.16.2 Pre-release 3", .dataVersion = 2575, .saveFormatVersion = 19133) \
+    X(r1_16_2_rc1, .id = "1.16.2-rc1", .displayName = "1.16.2 Release Candidate 1", .dataVersion = 2576, .saveFormatVersion = 19133) \
+    X(r1_16_2_rc2, .id = "1.16.2-rc2", .displayName = "1.16.2 Release Candidate 2", .dataVersion = 2577, .saveFormatVersion = 19133) \
+    X(r1_16_2, .id = "1.16.2", .dataVersion = 2578, .saveFormatVersion = 19133) \
+    X(r1_16_3_rc1, .id = "1.16.3-rc1", .displayName = "1.16.3 Release Candidate 1", .dataVersion = 2579, .saveFormatVersion = 19133) \
+    X(r1_16_3, .id = "1.16.3", .dataVersion = 2580, .saveFormatVersion = 19133) \
+    X(r1_16_4_pre1, .id = "1.16.4-pre1", .displayName = "1.16.4 Pre-release 1", .dataVersion = 2581, .saveFormatVersion = 19133) \
+    X(r1_16_4_pre2, .id = "1.16.4-pre2", .displayName = "1.16.4 Pre-release 2", .dataVersion = 2582, .saveFormatVersion = 19133) \
+    X(r1_16_4_rc1, .id = "1.16.4-rc1", .displayName = "1.16.4 Release Candidate 1", .dataVersion = 2583, .saveFormatVersion = 19133) \
+    X(r1_16_4, .id = "1.16.4", .dataVersion = 2584, .saveFormatVersion = 19133) \
+    X(r1_16_5_rc1, .id = "1.16.5-rc1", .displayName = "1.16.5 Release Candidate 1", .dataVersion = 2585, .saveFormatVersion = 19133) \
+    X(r1_16_5, .id = "1.16.5", .dataVersion = 2586, .saveFormatVersion = 19133) \
+    X(Combat_Test_6, .id = "Combat Test 6", .dataVersion = 2701, .saveFormatVersion = 19133) \
+    X(Combat_Test_7, .id = "Combat Test 7", .dataVersion = 2702, .saveFormatVersion = 19133) \
+    X(Combat_Test_7b, .id = "Combat Test 7b", .dataVersion = 2703, .saveFormatVersion = 19133) \
+    X(Combat_Test_7c, .id = "Combat Test 7c", .dataVersion = 2704, .saveFormatVersion = 19133) \
+    X(Combat_Test_8, .id = "Combat Test 8", .dataVersion = 2705, .saveFormatVersion = 19133) \
+    X(Combat_Test_8b, .id = "Combat Test 8b", .dataVersion = 2706, .saveFormatVersion = 19133) \
+    X(Combat_Test_8c, .id = "Combat Test 8c", .dataVersion = 2707, .saveFormatVersion = 19133) \
+    X(snap_20w45a, .id = "20w45a", .dataVersion = 2681, .saveFormatVersion = 19133) \
+    X(snap_20w46a, .id = "20w46a", .dataVersion = 2682, .saveFormatVersion = 19133) \
+    X(snap_20w48a, .id = "20w48a", .dataVersion = 2683, .saveFormatVersion = 19133) \
+    X(snap_20w49a, .id = "20w49a", .dataVersion = 2685, .saveFormatVersion = 19133) \
+    X(snap_20w51a, .id = "20w51a", .dataVersion = 2687, .saveFormatVersion = 19133) \
+    X(snap_21w03a, .id = "21w03a", .dataVersion = 2689, .saveFormatVersion = 19133) \
+    X(snap_21w05a, .id = "21w05a", .dataVersion = 2690, .saveFormatVersion = 19133) \
+    X(snap_21w05b, .id = "21w05b", .dataVersion = 2692, .saveFormatVersion = 19133) \
+    X(snap_21w06a, .id = "21w06a", .dataVersion = 2694, .saveFormatVersion = 19133) \
+    X(snap_21w07a, .id = "21w07a", .dataVersion = 2695, .saveFormatVersion = 19133) \
+    X(snap_21w08a, .id = "21w08a", .dataVersion = 2697, .saveFormatVersion = 19133) \
+    X(snap_21w08b, .id = "21w08b", .dataVersion = 2698, .saveFormatVersion = 19133) \
+    X(snap_21w10a, .id = "21w10a", .dataVersion = 2699, .saveFormatVersion = 19133) \
+    X(snap_21w11a, .id = "21w11a", .dataVersion = 2703, .saveFormatVersion = 19133) \
+    X(snap_21w13a, .id = "21w13a", .dataVersion = 2705, .saveFormatVersion = 19133) \
+    X(snap_21w14a, .id = "21w14a", .dataVersion = 2706, .saveFormatVersion = 19133) \
+    X(snap_21w15a, .id = "21w15a", .dataVersion = 2709, .saveFormatVersion = 19133) \
+    X(snap_21w16a, .id = "21w16a", .dataVersion = 2711, .saveFormatVersion = 19133) \
+    X(snap_21w17a, .id = "21w17a", .dataVersion = 2712, .saveFormatVersion = 19133) \
+    X(snap_21w18a, .id = "21w18a", .dataVersion = 2713, .saveFormatVersion = 19133) \
+    X(snap_21w19a, .id = "21w19a", .dataVersion = 2714, .saveFormatVersion = 19133) \
+    X(snap_21w20a, .id = "21w20a", .dataVersion = 2715, .saveFormatVersion = 19133) \
+    X(r1_17_pre1, .id = "1.17-pre1", .displayName = "1.17 Pre-release 1", .dataVersion = 2716, .saveFormatVersion = 19133) \
+    X(r1_17_pre2, .id = "1.17-pre2", .displayName = "1.17 Pre-release 2", .dataVersion = 2718, .saveFormatVersion = 19133) \
+    X(r1_17_pre3, .id = "1.17-pre3", .displayName = "1.17 Pre-release 3", .dataVersion = 2719, .saveFormatVersion = 19133) \
+    X(r1_17_pre4, .id = "1.17-pre4", .displayName = "1.17 Pre-release 4", .dataVersion = 2720, .saveFormatVersion = 19133) \
+    X(r1_17_pre5, .id = "1.17-pre5", .displayName = "1.17 Pre-release 5", .dataVersion = 2721, .saveFormatVersion = 19133) \
+    X(r1_17_rc1, .id = "1.17-rc1", .displayName = "1.17 Release Candidate 1", .dataVersion = 2722, .saveFormatVersion = 19133) \
+    X(r1_17_rc2, .id = "1.17-rc2", .displayName = "1.17 Release Candidate 2", .dataVersion = 2723, .saveFormatVersion = 19133) \
+    X(r1_17, .id = "1.17", .dataVersion = 2724, .saveFormatVersion = 19133) \
+    X(r1_17_1_pre1, .id = "1.17.1-pre1", .displayName = "1.17.1 Pre-release 1", .dataVersion = 2725, .saveFormatVersion = 19133) \
+    X(r1_17_1_pre2, .id = "1.17.1-pre2", .displayName = "1.17.1 Pre-release 2", .dataVersion = 2726, .saveFormatVersion = 19133) \
+    X(r1_17_1_pre3, .id = "1.17.1-pre3", .displayName = "1.17.1 Pre-release 3", .dataVersion = 2727, .saveFormatVersion = 19133) \
+    X(r1_17_1_rc1, .id = "1.17.1-rc1", .displayName = "1.17.1 Release Candidate 1", .dataVersion = 2728, .saveFormatVersion = 19133) \
+    X(r1_17_1_rc2, .id = "1.17.1-rc2", .displayName = "1.17.1 Release Candidate 2", .dataVersion = 2729, .saveFormatVersion = 19133) \
+    X(r1_17_1, .id = "1.17.1", .dataVersion = 2730, .saveFormatVersion = 19133) \
+    X(r1_18_exp1, .id = "1.18-exp1", .displayName = "1.18 Experimental Snapshot 1", .dataVersion = 2825, .saveFormatVersion = 19133) \
+    X(r1_18_exp2, .id = "1.18-exp2", .displayName = "1.18 experimental snapshot 2", .dataVersion = 2826, .saveFormatVersion = 19133) \
+    X(r1_18_exp3, .id = "1.18-exp3", .displayName = "1.18 experimental snapshot 3", .dataVersion = 2827, .saveFormatVersion = 19133) \
+    X(r1_18_exp4, .id = "1.18-exp4", .displayName = "1.18 experimental snapshot 4", .dataVersion = 2828, .saveFormatVersion = 19133) \
+    X(r1_18_exp5, .id = "1.18-exp5", .displayName = "1.18 experimental snapshot 5", .dataVersion = 2829, .saveFormatVersion = 19133) \
+    X(r1_18_exp6, .id = "1.18-exp6", .displayName = "1.18 experimental snapshot 6", .dataVersion = 2830, .saveFormatVersion = 19133) \
+    X(r1_18_exp7, .id = "1.18-exp7", .displayName = "1.18 experimental snapshot 7", .dataVersion = 2831, .saveFormatVersion = 19133) \
+    X(snap_21w37a, .id = "21w37a", .dataVersion = 2834, .saveFormatVersion = 19133) \
+    X(snap_21w38a, .id = "21w38a", .dataVersion = 2835, .saveFormatVersion = 19133) \
+    X(snap_21w39a, .id = "21w39a", .dataVersion = 2836, .saveFormatVersion = 19133) \
+    X(snap_21w40a, .id = "21w40a", .dataVersion = 2838, .saveFormatVersion = 19133) \
+    X(snap_21w41a, .id = "21w41a", .dataVersion = 2839, .saveFormatVersion = 19133) \
+    X(snap_21w42a, .id = "21w42a", .dataVersion = 2840, .saveFormatVersion = 19133) \
+    X(snap_21w43a, .id = "21w43a", .dataVersion = 2844, .saveFormatVersion = 19133) \
+    X(snap_21w44a, .id = "21w44a", .dataVersion = 2845, .saveFormatVersion = 19133) \
+    X(r1_18_pre1, .id = "1.18-pre1", .displayName = "1.18 Pre-release 1", .dataVersion = 2847, .saveFormatVersion = 19133) \
+    X(r1_18_pre2, .id = "1.18-pre2", .displayName = "1.18 Pre-release 2", .dataVersion = 2848, .saveFormatVersion = 19133) \
+    X(r1_18_pre3, .id = "1.18-pre3", .displayName = "1.18 Pre-release 3", .dataVersion = 2849, .saveFormatVersion = 19133) \
+    X(r1_18_pre4, .id = "1.18-pre4", .displayName = "1.18 Pre-release 4", .dataVersion = 2850, .saveFormatVersion = 19133) \
+    X(r1_18_pre5, .id = "1.18-pre5", .displayName = "1.18 Pre-release 5", .dataVersion = 2851, .saveFormatVersion = 19133) \
+    X(r1_18_pre6, .id = "1.18-pre6", .displayName = "1.18 Pre-release 6", .dataVersion = 2853, .saveFormatVersion = 19133) \
+    X(r1_18_pre7, .id = "1.18-pre7", .displayName = "1.18 Pre-release 7", .dataVersion = 2854, .saveFormatVersion = 19133) \
+    X(r1_18_pre8, .id = "1.18-pre8", .displayName = "1.18 Pre-release 8", .dataVersion = 2855, .saveFormatVersion = 19133) \
+    X(r1_18_rc1, .id = "1.18-rc1", .displayName = "1.18 Release Candidate 1", .dataVersion = 2856, .saveFormatVersion = 19133) \
+    X(r1_18_rc2, .id = "1.18-rc2", .displayName = "1.18 Release Candidate 2", .dataVersion = 2857, .saveFormatVersion = 19133) \
+    X(r1_18_rc3, .id = "1.18-rc3", .displayName = "1.18 Release Candidate 3", .dataVersion = 2858, .saveFormatVersion = 19133) \
+    X(r1_18_rc4, .id = "1.18-rc4", .displayName = "1.18 Release Candidate 4", .dataVersion = 2859, .saveFormatVersion = 19133) \
+    X(r1_18, .id = "1.18", .dataVersion = 2860, .saveFormatVersion = 19133) \
+    X(r1_18_1_pre1, .id = "1.18.1-pre1", .displayName = "1.18.1 Pre-release 1", .dataVersion = 2861, .saveFormatVersion = 19133) \
+    X(r1_18_1_rc1, .id = "1.18.1-rc1", .displayName = "1.18.1 Release Candidate 1", .dataVersion = 2862, .saveFormatVersion = 19133) \
+    X(r1_18_1_rc2, .id = "1.18.1-rc2", .displayName = "1.18.1 Release Candidate 2", .dataVersion = 2863, .saveFormatVersion = 19133) \
+    X(r1_18_1_rc3, .id = "1.18.1-rc3", .displayName = "1.18.1 Release Candidate 3", .dataVersion = 2864, .saveFormatVersion = 19133) \
+    X(r1_18_1, .id = "1.18.1", .dataVersion = 2865, .saveFormatVersion = 19133) \
+    X(snap_22w03a, .id = "22w03a", .dataVersion = 2966, .saveFormatVersion = 19133) \
+    X(snap_22w05a, .id = "22w05a", .dataVersion = 2967, .saveFormatVersion = 19133) \
+    X(snap_22w06a, .id = "22w06a", .dataVersion = 2968, .saveFormatVersion = 19133) \
+    X(snap_22w07a, .id = "22w07a", .dataVersion = 2969, .saveFormatVersion = 19133) \
+    X(r1_18_2_pre1, .id = "1.18.2-pre1", .displayName = "1.18.2 Pre-release 1", .dataVersion = 2971, .saveFormatVersion = 19133) \
+    X(r1_18_2_pre2, .id = "1.18.2-pre2", .displayName = "1.18.2 Pre-release 2", .dataVersion = 2972, .saveFormatVersion = 19133) \
+    X(r1_18_2_pre3, .id = "1.18.2-pre3", .displayName = "1.18.2 Pre-release 3", .dataVersion = 2973, .saveFormatVersion = 19133) \
+    X(r1_18_2_rc1, .id = "1.18.2-rc1", .displayName = "1.18.2 Release Candidate 1", .dataVersion = 2974, .saveFormatVersion = 19133) \
+    X(r1_18_2, .id = "1.18.2", .dataVersion = 2975, .saveFormatVersion = 19133) \
+    X(rDeep_Dark_exp1, .id = "Deep Dark-exp1", .displayName = "Deep Dark Experimental Snapshot 1", .dataVersion = 3066, .saveFormatVersion = 19133) \
+    X(snap_22w11a, .id = "22w11a", .dataVersion = 3080, .saveFormatVersion = 19133) \
+    X(snap_22w12a, .id = "22w12a", .dataVersion = 3082, .saveFormatVersion = 19133) \
+    X(snap_22w13a, .id = "22w13a", .dataVersion = 3085, .saveFormatVersion = 19133) \
+    X(snap_22w14a, .id = "22w14a", .dataVersion = 3088, .saveFormatVersion = 19133) \
+    X(snap_22w15a, .id = "22w15a", .dataVersion = 3089, .saveFormatVersion = 19133) \
+    X(snap_22w16a, .id = "22w16a", .dataVersion = 3091, .saveFormatVersion = 19133) \
+    X(snap_22w16b, .id = "22w16b", .dataVersion = 3092, .saveFormatVersion = 19133) \
+    X(snap_22w17a, .id = "22w17a", .dataVersion = 3093, .saveFormatVersion = 19133) \
+    X(snap_22w18a, .id = "22w18a", .dataVersion = 3095, .saveFormatVersion = 19133) \
+    X(snap_22w19a, .id = "22w19a", .dataVersion = 3096, .saveFormatVersion = 19133) \
+    X(r1_19_pre1, .id = "1.19-pre1", .displayName = "1.19 Pre-release 1", .dataVersion = 3098, .saveFormatVersion = 19133) \
+    X(r1_19_pre2, .id = "1.19-pre2", .displayName = "1.19 Pre-release 2", .dataVersion = 3099, .saveFormatVersion = 19133) \
+    X(r1_19_pre3, .id = "1.19-pre3", .displayName = "1.19 Pre-release 3", .dataVersion = 3100, .saveFormatVersion = 19133) \
+    X(r1_19_pre4, .id = "1.19-pre4", .displayName = "1.19 Pre-release 4", .dataVersion = 3101, .saveFormatVersion = 19133) \
+    X(r1_19_pre5, .id = "1.19-pre5", .displayName = "1.19 Pre-release 5", .dataVersion = 3102, .saveFormatVersion = 19133) \
+    X(r1_19_rc1, .id = "1.19-rc1", .displayName = "1.19 Release Candidate 1", .dataVersion = 3103, .saveFormatVersion = 19133) \
+    X(r1_19_rc2, .id = "1.19-rc2", .displayName = "1.19 Release Candidate 2", .dataVersion = 3104, .saveFormatVersion = 19133) \
+    X(r1_19, .id = "1.19", .dataVersion = 3105, .saveFormatVersion = 19133) \
+    X(snap_22w24a, .id = "22w24a", .dataVersion = 3106, .saveFormatVersion = 19133) \
+    X(r1_19_1_pre1, .id = "1.19.1-pre1", .displayName = "1.19.1 Pre-release 1", .dataVersion = 3107, .saveFormatVersion = 19133) \
+    X(r1_19_1_rc1, .id = "1.19.1-rc1", .displayName = "1.19.1 Release Candidate 1", .dataVersion = 3109, .saveFormatVersion = 19133) \
+    X(r1_19_1_pre2, .id = "1.19.1-pre2", .displayName = "1.19.1 Pre-release 2", .dataVersion = 3110, .saveFormatVersion = 19133) \
+    X(r1_19_1_pre3, .id = "1.19.1-pre3", .displayName = "1.19.1 Pre-release 3", .dataVersion = 3111, .saveFormatVersion = 19133) \
+    X(r1_19_1_pre4, .id = "1.19.1-pre4", .displayName = "1.19.1 Pre-release 4", .dataVersion = 3112, .saveFormatVersion = 19133) \
+    X(r1_19_1_pre5, .id = "1.19.1-pre5", .displayName = "1.19.1 Pre-release 5", .dataVersion = 3113, .saveFormatVersion = 19133) \
+    X(r1_19_1_pre6, .id = "1.19.1-pre6", .displayName = "1.19.1 Pre-release 6", .dataVersion = 3114, .saveFormatVersion = 19133) \
+    X(r1_19_1_rc2, .id = "1.19.1-rc2", .displayName = "1.19.1 Release Candidate 2", .dataVersion = 3115, .saveFormatVersion = 19133) \
+    X(r1_19_1_rc3, .id = "1.19.1-rc3", .displayName = "1.19.1 Release Candidate 3", .dataVersion = 3116, .saveFormatVersion = 19133) \
+    X(r1_19_1, .id = "1.19.1", .dataVersion = 3117, .saveFormatVersion = 19133) \
+    X(r1_19_2_rc1, .id = "1.19.2-rc1", .displayName = "1.19.2 Release Candidate 1", .dataVersion = 3118, .saveFormatVersion = 19133) \
+    X(r1_19_2_rc2, .id = "1.19.2-rc2", .displayName = "1.19.2 Release Candidate 2", .dataVersion = 3119, .saveFormatVersion = 19133) \
+    X(r1_19_2, .id = "1.19.2", .dataVersion = 3120, .saveFormatVersion = 19133) \
+    X(snap_22w42a, .id = "22w42a", .dataVersion = 3205, .saveFormatVersion = 19133) \
+    X(snap_22w43a, .id = "22w43a", .dataVersion = 3206, .saveFormatVersion = 19133) \
+    X(snap_22w44a, .id = "22w44a", .dataVersion = 3207, .saveFormatVersion = 19133) \
+    X(snap_22w45a, .id = "22w45a", .dataVersion = 3208, .saveFormatVersion = 19133) \
+    X(snap_22w46a, .id = "22w46a", .dataVersion = 3210, .saveFormatVersion = 19133) \
+    X(r1_19_3_pre1, .id = "1.19.3-pre1", .displayName = "1.19.3 Pre-release 1", .dataVersion = 3211, .saveFormatVersion = 19133) \
+    X(r1_19_3_pre2, .id = "1.19.3-pre2", .displayName = "1.19.3 Pre-release 2", .dataVersion = 3212, .saveFormatVersion = 19133) \
+    X(r1_19_3_pre3, .id = "1.19.3-pre3", .displayName = "1.19.3 Pre-release 3", .dataVersion = 3213, .saveFormatVersion = 19133) \
+    X(r1_19_3_rc1, .id = "1.19.3-rc1", .displayName = "1.19.3 Release Candidate 1", .dataVersion = 3215, .saveFormatVersion = 19133) \
+    X(r1_19_3_rc2, .id = "1.19.3-rc2", .displayName = "1.19.3 Release Candidate 2", .dataVersion = 3216, .saveFormatVersion = 19133) \
+    X(r1_19_3_rc3, .id = "1.19.3-rc3", .displayName = "1.19.3 Release Candidate 3", .dataVersion = 3217, .saveFormatVersion = 19133) \
+    X(r1_19_3, .id = "1.19.3", .dataVersion = 3218, .saveFormatVersion = 19133) \
+    X(snap_23w03a, .id = "23w03a", .dataVersion = 3320, .saveFormatVersion = 19133) \
+    X(snap_23w04a, .id = "23w04a", .dataVersion = 3321, .saveFormatVersion = 19133) \
+    X(snap_23w05a, .id = "23w05a", .dataVersion = 3323, .saveFormatVersion = 19133) \
+    X(snap_23w06a, .id = "23w06a", .dataVersion = 3326, .saveFormatVersion = 19133) \
+    X(snap_23w07a, .id = "23w07a", .dataVersion = 3329, .saveFormatVersion = 19133) \
+    X(r1_19_4_pre1, .id = "1.19.4-pre1", .displayName = "1.19.4 Pre-release 1", .dataVersion = 3330, .saveFormatVersion = 19133) \
+    X(r1_19_4_pre2, .id = "1.19.4-pre2", .displayName = "1.19.4 Pre-release 2", .dataVersion = 3331, .saveFormatVersion = 19133) \
+    X(r1_19_4_pre3, .id = "1.19.4-pre3", .displayName = "1.19.4 Pre-release 3", .dataVersion = 3332, .saveFormatVersion = 19133) \
+    X(r1_19_4_pre4, .id = "1.19.4-pre4", .displayName = "1.19.4 Pre-release 4", .dataVersion = 3333, .saveFormatVersion = 19133) \
+    X(r1_19_4_rc1, .id = "1.19.4-rc1", .displayName = "1.19.4 Release Candidate 1", .dataVersion = 3334, .saveFormatVersion = 19133) \
+    X(r1_19_4_rc2, .id = "1.19.4-rc2", .displayName = "1.19.4 Release Candidate 2", .dataVersion = 3335, .saveFormatVersion = 19133) \
+    X(r1_19_4_rc3, .id = "1.19.4-rc3", .displayName = "1.19.4 Release Candidate 3", .dataVersion = 3336, .saveFormatVersion = 19133) \
+    X(r1_19_4, .id = "1.19.4", .dataVersion = 3337, .saveFormatVersion = 19133) \
+    X(snap_23w12a, .id = "23w12a", .dataVersion = 3442, .saveFormatVersion = 19133) \
+    X(snap_23w13a, .id = "23w13a", .dataVersion = 3443, .saveFormatVersion = 19133) \
+    X(snap_23w14a, .id = "23w14a", .dataVersion = 3445, .saveFormatVersion = 19133) \
+    X(snap_23w16a, .id = "23w16a", .dataVersion = 3449, .saveFormatVersion = 19133) \
+    X(snap_23w17a, .id = "23w17a", .dataVersion = 3452, .saveFormatVersion = 19133) \
+    X(snap_23w18a, .id = "23w18a", .dataVersion = 3453, .saveFormatVersion = 19133) \
+    X(r1_20_pre1, .id = "1.20-pre1", .displayName = "1.20 Pre-release 1", .dataVersion = 3454, .saveFormatVersion = 19133) \
+    X(r1_20_pre2, .id = "1.20-pre2", .displayName = "1.20 Pre-release 2", .dataVersion = 3455, .saveFormatVersion = 19133) \
+    X(r1_20_pre3, .id = "1.20-pre3", .displayName = "1.20 Pre-release 3", .dataVersion = 3456, .saveFormatVersion = 19133) \
+    X(r1_20_pre4, .id = "1.20-pre4", .displayName = "1.20 Pre-release 4", .dataVersion = 3457, .saveFormatVersion = 19133) \
+    X(r1_20_pre5, .id = "1.20-pre5", .displayName = "1.20 Pre-release 5", .dataVersion = 3458, .saveFormatVersion = 19133) \
+    X(r1_20_pre6, .id = "1.20-pre6", .displayName = "1.20 Pre-release 6", .dataVersion = 3460, .saveFormatVersion = 19133) \
+    X(r1_20_pre7, .id = "1.20-pre7", .displayName = "1.20 Pre-release 7", .dataVersion = 3461, .saveFormatVersion = 19133) \
+    X(r1_20_rc1, .id = "1.20-rc1", .displayName = "1.20 Release Candidate 1", .dataVersion = 3462, .saveFormatVersion = 19133) \
+    X(r1_2, .id = "1.2", .dataVersion = 3463, .saveFormatVersion = 19133) \
+    X(r1_20_1_rc1, .id = "1.20.1-rc1", .displayName = "1.20.1 Release Candidate 1", .dataVersion = 3464, .saveFormatVersion = 19133) \
+    X(r1_20_1, .id = "1.20.1", .dataVersion = 3465, .saveFormatVersion = 19133) \
+    X(snap_23w31a, .id = "23w31a", .dataVersion = 3567, .saveFormatVersion = 19133) \
+    X(snap_23w32a, .id = "23w32a", .dataVersion = 3569, .saveFormatVersion = 19133) \
+    X(snap_23w33a, .id = "23w33a", .dataVersion = 3570, .saveFormatVersion = 19133) \
+    X(snap_23w35a, .id = "23w35a", .dataVersion = 3571, .saveFormatVersion = 19133) \
+    X(r1_20_2_pre1, .id = "1.20.2-pre1", .displayName = "1.20.2 Pre-release 1", .dataVersion = 3572, .saveFormatVersion = 19133) \
+    X(r1_20_2_pre2, .id = "1.20.2-pre2", .displayName = "1.20.2 Pre-release 2", .dataVersion = 3573, .saveFormatVersion = 19133) \
+    X(r1_20_2_pre3, .id = "1.20.2-pre3", .displayName = "1.20.2 Pre-Release 3", .dataVersion = 3574, .saveFormatVersion = 19133) \
+    X(r1_20_2_pre4, .id = "1.20.2-pre4", .displayName = "1.20.2 Pre-Release 4", .dataVersion = 3575, .saveFormatVersion = 19133) \
+    X(r1_20_2_rc1, .id = "1.20.2-rc1", .displayName = "1.20.2 Release Candidate 1", .dataVersion = 3576, .saveFormatVersion = 19133) \
+    X(r1_20_2_rc2, .id = "1.20.2-rc2", .displayName = "1.20.2 Release Candidate 2", .dataVersion = 3577, .saveFormatVersion = 19133) \
+    X(r1_20_2, .id = "1.20.2", .dataVersion = 3578, .saveFormatVersion = 19133) \
+    X(snap_23w40a, .id = "23w40a", .dataVersion = 3679, .saveFormatVersion = 19133) \
+    X(snap_23w41a, .id = "23w41a", .dataVersion = 3681, .saveFormatVersion = 19133) \
+    X(snap_23w42a, .id = "23w42a", .dataVersion = 3684, .saveFormatVersion = 19133) \
+    X(snap_23w43a, .id = "23w43a", .dataVersion = 3686, .saveFormatVersion = 19133) \
+    X(snap_23w43b, .id = "23w43b", .dataVersion = 3687, .saveFormatVersion = 19133) \
+    X(snap_23w44a, .id = "23w44a", .dataVersion = 3688, .saveFormatVersion = 19133) \
+    X(snap_23w45a, .id = "23w45a", .dataVersion = 3690, .saveFormatVersion = 19133) \
+    X(snap_23w46a, .id = "23w46a", .dataVersion = 3691, .saveFormatVersion = 19133) \
+    X(r1_20_3_pre1, .id = "1.20.3-pre1", .displayName = "1.20.3 Pre-Release 1", .dataVersion = 3693, .saveFormatVersion = 19133) \
+    X(r1_20_3_pre2, .id = "1.20.3-pre2", .displayName = "1.20.3 Pre-Release 2", .dataVersion = 3694, .saveFormatVersion = 19133) \
+    X(r1_20_3_pre3, .id = "1.20.3-pre3", .displayName = "1.20.3 Pre-Release 3", .dataVersion = 3695, .saveFormatVersion = 19133) \
+    X(r1_20_3_pre4, .id = "1.20.3-pre4", .displayName = "1.20.3 Pre-Release 4", .dataVersion = 3696, .saveFormatVersion = 19133) \
+    X(r1_20_3_rc1, .id = "1.20.3-rc1", .displayName = "1.20.3 Release Candidate 1", .dataVersion = 3697, .saveFormatVersion = 19133) \
+    X(r1_20_3, .id = "1.20.3", .dataVersion = 3698, .saveFormatVersion = 19133) \
+    X(r1_20_4_rc1, .id = "1.20.4-rc1", .displayName = "1.20.4 Release Candidate 1", .dataVersion = 3699, .saveFormatVersion = 19133) \
+    X(r1_20_4, .id = "1.20.4", .dataVersion = 3700, .saveFormatVersion = 19133) \
+    X(snap_23w51a, .id = "23w51a", .dataVersion = 3801, .saveFormatVersion = 19133) \
+    X(snap_23w51b, .id = "23w51b", .dataVersion = 3802, .saveFormatVersion = 19133) \
+    X(snap_24w03a, .id = "24w03a", .dataVersion = 3804, .saveFormatVersion = 19133) \
+    X(snap_24w03b, .id = "24w03b", .dataVersion = 3805, .saveFormatVersion = 19133) \
+    X(snap_24w04a, .id = "24w04a", .dataVersion = 3806, .saveFormatVersion = 19133) \
+    X(snap_24w05a, .id = "24w05a", .dataVersion = 3809, .saveFormatVersion = 19133) \
+    X(snap_24w05b, .id = "24w05b", .dataVersion = 3811, .saveFormatVersion = 19133) \
+    X(snap_24w06a, .id = "24w06a", .dataVersion = 3815, .saveFormatVersion = 19133) \
+    X(snap_24w07a, .id = "24w07a", .dataVersion = 3817, .saveFormatVersion = 19133) \
+    X(snap_24w09a, .id = "24w09a", .dataVersion = 3819, .saveFormatVersion = 19133) \
+    X(snap_24w10a, .id = "24w10a", .dataVersion = 3821, .saveFormatVersion = 19133) \
+    X(snap_24w11a, .id = "24w11a", .dataVersion = 3823, .saveFormatVersion = 19133) \
+    X(snap_24w12a, .id = "24w12a", .dataVersion = 3824, .saveFormatVersion = 19133) \
+    X(snap_24w13a, .id = "24w13a", .dataVersion = 3826, .saveFormatVersion = 19133) \
+    X(snap_24w14a, .id = "24w14a", .dataVersion = 3827, .saveFormatVersion = 19133) \
+    X(r1_20_5_pre1, .id = "1.20.5-pre1", .displayName = "1.20.5 Pre-Release 1", .dataVersion = 3829, .saveFormatVersion = 19133) \
+    X(r1_20_5_pre2, .id = "1.20.5-pre2", .displayName = "1.20.5 Pre-Release 2", .dataVersion = 3830, .saveFormatVersion = 19133) \
+    X(r1_20_5_pre3, .id = "1.20.5-pre3", .displayName = "1.20.5 Pre-Release 3", .dataVersion = 3831, .saveFormatVersion = 19133) \
+    X(r1_20_5_pre4, .id = "1.20.5-pre4", .displayName = "1.20.5 Pre-Release 4", .dataVersion = 3832, .saveFormatVersion = 19133) \
+    X(r1_20_5_rc1, .id = "1.20.5-rc1", .displayName = "1.20.5 Release Candidate 1", .dataVersion = 3834, .saveFormatVersion = 19133) \
+    X(r1_20_5_rc2, .id = "1.20.5-rc2", .displayName = "1.20.5 Release Candidate 2", .dataVersion = 3835, .saveFormatVersion = 19133) \
+    X(r1_20_5_rc3, .id = "1.20.5-rc3", .displayName = "1.20.5 Release Candidate 3", .dataVersion = 3836, .saveFormatVersion = 19133) \
+    X(r1_20_5, .id = "1.20.5", .dataVersion = 3837, .saveFormatVersion = 19133) \
+    X(r1_20_6_rc1, .id = "1.20.6-rc1", .displayName = "1.20.6 Release Candidate 1", .dataVersion = 3838, .saveFormatVersion = 19133) \
+    X(r1_20_6, .id = "1.20.6", .dataVersion = 3839, .saveFormatVersion = 19133) \
+    X(snap_24w18a, .id = "24w18a", .dataVersion = 3940, .saveFormatVersion = 19133) \
+    X(snap_24w19a, .id = "24w19a", .dataVersion = 3941, .saveFormatVersion = 19133) \
+    X(snap_24w19b, .id = "24w19b", .dataVersion = 3942, .saveFormatVersion = 19133) \
+    X(snap_24w20a, .id = "24w20a", .dataVersion = 3944, .saveFormatVersion = 19133) \
+    X(snap_24w21a, .id = "24w21a", .dataVersion = 3946, .saveFormatVersion = 19133) \
+    X(snap_24w21b, .id = "24w21b", .dataVersion = 3947, .saveFormatVersion = 19133) \
+    X(r1_21_pre1, .id = "1.21-pre1", .displayName = "1.21 Pre-Release 1", .dataVersion = 3948, .saveFormatVersion = 19133) \
+    X(r1_21_pre2, .id = "1.21-pre2", .displayName = "1.21 Pre-Release 2", .dataVersion = 3949, .saveFormatVersion = 19133) \
+    X(r1_21_pre3, .id = "1.21-pre3", .displayName = "1.21 Pre-Release 3", .dataVersion = 3950, .saveFormatVersion = 19133) \
+    X(r1_21_pre4, .id = "1.21-pre4", .displayName = "1.21 Pre-Release 4", .dataVersion = 3951, .saveFormatVersion = 19133) \
+    X(r1_21_rc1, .id = "1.21-rc1", .displayName = "1.21 Release Candidate 1", .dataVersion = 3952, .saveFormatVersion = 19133) \
+    X(r1_21, .id = "1.21", .dataVersion = 3953, .saveFormatVersion = 19133) \
+    X(r1_21_1_rc1, .id = "1.21.1-rc1", .displayName = "1.21.1 Release Candidate 1", .dataVersion = 3954, .saveFormatVersion = 19133) \
+    X(r1_21_1, .id = "1.21.1", .dataVersion = 3955, .saveFormatVersion = 19133) \
+    X(snap_24w33a, .id = "24w33a", .dataVersion = 4058, .saveFormatVersion = 19133) \
+    X(snap_24w34a, .id = "24w34a", .dataVersion = 4060, .saveFormatVersion = 19133) \
+    X(snap_24w35a, .id = "24w35a", .dataVersion = 4062, .saveFormatVersion = 19133) \
+    X(snap_24w36a, .id = "24w36a", .dataVersion = 4063, .saveFormatVersion = 19133) \
+    X(snap_24w37a, .id = "24w37a", .dataVersion = 4065, .saveFormatVersion = 19133) \
+    X(snap_24w38a, .id = "24w38a", .dataVersion = 4066, .saveFormatVersion = 19133) \
+    X(snap_24w39a, .id = "24w39a", .dataVersion = 4069, .saveFormatVersion = 19133) \
+    X(snap_24w40a, .id = "24w40a", .dataVersion = 4072, .saveFormatVersion = 19133) \
+    X(r1_21_2_pre1, .id = "1.21.2-pre1", .displayName = "1.21.2 Pre-Release 1", .dataVersion = 4073, .saveFormatVersion = 19133) \
+    X(r1_21_2_pre2, .id = "1.21.2-pre2", .displayName = "1.21.2 Pre-Release 2", .dataVersion = 4074, .saveFormatVersion = 19133) \
+    X(r1_21_2_pre3, .id = "1.21.2-pre3", .displayName = "1.21.2 Pre-Release 3", .dataVersion = 4075, .saveFormatVersion = 19133) \
+    X(r1_21_2_pre4, .id = "1.21.2-pre4", .displayName = "1.21.2 Pre-Release 4", .dataVersion = 4076, .saveFormatVersion = 19133) \
+    X(r1_21_2_pre5, .id = "1.21.2-pre5", .displayName = "1.21.2 Pre-Release 5", .dataVersion = 4077, .saveFormatVersion = 19133) \
+    X(r1_21_2_rc1, .id = "1.21.2-rc1", .displayName = "1.21.2 Release Candidate 1", .dataVersion = 4078, .saveFormatVersion = 19133) \
+    X(r1_21_2_rc2, .id = "1.21.2-rc2", .displayName = "1.21.2 Release Candidate 2", .dataVersion = 4079, .saveFormatVersion = 19133) \
+    X(r1_21_2, .id = "1.21.2", .dataVersion = 4080, .saveFormatVersion = 19133) \
+    X(r1_21_3, .id = "1.21.3", .dataVersion = 4082, .saveFormatVersion = 19133) \
+    X(snap_24w44a, .id = "24w44a", .dataVersion = 4174, .saveFormatVersion = 19133) \
+    X(snap_24w45a, .id = "24w45a", .dataVersion = 4177, .saveFormatVersion = 19133) \
+    X(snap_24w46a, .id = "24w46a", .dataVersion = 4178, .saveFormatVersion = 19133) \
+    X(r1_21_4_pre1, .id = "1.21.4-pre1", .displayName = "1.21.4 Pre-Release 1", .dataVersion = 4179, .saveFormatVersion = 19133) \
+    X(r1_21_4_pre2, .id = "1.21.4-pre2", .displayName = "1.21.4 Pre-Release 2", .dataVersion = 4182, .saveFormatVersion = 19133) \
+    X(r1_21_4_pre3, .id = "1.21.4-pre3", .displayName = "1.21.4 Pre-Release 3", .dataVersion = 4183, .saveFormatVersion = 19133) \
+    X(r1_21_4_rc1, .id = "1.21.4-rc1", .displayName = "1.21.4 Release Candidate 1", .dataVersion = 4184, .saveFormatVersion = 19133) \
+    X(r1_21_4_rc2, .id = "1.21.4-rc2", .displayName = "1.21.4 Release Candidate 2", .dataVersion = 4186, .saveFormatVersion = 19133) \
+    X(r1_21_4_rc3, .id = "1.21.4-rc3", .displayName = "1.21.4 Release Candidate 3", .dataVersion = 4188, .saveFormatVersion = 19133) \
+    X(r1_21_4, .id = "1.21.4", .dataVersion = 4189, .saveFormatVersion = 19133) \
+    X(snap_25w02a, .id = "25w02a", .dataVersion = 4298, .saveFormatVersion = 19133) \
+    X(snap_25w03a, .id = "25w03a", .dataVersion = 4304, .saveFormatVersion = 19133) \
+    X(snap_25w04a, .id = "25w04a", .dataVersion = 4308, .saveFormatVersion = 19133) \
+    X(snap_25w05a, .id = "25w05a", .dataVersion = 4310, .saveFormatVersion = 19133) \
+    X(snap_25w06a, .id = "25w06a", .dataVersion = 4313, .saveFormatVersion = 19133) \
+    X(snap_25w07a, .id = "25w07a", .dataVersion = 4315, .saveFormatVersion = 19133) \
+    X(snap_25w08a, .id = "25w08a", .dataVersion = 4316, .saveFormatVersion = 19133) \
+    X(snap_25w09a, .id = "25w09a", .dataVersion = 4317, .saveFormatVersion = 19133) \
+    X(snap_25w09b, .id = "25w09b", .dataVersion = 4318, .saveFormatVersion = 19133) \
+    X(snap_25w10a, .id = "25w10a", .dataVersion = 4319, .saveFormatVersion = 19133) \
+    X(r1_21_5_pre1, .id = "1.21.5-pre1", .displayName = "1.21.5 Pre-Release 1", .dataVersion = 4320, .saveFormatVersion = 19133) \
+    X(r1_21_5_pre2, .id = "1.21.5-pre2", .displayName = "1.21.5 Pre-release 2", .dataVersion = 4321, .saveFormatVersion = 19133) \
+    X(r1_21_5_pre3, .id = "1.21.5-pre3", .displayName = "1.21.5 Pre-Release 3", .dataVersion = 4322, .saveFormatVersion = 19133) \
+    X(r1_21_5_rc1, .id = "1.21.5-rc1", .displayName = "1.21.5 Release Candidate 1", .dataVersion = 4323, .saveFormatVersion = 19133) \
+    X(r1_21_5_rc2, .id = "1.21.5-rc2", .displayName = "1.21.5 Release Candidate 2", .dataVersion = 4324, .saveFormatVersion = 19133) \
+    X(r1_21_5, .id = "1.21.5", .dataVersion = 4325, .saveFormatVersion = 19133) \
+    X(snap_25w15a, .id = "25w15a", .dataVersion = 4422, .saveFormatVersion = 19133) \
+    X(snap_25w16a, .id = "25w16a", .dataVersion = 4423, .saveFormatVersion = 19133) \
+    X(snap_25w17a, .id = "25w17a", .dataVersion = 4425, .saveFormatVersion = 19133) \
+    X(snap_25w18a, .id = "25w18a", .dataVersion = 4426, .saveFormatVersion = 19133) \
+    X(snap_25w19a, .id = "25w19a", .dataVersion = 4427, .saveFormatVersion = 19133) \
+    X(snap_25w20a, .id = "25w20a", .dataVersion = 4428, .saveFormatVersion = 19133) \
+    X(snap_25w21a, .id = "25w21a", .dataVersion = 4429, .saveFormatVersion = 19133) \
+    X(r1_21_6_pre1, .id = "1.21.6-pre1", .displayName = "1.21.6 Pre-Release 1", .dataVersion = 4430, .saveFormatVersion = 19133) \
+    X(r1_21_6_pre2, .id = "1.21.6-pre2", .displayName = "1.21.6 Pre-Release 2", .dataVersion = 4431, .saveFormatVersion = 19133) \
+    X(r1_21_6_pre3, .id = "1.21.6-pre3", .displayName = "1.21.6 Pre-Release 3", .dataVersion = 4432, .saveFormatVersion = 19133) \
+    X(r1_21_6_pre4, .id = "1.21.6-pre4", .displayName = "1.21.6 Pre-Release 4", .dataVersion = 4433, .saveFormatVersion = 19133) \
+    X(r1_21_6_rc1, .id = "1.21.6-rc1", .displayName = "1.21.6 Release Candidate 1", .dataVersion = 4434, .saveFormatVersion = 19133) \
+    X(r1_21_6, .id = "1.21.6", .dataVersion = 4435, .saveFormatVersion = 19133) \
+    X(r1_21_7_rc1, .id = "1.21.7-rc1", .displayName = "1.21.7 Release Candidate 1", .dataVersion = 4436, .saveFormatVersion = 19133) \
+    X(r1_21_7_rc2, .id = "1.21.7-rc2", .displayName = "1.21.7 Release Candidate 2", .dataVersion = 4437, .saveFormatVersion = 19133) \
+    X(r1_21_7, .id = "1.21.7", .dataVersion = 4438, .saveFormatVersion = 19133) \
+    X(r1_21_8_rc1, .id = "1.21.8-rc1", .displayName = "1.21.8 Release Candidate 1", .dataVersion = 4439, .saveFormatVersion = 19133) \
+    X(r1_21_8, .id = "1.21.8", .dataVersion = 4440, .saveFormatVersion = 19133) \
+    X(snap_25w31a, .id = "25w31a", .dataVersion = 4534, .saveFormatVersion = 19133) \
+    X(snap_25w32a, .id = "25w32a", .dataVersion = 4536, .saveFormatVersion = 19133) \
+    X(snap_25w33a, .id = "25w33a", .dataVersion = 4538, .saveFormatVersion = 19133) \
+    X(snap_25w34a, .id = "25w34a", .dataVersion = 4539, .saveFormatVersion = 19133) \
+    X(snap_25w34b, .id = "25w34b", .dataVersion = 4540, .saveFormatVersion = 19133) \
+    X(snap_25w35a, .id = "25w35a", .dataVersion = 4542, .saveFormatVersion = 19133) \
+    X(snap_25w36a, .id = "25w36a", .dataVersion = 4545, .saveFormatVersion = 19133) \
+    X(snap_25w36b, .id = "25w36b", .dataVersion = 4546, .saveFormatVersion = 19133) \
+    X(snap_25w37a, .id = "25w37a", .dataVersion = 4547, .saveFormatVersion = 19133) \
+    X(r1_21_9_pre1, .id = "1.21.9-pre1", .displayName = "1.21.9 Pre-Release 1", .dataVersion = 4548, .saveFormatVersion = 19133) \
+    X(r1_21_9_pre2, .id = "1.21.9-pre2", .displayName = "1.21.9 Pre-Release 2", .dataVersion = 4550, .saveFormatVersion = 19133) \
+    X(r1_21_9_pre3, .id = "1.21.9-pre3", .displayName = "1.21.9 Pre-Release 3", .dataVersion = 4551, .saveFormatVersion = 19133) \
+    X(r1_21_9_pre4, .id = "1.21.9-pre4", .displayName = "1.21.9 Pre-Release 4", .dataVersion = 4552, .saveFormatVersion = 19133) \
+    X(r1_21_9_rc1, .id = "1.21.9-rc1", .displayName = "1.21.9 Release Candidate 1", .dataVersion = 4553, .saveFormatVersion = 19133) \
+    X(r1_21_9, .id = "1.21.9", .dataVersion = 4554, .saveFormatVersion = 19133) \
+    X(r1_21_10_rc1, .id = "1.21.10-rc1", .displayName = "1.21.10 Release Candidate 1", .dataVersion = 4555, .saveFormatVersion = 19133) \
+    X(r1_21_10, .id = "1.21.10", .dataVersion = 4556, .saveFormatVersion = 19133) \
+    X(snap_25w41a, .id = "25w41a", .dataVersion = 4653, .saveFormatVersion = 19133) \
+    X(snap_25w42a, .id = "25w42a", .dataVersion = 4654, .saveFormatVersion = 19133) \
+    X(snap_25w43a, .id = "25w43a", .dataVersion = 4655, .saveFormatVersion = 19133) \
+    X(snap_25w44a, .id = "25w44a", .dataVersion = 4659, .saveFormatVersion = 19133) \
+    X(r25w45a_deobf, .id = "25w45a-deobf", .displayName = "25w45a Unobfuscated", .dataVersion = 4660, .saveFormatVersion = 19133) \
+    X(snap_25w45a, .id = "25w45a", .dataVersion = 4660, .saveFormatVersion = 19133) \
+    X(r25w46a_deobf, .id = "25w46a-deobf", .displayName = "25w46a Unobfuscated", .dataVersion = 4662, .saveFormatVersion = 19133) \
+    X(snap_25w46a, .id = "25w46a", .dataVersion = 4662, .saveFormatVersion = 19133) \
+    X(r1_21_11_pre1_deobf, .id = "1.21.11-pre1-deobf", .displayName = "1.21.11 Pre-Release 1 Unobfuscated", .dataVersion = 4663, .saveFormatVersion = 19133) \
+    X(r1_21_11_pre1, .id = "1.21.11-pre1", .displayName = "1.21.11 Pre-Release 1", .dataVersion = 4663, .saveFormatVersion = 19133) \
+    X(r1_21_11_pre2_deobf, .id = "1.21.11-pre2-deobf", .displayName = "1.21.11 Pre-Release 2 Unobfuscated", .dataVersion = 4664, .saveFormatVersion = 19133) \
+    X(r1_21_11_pre2, .id = "1.21.11-pre2", .displayName = "1.21.11 Pre-Release 2", .dataVersion = 4664, .saveFormatVersion = 19133) \
+    X(r1_21_11_pre3_deobf, .id = "1.21.11-pre3-deobf", .displayName = "1.21.11 Pre-Release 3 Unobfuscated", .dataVersion = 4665, .saveFormatVersion = 19133) \
+    X(r1_21_11_pre3, .id = "1.21.11-pre3", .displayName = "1.21.11 Pre-Release 3", .dataVersion = 4665, .saveFormatVersion = 19133) \
+    X(r1_21_11_pre4_deobf, .id = "1.21.11-pre4-deobf", .displayName = "1.21.11 Pre-Release 4 Unobfuscated", .dataVersion = 4666, .saveFormatVersion = 19133) \
+    X(r1_21_11_pre4, .id = "1.21.11-pre4", .displayName = "1.21.11 Pre-Release 4", .dataVersion = 4666, .saveFormatVersion = 19133) \
+    X(r1_21_11_pre5_deobf, .id = "1.21.11-pre5-deobf", .displayName = "1.21.11 Pre-Release 5 Unobfuscated", .dataVersion = 4667, .saveFormatVersion = 19133) \
+    X(r1_21_11_pre5, .id = "1.21.11-pre5", .displayName = "1.21.11 Pre-Release 5", .dataVersion = 4667, .saveFormatVersion = 19133) \
+    X(r1_21_11_rc1_deobf, .id = "1.21.11-rc1-deobf", .displayName = "1.21.11 Release Candidate 1 Unobfuscated", .dataVersion = 4668, .saveFormatVersion = 19133) \
+    X(r1_21_11_rc1, .id = "1.21.11-rc1", .displayName = "1.21.11 Release Candidate 1", .dataVersion = 4668, .saveFormatVersion = 19133) \
+    X(r1_21_11_rc2_deobf, .id = "1.21.11-rc2-deobf", .displayName = "1.21.11 Release Candidate 2 Unobfuscated", .dataVersion = 4669, .saveFormatVersion = 19133) \
+    X(r1_21_11_rc2, .id = "1.21.11-rc2", .displayName = "1.21.11 Release Candidate 2", .dataVersion = 4669, .saveFormatVersion = 19133) \
+    X(r1_21_11_rc3_deobf, .id = "1.21.11-rc3-deobf", .displayName = "1.21.11 Release Candidate 3 Unobfuscated", .dataVersion = 4670, .saveFormatVersion = 19133) \
+    X(r1_21_11_rc3, .id = "1.21.11-rc3", .displayName = "1.21.11 Release Candidate 3", .dataVersion = 4670, .saveFormatVersion = 19133) \
+    X(r1_21_11_deobf, .id = "1.21.11-deobf", .displayName = "1.21.11 Unobfuscated", .dataVersion = 4671, .saveFormatVersion = 19133) \
+    X(r1_21_11, .id = "1.21.11", .dataVersion = 4671, .saveFormatVersion = 19133) \
+    X(snap_26_1_snap1, .id = "26.1-snap1", .displayName = "26.1 Snapshot 1", .dataVersion = 4764, .saveFormatVersion = 19133) \
+    X(snap_26_1_snap2, .id = "26.1-snap2", .displayName = "26.1 Snapshot 2", .dataVersion = 4765, .saveFormatVersion = 19133) \
+    X(snap_26_1_snap3, .id = "26.1-snap3", .displayName = "26.1 Snapshot 3", .dataVersion = 4767, .saveFormatVersion = 19133) \
+    X(snap_26_1_snap4, .id = "26.1-snap4", .displayName = "26.1 Snapshot 4", .dataVersion = 4768, .saveFormatVersion = 19133) \
+    X(snap_26_1_snap5, .id = "26.1-snap5", .displayName = "26.1 Snapshot 5", .dataVersion = 4770, .saveFormatVersion = 19133) \
+    X(snap_26_1_snap6, .id = "26.1-snap6", .displayName = "26.1 Snapshot 6", .dataVersion = 4774, .saveFormatVersion = 19133) \
+    X(snap_26_1_snap7, .id = "26.1-snap7", .displayName = "26.1 Snapshot 7", .dataVersion = 4775, .saveFormatVersion = 19133) \
+    X(snap_26_1_snap8, .id = "26.1-snap8", .displayName = "26.1 Snapshot 8", .dataVersion = 4776, .saveFormatVersion = 19133) \
+    X(snap_26_1_snap9, .id = "26.1-snap9", .displayName = "26.1 Snapshot 9", .dataVersion = 4777, .saveFormatVersion = 19133) \
+    X(snap_26_1_snap10, .id = "26.1-snap10", .displayName = "26.1 Snapshot 10", .dataVersion = 4778, .saveFormatVersion = 19133) \
+    X(snap_26_1_snap11, .id = "26.1-snap11", .displayName = "26.1 Snapshot 11", .dataVersion = 4779, .saveFormatVersion = 19133) \
+    X(r26_1_pre1, .id = "26.1-pre1", .displayName = "26.1 Pre-Release 1", .dataVersion = 4780, .saveFormatVersion = 19133) \
+    X(r26_1_pre2, .id = "26.1-pre2", .displayName = "26.1 Pre-Release 2", .dataVersion = 4781, .saveFormatVersion = 19133) \
+    X(r26_1_pre3, .id = "26.1-pre3", .displayName = "26.1 Pre-Release 3", .dataVersion = 4782, .saveFormatVersion = 19133) \
+    X(r26_1_rc1, .id = "26.1-rc1", .displayName = "26.1 Release Candidate 1", .dataVersion = 4783, .saveFormatVersion = 19133) \
+    X(r26_1_rc2, .id = "26.1-rc2", .displayName = "26.1 Release Candidate 2", .dataVersion = 4784, .saveFormatVersion = 19133) \
+    X(r26_1_rc3, .id = "26.1-rc3", .displayName = "26.1 Release Candidate 3", .dataVersion = 4785, .saveFormatVersion = 19133) \
+    X(r26_1, .id = "26.1", .dataVersion = 4786, .saveFormatVersion = 19133) \
+    X(r26_1_1_rc1, .id = "26.1.1-rc1", .displayName = "26.1.1 Release Candidate 1", .dataVersion = 4787, .saveFormatVersion = 19133) \
+    X(r26_1_1, .id = "26.1.1", .dataVersion = 4788, .saveFormatVersion = 19133) \
+    X(r26_1_2_rc1, .id = "26.1.2-rc1", .displayName = "26.1.2 Release Candidate 1", .dataVersion = 4789, .saveFormatVersion = 19133) \
+    X(r26_1_2, .id = "26.1.2", .dataVersion = 4790, .saveFormatVersion = 19133) \
+    X(r26_2_snapshot_1, .id = "26.2-snapshot-1", .dataVersion = 4883, .saveFormatVersion = 19133) \
+    X(snap_26_2_snap2, .id = "26.2-snap2", .displayName = "26.2 Snapshot 2", .dataVersion = 4884, .saveFormatVersion = 19133) \
+    X(snap_26_2_snap3, .id = "26.2-snap3", .displayName = "26.2 Snapshot 3", .dataVersion = 4886, .saveFormatVersion = 19133) \
+    X(snap_26_2_snap4, .id = "26.2-snap4", .displayName = "26.2 Snapshot 4", .dataVersion = 4887, .saveFormatVersion = 19133) \
+    X(snap_26_2_snap5, .id = "26.2-snap5", .displayName = "26.2 Snapshot 5", .dataVersion = 4889, .saveFormatVersion = 19133) \
+    X(snap_26_2_snap6, .id = "26.2-snap6", .displayName = "26.2 Snapshot 6", .dataVersion = 4890, .saveFormatVersion = 19133) \
+    X(snap_26_2_snap7, .id = "26.2-snap7", .displayName = "26.2 Snapshot 7", .dataVersion = 4891, .saveFormatVersion = 19133) \
+    X(snap_26_2_snap8, .id = "26.2-snap8", .displayName = "26.2 Snapshot 8", .dataVersion = 4893, .saveFormatVersion = 19133) \
+    X(r26_2_pre1, .id = "26.2-pre1", .displayName = "26.2 Pre-Release 1", .dataVersion = 4894, .saveFormatVersion = 19133) \
+    X(r26_2_pre2, .id = "26.2-pre2", .displayName = "26.2 Pre-Release 2", .dataVersion = 4895, .saveFormatVersion = 19133) \
+    X(r26_2_pre3, .id = "26.2-pre3", .displayName = "26.2 Pre-Release 3", .dataVersion = 4896, .saveFormatVersion = 19133) \
+    X(r26_2_pre4, .id = "26.2-pre4", .displayName = "26.2 Pre-Release 4", .dataVersion = 4897, .saveFormatVersion = 19133) \
+    X(r26_2_pre5, .id = "26.2-pre5", .displayName = "26.2 Pre-Release 5", .dataVersion = 4898, .saveFormatVersion = 19133) \
+    X(r26_2_pre6, .id = "26.2-pre6", .displayName = "26.2 Pre-Release 6", .dataVersion = 4900, .saveFormatVersion = 19133) \
+    X(r26_2_rc1, .id = "26.2-rc1", .displayName = "26.2 Release Candidate 1", .dataVersion = 4901, .saveFormatVersion = 19133) \
+    X(r26_2_rc2, .id = "26.2-rc2", .displayName = "26.2 Release Candidate 2", .dataVersion = 4902, .saveFormatVersion = 19133) \
+    X(r26_2, .id = "26.2", .dataVersion = 4903, .saveFormatVersion = 19133) \
+    X(snap_26_3_snap1, .id = "26.3-snap1", .displayName = "26.3 Snapshot 1", .dataVersion = 4998, .saveFormatVersion = 19133) \
+    X(snap_26_3_snap2, .id = "26.3-snap2", .displayName = "26.3 Snapshot 2", .dataVersion = 4999, .saveFormatVersion = 19133) \
+    X(snap_26_3_snap3, .id = "26.3-snap3", .displayName = "26.3 Snapshot 3", .dataVersion = 5001, .saveFormatVersion = 19133) \
+    X(snap_26_3_snap4, .id = "26.3-snap4", .displayName = "26.3 Snapshot 4", .dataVersion = 5003, .saveFormatVersion = 19133) \
+    X(snap_26_3_snap5, .id = "26.3-snap5", .displayName = "26.3 Snapshot 5", .dataVersion = 5004, .saveFormatVersion = 19133) \
+    X(snap_26_3_snap6, .id = "26.3-snap6", .displayName = "26.3 Snapshot 6", .dataVersion = 5005, .saveFormatVersion = 19133) \
+    X(snap_26_3_snap7, .id = "26.3-snap7", .displayName = "26.3 Snapshot 7", .dataVersion = 5009, .saveFormatVersion = 19133) \
+    X(snap_26_3_snap8, .id = "26.3-snap8", .displayName = "26.3 Snapshot 8", .dataVersion = 5010, .saveFormatVersion = 19133) \
+    X(snap_26_3_snap9, .id = "26.3-snap9", .displayName = "26.3 Snapshot 9", .dataVersion = 5011, .saveFormatVersion = 19133) \
+    X(snap_26_3_snap10, .id = "26.3-snap10", .displayName = "26.3 Snapshot 10", .dataVersion = 5015, .saveFormatVersion = 19133) \
+    X(r26_3_pre1, .id = "26.3-pre1", .displayName = "26.3 Pre-Release 1", .dataVersion = 5017, .saveFormatVersion = 19133) \
+    X(r26_3_pre2, .id = "26.3-pre2", .displayName = "26.3 Pre-Release 2", .dataVersion = 5018, .saveFormatVersion = 19133) \
+    X(r26_3_pre3, .id = "26.3-pre3", .displayName = "26.3 Pre-Release 3", .dataVersion = 5019, .saveFormatVersion = 19133) \
+    X(r26_3_rc1, .id = "26.3-rc1", .displayName = "26.3 Release Candidate 1", .dataVersion = 5020, .saveFormatVersion = 19133) \
+    X(r26_3_rc2, .id = "26.3-rc2", .displayName = "26.3 Release Candidate 2", .dataVersion = 5021, .saveFormatVersion = 19133) \
+    X(r26_3_rc3, .id = "26.3-rc3", .displayName = "26.3 Release Candidate 3", .dataVersion = 5022, .saveFormatVersion = 19133) \
+    X(r26_3, .id = "26.3", .dataVersion = 5023, .saveFormatVersion = 19133) \
+    X(snap_26_4_snap1, .id = "26.4-snap1", .displayName = "26.4 Snapshot 1", .dataVersion = 5119, .saveFormatVersion = 19133) \
+    X(snap_26_4_snap2, .id = "26.4-snap2", .displayName = "26.4 Snapshot 2", .dataVersion = 5120, .saveFormatVersion = 19133) \
+    X(snap_26_4_snap3, .id = "26.4-snap3", .displayName = "26.4 Snapshot 3", .dataVersion = 5122, .saveFormatVersion = 19133) \
+    X(snap_26_4_snap4, .id = "26.4-snap4", .displayName = "26.4 Snapshot 4", .dataVersion = 5124, .saveFormatVersion = 19133) \
+    X(snap_26_4_snap5, .id = "26.4-snap5", .displayName = "26.4 Snapshot 5", .dataVersion = 5125, .saveFormatVersion = 19133) \
+    X(snap_26_4_snap6, .id = "26.4-snap6", .displayName = "26.4 Snapshot 6", .dataVersion = 5126, .saveFormatVersion = 19133) \
+    X(snap_26_4_snap7, .id = "26.4-snap7", .displayName = "26.4 Snapshot 7", .dataVersion = 5127, .saveFormatVersion = 19133) \
+    X(snap_26_4_snap8, .id = "26.4-snap8", .displayName = "26.4 Snapshot 8", .dataVersion = 5128, .saveFormatVersion = 19133) \
+    X(snap_26_4_snap9, .id = "26.4-snap9", .displayName = "26.4 Snapshot 9", .dataVersion = 5129, .saveFormatVersion = 19133) \
+    X(snap_26_4_snap10, .id = "26.4-snap10", .displayName = "26.4 Snapshot 10", .dataVersion = 5130, .saveFormatVersion = 19133) \
+    X(r26_4_pre1, .id = "26.4-pre1", .displayName = "26.4 Pre-Release 1", .dataVersion = 5131, .saveFormatVersion = 19133) \
+    X(r26_4_pre2, .id = "26.4-pre2", .displayName = "26.4 Pre-Release 2", .dataVersion = 5132, .saveFormatVersion = 19133) \
+    X(r26_4_pre3, .id = "26.4-pre3", .displayName = "26.4 Pre-Release 3", .dataVersion = 5133, .saveFormatVersion = 19133) \
+    X(r26_4_rc1, .id = "26.4-rc1", .displayName = "26.4 Release Candidate 1", .dataVersion = 5134, .saveFormatVersion = 19133) \
+    X(r26_4_rc2, .id = "26.4-rc2", .displayName = "26.4 Release Candidate 2", .dataVersion = 5135, .saveFormatVersion = 19133) \
+    X(r26_4, .id = "26.4", .dataVersion = 5136, .saveFormatVersion = 19133) \
+    X(r26_4_1_rc1, .id = "26.4.1-rc1", .displayName = "26.4.1 Release Candidate 1", .dataVersion = 5137, .saveFormatVersion = 19133) \
+    X(r26_4_1_rc2, .id = "26.4.1-rc2", .displayName = "26.4.1 Release Candidate 2", .dataVersion = 5138, .saveFormatVersion = 19133) \
+    X(r26_4_1_rc3, .id = "26.4.1-rc3", .displayName = "26.4.1 Release Candidate 3", .dataVersion = 5139, .saveFormatVersion = 19133) \
+    X(r26_4_1_rc4, .id = "26.4.1-rc4", .displayName = "26.4.1 Release Candidate 4", .dataVersion = 5140, .saveFormatVersion = 19133) \
+    X(r26_4_1, .id = "26.4.1", .dataVersion = 5141, .saveFormatVersion = 19133)
 
 #define LODESTONE_STAGE_GAMMA(X) \
-    X(r26_1, .name = "26.1", .dataVersion = 4786, .saveFormatVersion = 19133)
+    X(r26_1, .id = "26.1", .dataVersion = 4786, .saveFormatVersion = 19133)
 
 #endif // LODESTONE_VERSION_VERSIONS_H

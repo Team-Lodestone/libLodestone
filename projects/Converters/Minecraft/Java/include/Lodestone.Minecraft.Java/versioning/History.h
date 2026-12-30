@@ -141,7 +141,7 @@ template<>
 struct std::formatter<lodestone::minecraft::java::Version, char> : std::formatter<std::string_view> {
     template <typename FormatContext>
     auto format(const lodestone::minecraft::java::Version& r, FormatContext& ctx) const {
-        return std::formatter<std::string_view>::format(r.name, ctx);
+        return std::formatter<std::string_view>::format(r.id, ctx);
     }
 };
 
@@ -149,7 +149,7 @@ template<>
 struct fmt::formatter<lodestone::minecraft::java::Version, char> : formatter<std::string_view> {
     template <typename FormatContext>
     auto format(const lodestone::minecraft::java::Version& r, FormatContext& ctx) const {
-        return formatter<std::string_view>::format(r.name, ctx);
+        return formatter<std::string_view>::format(r.id, ctx);
     }
 };
 

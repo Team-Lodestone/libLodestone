@@ -2,7 +2,7 @@
 * 
 * @file Stage.Definitions.g.inl
 * @generator StageCodegen.cs
-* @date 12/28/2026
+* @date 12/29/2026
 */
 
 #ifndef LODESTONE_VERSION_STAGES_H
