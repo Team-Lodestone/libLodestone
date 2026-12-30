@@ -141,12 +141,12 @@ namespace lodestone::minecraft::java::mcregion::player {
     lodestone::common::safety::Result<std::unique_ptr<level::entity::Player>>
     McRegionPlayerIO::read(const CommonPlayerReadOptions<Version> &options) const {
         nbt::io::stream_reader streamReader(options.input, endian::big);
-        auto root = streamReader.read_compound();
+        auto [key, tag] = streamReader.read_compound();
 
         const McRegionNbtPlayerIO *io = this->getByRelation<&identifiers::NBT_PLAYER_IO>();
         return io->read(CommonNbtFilesystemReadOptions<Version> {
             CommonNbtReadOptions {common::conversion::io::options::NbtReaderOptions {
-                    *root.second
+                    *tag
                 },
                 conversion::io::options::versioned::VersionedOptions {
                     options.version
@@ -156,8 +156,6 @@ namespace lodestone::minecraft::java::mcregion::player {
                 options.path
             }
         });
-
-        return {};//TODO error handling
     }
 
     lodestone::common::safety::Status<> McRegionPlayerIO::write(lodestone::level::entity::Player *p,

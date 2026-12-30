@@ -88,7 +88,7 @@ namespace lodestone::minecraft::java::indev {
             nbt::tag_byte_array>().get();
 
         const auto io =
-            LodestoneJava::getInstance()->m_blockIo.getIo(options.version);
+            LodestoneJava::getInstance()->getBlockPipeline().createScoped(options.version);
 
         for (int y = 0; y < height; y++) {
             for (int z = 0; z < length; z++) {
@@ -106,7 +106,7 @@ namespace lodestone::minecraft::java::indev {
                     const int8_t lighting = data[idx] & 0xF0;
 
                     level::block::instance::BlockInstance b =
-                        io->convertBlockToInternal(
+                        io->convertTo(
                             lodestone::minecraft::java::block::data::
                             NumericBlockData(
                                 bb,
@@ -206,7 +206,7 @@ namespace lodestone::minecraft::java::indev {
         auto metadata = std::vector<int8_t>(height * width * length);
 
         const auto bio =
-            LodestoneJava::getInstance()->m_blockIo.getIo(options.version);
+            LodestoneJava::getInstance()->getBlockPipeline().createScoped(options.version);
 
         for (int y = 0; y < height; y++) {
             for (int z = 0; z < length; z++) {
@@ -219,7 +219,7 @@ namespace lodestone::minecraft::java::indev {
                         uint8_t blockId = 0;
                         uint8_t data = 0;
 
-                        if (const auto b = bio->convertBlockFromInternal(&bb)) {
+                        if (const auto b = bio->convertFrom(bb)) {
                             if (const auto *bl = b->as<lodestone::minecraft::java::block::data::NumericBlockData>()) {
                                 blockId = bl->getId();
                                 data = bl->getData();

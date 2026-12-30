@@ -41,7 +41,7 @@ namespace lodestone::minecraft::java::infdev::chunk {
 
         const std::vector<uint8_t> heightMap = bis.readOfSizeVec(InfdevChunk::CHUNK_HEIGHTMAP_SIZE);
 
-        const std::unique_ptr<lodestone::conversion::block::version::BlockIO> io = LodestoneJava::getInstance()->m_blockIo.getIo(options.version);
+        const auto io = LodestoneJava::getInstance()->getBlockPipeline().createScoped(options.version);
 
         for (int cx = 0; cx < InfdevChunk::CHUNK_WIDTH; cx++) {
             for (int cz = 0; cz < InfdevChunk::CHUNK_DEPTH; cz++) {
@@ -59,7 +59,7 @@ namespace lodestone::minecraft::java::infdev::chunk {
                     const uint8_t d = GET_NIBBLE(data, idx);
 
                     level::block::instance::BlockInstance b =
-                        io->convertBlockToInternal(
+                        io->convertTo(
                             lodestone::minecraft::java::block::data::
                             NumericBlockData(
                                 bb,
@@ -91,7 +91,7 @@ namespace lodestone::minecraft::java::infdev::chunk {
         bio::stream::BinaryOutputStream bos(options.output);
 
         const auto
-            bio = LodestoneJava::getInstance()->m_blockIo.getIo(options.version);
+            bio = LodestoneJava::getInstance()->getBlockPipeline().createScoped(options.version);
 
         const level::coords::ChunkCoordinates coords = c->getCoords().value();
         bos.writeBE<int32_t>(coords.getX());
@@ -127,7 +127,7 @@ namespace lodestone::minecraft::java::infdev::chunk {
                         uint8_t id = 0;
                         uint8_t dat = 0;
 
-                        if (const auto bb = bio->convertBlockFromInternal(&b)) {
+                        if (const auto bb = bio->convertFrom(b)) {
                             if (const auto *bl = bb->as<lodestone::minecraft::java::block::data::NumericBlockData>()) {
                                 id = bl->getId();
                                 dat = bl->getData();

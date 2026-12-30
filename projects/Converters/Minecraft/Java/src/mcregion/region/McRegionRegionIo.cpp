@@ -124,7 +124,7 @@ namespace lodestone::minecraft::java::mcregion::region {
                 // create z stream
                 zlib::ozlibstream zs(bos.getStream());
                 const auto res = chunkIo->write(ch, chunk::McRegionChunkIO::WriteOptions{
-                    common::conversion::io::options::ChunkOptions {cx, cz},
+                    common::conversion::io::options::ChunkOptions { { cx, cz } },
                     zs,
                     options.version
                 }); // write w/ zlib

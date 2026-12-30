@@ -10,11 +10,9 @@
 
 #include <Lodestone.Common/Defines.h>
 
-#include <Lodestone.Conversion/block/VersionedBlockIO.h>
-
 #include <Lodestone.Core/LodestoneExtension.h>
-#include <Lodestone.Common/util/Semver.h>
 
+#include <Lodestone.Conversion/pipeline/block/BlockConversionPipeline.h>
 
 namespace lodestone::minecraft::java {
     inline constexpr lodestone::common::registry::Identifier IDENTIFIER = {"lodestone", "minecraft/java"};
@@ -26,11 +24,15 @@ namespace lodestone::minecraft::java {
         LODESTONE_MINECRAFT_JAVA_GIT_HASH
     };
 
-    class LODESTONE_API LodestoneJava : public core::LodestoneExtension, public lodestone::common::registry::Identifiable<&IDENTIFIER> {
-      private:
+    using JavaBlockConversionPipeline = conversion::pipeline::block::BlockConversionPipeline<Version>;
+
+    class LODESTONE_API LodestoneJava : public core::LodestoneExtension,
+                                        public lodestone::common::registry::Identifiable<&IDENTIFIER> {
         LodestoneJava();
 
-      public:
+        JavaBlockConversionPipeline m_blockPipeline;
+
+    public:
         static LodestoneJava *getInstance();
 
         void initialize() override;
@@ -38,15 +40,17 @@ namespace lodestone::minecraft::java {
         void initBlocks();
         void initItems();
 
+        JavaBlockConversionPipeline& getBlockPipeline() {
+            return m_blockPipeline;
+        }
+
         lodestone::common::registry::Identifier getIdentifier() const override;
 
-        lodestone::conversion::block::version::VersionedBlockIO m_blockIo;
         semver::version<> getVersion() const override;
     };
-
 #ifdef LODESTONE_BUILD_SHARED_LIBS
     extern "C" {
-        core::LodestoneExtension *lodestoneInit();
+    core::LodestoneExtension *lodestoneInit();
     }
 #endif
 } // namespace lodestone::minecraft::java

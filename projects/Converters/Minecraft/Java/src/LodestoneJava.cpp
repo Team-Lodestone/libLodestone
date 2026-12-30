@@ -10,9 +10,6 @@
 
 #include <Lodestone.Minecraft.Common/LodestoneMinecraftCommon.h>
 
-#include <Lodestone.Minecraft.Common/block/Blocks.h>
-
-#include "Lodestone.Minecraft.Java/Version.h"
 #include "Lodestone.Minecraft.Java/conversion/alpha/AlphaPlayerIo.h"
 #include "Lodestone.Minecraft.Java/conversion/alpha/AlphaWorldIo.h"
 #include "Lodestone.Minecraft.Java/conversion/anvil/jungle/JungleAnvilChunkIo.h"
@@ -26,9 +23,10 @@
 #include "Lodestone.Minecraft.Java/conversion/mcregion/McRegionRegionIo.h"
 #include "Lodestone.Minecraft.Java/conversion/mcregion/McRegionWorldIo.h"
 
+
 #include <Lodestone.Conversion/registry/Registries.h>
-#include <Lodestone.Minecraft.Common/conversion/registry/Registries.h>
 #include <Lodestone.Minecraft.Common/conversion/io/ObjectIOs.h>
+#include <Lodestone.Minecraft.Common/conversion/registry/Registries.h>
 
 #include "Lodestone.Minecraft.Java/conversion/infdev/InfdevWorldIo.h"
 #include "Lodestone.Minecraft.Java/io/JavaIODelegate.h"
@@ -51,8 +49,6 @@ namespace lodestone::minecraft::java {
         core::Lodestone* lodestone = core::Lodestone::getInstance();
         core::version::VersionRegistry* versionRegistry = &lodestone->getVersionRegistry();
         versionRegistry->registerEdition("java", AllVersions);
-
-        this->m_blockIo = lodestone::conversion::block::version::VersionedBlockIO();
     }
 
     LodestoneJava *LodestoneJava::getInstance() {
@@ -106,13 +102,13 @@ namespace lodestone::minecraft::java {
     void LodestoneJava::initBlocks() {
         common::LodestoneMinecraftCommon::initBlocks();
 
-        registrar::PreClassicBlockRuleRegistrar::doRegisterAll(m_blockIo);
-        registrar::ClassicBlockRuleRegistrar::doRegisterAll(m_blockIo);
-        registrar::IndevBlockRuleRegistrar::doRegisterAll(m_blockIo);
-        registrar::InfdevBlockRuleRegistrar::doRegisterAll(m_blockIo);
-        registrar::AlphaBlockRuleRegistrar::doRegisterAll(m_blockIo);
-        registrar::BetaBlockRuleRegistrar::doRegisterAll(m_blockIo);
-        registrar::ReleaseBlockRuleRegistrar::doRegisterAll(m_blockIo);
+        registrar::PreClassicBlockRuleRegistrar::doRegisterAll(m_blockPipeline);
+        registrar::ClassicBlockRuleRegistrar::doRegisterAll(m_blockPipeline);
+        registrar::IndevBlockRuleRegistrar::doRegisterAll(m_blockPipeline);
+        registrar::InfdevBlockRuleRegistrar::doRegisterAll(m_blockPipeline);
+        registrar::AlphaBlockRuleRegistrar::doRegisterAll(m_blockPipeline);
+        registrar::BetaBlockRuleRegistrar::doRegisterAll(m_blockPipeline);
+        registrar::ReleaseBlockRuleRegistrar::doRegisterAll(m_blockPipeline);
     }
 
     void LodestoneJava::initItems() { common::LodestoneMinecraftCommon::initItems(); }

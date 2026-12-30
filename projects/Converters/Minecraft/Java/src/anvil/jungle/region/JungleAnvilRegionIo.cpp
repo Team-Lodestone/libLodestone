@@ -27,7 +27,7 @@ namespace lodestone::minecraft::java::anvil::jungle::region {
         auto chunkIo = this->getByRelation<&lodestone::conversion::identifiers::CHUNK_IO>();
 
         std::unique_ptr<common::region::Region> region =
-                std::make_unique<JungleAnvilRegion>(options.coords);
+            std::make_unique<JungleAnvilRegion>(options.coords);
 
         std::vector<common::region::RegionChunkIndice> locations;
         locations.reserve(CHUNK_COUNT);
@@ -51,12 +51,12 @@ namespace lodestone::minecraft::java::anvil::jungle::region {
                 locations.push_back({offset, sz, timestamp});
         }
 
-        for (const auto loc: locations) {
+        for (const auto loc : locations) {
             bis.seek(loc.offset * SECTOR_SIZE);
 
             uint32_t len = bis.readBE<uint32_t>();
             auto compression =
-                    static_cast<common::region::RegionCompression>(bis.readByte());
+                static_cast<common::region::RegionCompression>(bis.readByte());
 
             if (compression == 0)
                 continue;
@@ -138,7 +138,7 @@ namespace lodestone::minecraft::java::anvil::jungle::region {
                                         conversion::io::options::fs::file::FileWriterOptions {
                                             zs
                                         },
-                                        conversion::io::options::versioned::VersionedOptions {
+                                        conversion::io::options::versioned::VersionedOptions<Version> {
                                             options.version
                                         }
                                     }
@@ -167,7 +167,7 @@ namespace lodestone::minecraft::java::anvil::jungle::region {
                 bos.seek(idx);
 
                 bos.writeInt24(s / 4096, bio::util::ByteOrder::BIG); // offset
-                bos.writeByte(sc); // size
+                bos.writeByte(sc);                                   // size
 
                 // write timestamp
                 bos.seek(idx + SECTOR_SIZE);

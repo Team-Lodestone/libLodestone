@@ -25,7 +25,7 @@ namespace lodestone::minecraft::java::anvil::jungle::chunk {
                                                lastUpdate);
 
         const auto
-            io = LodestoneJava::getInstance()->m_blockIo.getIo(options.version);
+            io = LodestoneJava::getInstance()->getBlockPipeline().createScoped(options.version);
 
         for (auto &s : sections) {
             nbt::tag_compound section = s.as<nbt::tag_compound>();
@@ -109,7 +109,7 @@ namespace lodestone::minecraft::java::anvil::jungle::chunk {
         nbt::tag_compound root, level;
 
         const auto
-            bio = LodestoneJava::getInstance()->m_blockIo.getIo(options.version);
+            bio = LodestoneJava::getInstance()->getBlockPipeline().createScoped(options.version);
 
         constexpr int sectionSize3D = JungleAnvilChunkIO::CHUNK_WIDTH * JungleAnvilChunkIO::SECTION_HEIGHT * JungleAnvilChunkIO::CHUNK_DEPTH;
         constexpr int sectionSize2D = JungleAnvilChunkIO::CHUNK_WIDTH * JungleAnvilChunkIO::CHUNK_DEPTH;
@@ -158,9 +158,9 @@ namespace lodestone::minecraft::java::anvil::jungle::chunk {
                                 level::block::BlockRegistry::s_defaultBlock) {
 #                           endif
                                 uint8_t id = 0;
-                                uint8_t dat = 0;
+                                uint16_t dat = 0;
 
-                                if (const auto bb = bio->convertBlockFromInternal(&b)) {
+                                if (const auto bb = bio->convertFrom(b)) {
                                     if (const auto *bl = bb->as<lodestone::minecraft::java::block::data::ExtendedNumericBlockData>()) {
                                         id = bl->getId();
                                         dat = bl->getData();

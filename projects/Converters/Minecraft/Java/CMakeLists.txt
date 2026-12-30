@@ -14,8 +14,7 @@ file(GLOB_RECURSE STAGE_CODEGEN_INPUTS CONFIGURE_DEPENDS
 )
 
 set(STAGE_CODEGEN_OUTPUTS
-        "${CMAKE_CURRENT_SOURCE_DIR}/include/Lodestone.Minecraft.Java/versioning/Version.Definitions.g.inl"
-        "${CMAKE_CURRENT_SOURCE_DIR}/include/Lodestone.Minecraft.Java/versioning/Stage.Definitions.g.inl"
+        "${CMAKE_CURRENT_SOURCE_DIR}/include/Lodestone.Minecraft.Java/versioning/History.g.h"
 )
 
 add_custom_command(
@@ -127,6 +126,9 @@ set(FILES
         include/Lodestone.Minecraft.Java/block/data/ExtendedNumericBlockData.h
 
         ${STAGE_CODEGEN_OUTPUTS}
+        include/Lodestone.Minecraft.Java/versioning/History.h
+        include/Lodestone.Minecraft.Java/versioning/Version.h
+        include/Lodestone.Minecraft.Java/versioning/Stage.h
 )
 
 if (NOT TARGET JavaObjectStreams)

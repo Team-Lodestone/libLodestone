@@ -35,7 +35,7 @@ namespace lodestone::minecraft::java::mcregion::chunk {
 
         std::unique_ptr<McRegionChunk> c = std::make_unique<McRegionChunk>(level::types::Vec2i(x, z), lastUpdate);
 
-        const std::unique_ptr<lodestone::conversion::block::version::BlockIO> io = LodestoneJava::getInstance()->m_blockIo.getIo(options.version);
+        const auto io = LodestoneJava::getInstance()->getBlockPipeline().createScoped(options.version);
 
         for (int cx = 0; cx < McRegionChunkIO::CHUNK_WIDTH; cx++) {
             for (int cz = 0; cz < McRegionChunkIO::CHUNK_DEPTH; cz++) {
@@ -51,7 +51,7 @@ namespace lodestone::minecraft::java::mcregion::chunk {
 
                     const uint8_t d = GET_NIBBLE(data, idx);
 
-                    level::block::instance::BlockInstance b = io->convertBlockToInternal(lodestone::minecraft::java::block::data::NumericBlockData(bb,
+                    level::block::instance::BlockInstance b = io->convertTo(lodestone::minecraft::java::block::data::NumericBlockData(bb,
                                                                                                                                  0)); // TODO metadata (maybe MetadataIO or
                                                                                                                                       // BlockPropertyIO?)
 
@@ -75,7 +75,7 @@ namespace lodestone::minecraft::java::mcregion::chunk {
         nbt::tag_compound root{};
         nbt::tag_compound level{};
 
-        const auto bio = LodestoneJava::getInstance()->m_blockIo.getIo(options.version);
+        const auto bio = LodestoneJava::getInstance()->getBlockPipeline().createScoped(options.version);
 
         // todo make sure to not write EmptyChunk
         level["xPos"] = static_cast<int32_t>(options.coords.x);
@@ -99,7 +99,8 @@ namespace lodestone::minecraft::java::mcregion::chunk {
         int8_t *blockLightData = blockLight.data();
         int8_t *heightMapData = heightMap.data();
 
-        map_t<const level::block::Block *, lodestone::minecraft::java::block::data::NumericBlockData> cache;//block cache WIP
+        map_t<const level::block::Block *, lodestone::minecraft::java::block::data::NumericBlockData> cache;//block cache
+        //TODO we can actually probably have parts of the pipeline intentionally opt out of caching (such as for tiles that need to process position data)
 
         const auto *emptySection = level::chunk::section::ImmutableSection::getInstance();
         const auto *emptyChunk = level::chunk::ImmutableChunk::getInstance();
@@ -134,7 +135,7 @@ namespace lodestone::minecraft::java::mcregion::chunk {
                                         id = it->second.getId();
                                         dat = it->second.getData();
                                     } else {
-                                        if (const auto bb = bio->convertBlockFromInternal(&b)) {
+                                        if (const auto bb = bio->convertFrom(b)) {
                                             if (const auto *bl = bb->as<lodestone::minecraft::java::block::data::NumericBlockData>()) {
                                                 id = bl->getId();
                                                 dat = bl->getData();
@@ -142,7 +143,7 @@ namespace lodestone::minecraft::java::mcregion::chunk {
                                         }
                                         cache.emplace(blk, lodestone::minecraft::java::block::data::NumericBlockData(id, dat));
                                     }
-                                } else if (const auto bb = bio->convertBlockFromInternal(&b)) {
+                                } else if (const auto bb = bio->convertFrom(b)) {
                                     if (const auto *bl = bb->as<lodestone::minecraft::java::block::data::NumericBlockData>()) {
                                         id = bl->getId();
                                         dat = bl->getData();

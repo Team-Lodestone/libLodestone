@@ -28,7 +28,7 @@ namespace lodestone::minecraft::java::classic::minev1 {
                     }
                 });
 
-        const std::unique_ptr<lodestone::conversion::block::version::BlockIO> io = LodestoneJava::getInstance()->m_blockIo.getIo(options.version);
+        const auto io = LodestoneJava::getInstance()->getBlockPipeline().createScoped(options.version);
 
         for (int y = 0; y < HEIGHT; y++) {
             for (int z = 0; z < DEPTH; z++) {
@@ -40,7 +40,7 @@ namespace lodestone::minecraft::java::classic::minev1 {
                         continue; // this skips us having to convert the block
 #endif
 
-                    level::block::instance::BlockInstance b = io->convertBlockToInternal(lodestone::minecraft::java::block::data::ClassicBlockData(bb));
+                    level::block::instance::BlockInstance b = io->convertTo(lodestone::minecraft::java::block::data::ClassicBlockData(bb));
 
                     if (b.getBlock() !=
                         level::block::BlockRegistry::s_defaultBlock)
@@ -57,7 +57,7 @@ namespace lodestone::minecraft::java::classic::minev1 {
                                                            options) const {
         bio::stream::BinaryOutputStream bos(options.output);
 
-        const std::unique_ptr<lodestone::conversion::block::version::BlockIO> io = LodestoneJava::getInstance()->m_blockIo.getIo(options.version);
+        const auto io = LodestoneJava::getInstance()->getBlockPipeline().createScoped(options.version);
 
         for (int y = 0; y < HEIGHT; y++) {
             for (int z = 0; z < DEPTH; z++) {
@@ -67,7 +67,7 @@ namespace lodestone::minecraft::java::classic::minev1 {
 
                     uint8_t v = 0;
                     if (b.getBlock() != level::block::BlockRegistry::s_defaultBlock) {
-                        conversion::block::data::AbstractBlockData *bd = io->convertBlockFromInternal(&b);
+                        const std::unique_ptr<conversion::block::data::AbstractBlockData> bd = io->convertFrom(b);
                         v = bd->as<lodestone::minecraft::java::block::data::ClassicBlockData>()->getId();
                     }
 

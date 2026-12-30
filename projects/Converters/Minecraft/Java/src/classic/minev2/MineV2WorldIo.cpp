@@ -16,7 +16,7 @@
 namespace lodestone::minecraft::java::classic::minev2 {
     lodestone::common::safety::Result<std::unique_ptr<level::world::World>> MineV2WorldIo::read(const ReadOptions &options) const {
         if (options.version.stage != &stages::classic)
-            return lodestone::common::safety::fail<std::runtime_error>(std::format("Expected a version inside the '{}' stage, got version '{}' found inside stage '{}'", stages::classic.name, options.version.name, options.version.stage->name));
+            return lodestone::common::safety::fail<std::runtime_error>(std::format("Expected a version inside the '{}' stage, got version '{}' found inside stage '{}'", stages::classic.name, options.version.id, options.version.stage->name));
 
 
         bio::stream::BinaryInputStream bis(options.input);

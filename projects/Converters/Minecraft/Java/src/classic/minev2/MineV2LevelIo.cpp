@@ -47,7 +47,7 @@ namespace lodestone::minecraft::java::classic::minev2 {
             }
         }
 
-        const auto pipeline = LodestoneJava::getInstance()->m_blockIo.getIo(options.version);
+        const auto pipeline = LodestoneJava::getInstance()->getBlockPipeline().createScoped(options.version);
 
         const std::vector<uint8_t> blocks = bis.readOfSizeVec(total);
         std::vector<int16_t> heightmap(totalSlice, 0);
@@ -70,7 +70,7 @@ namespace lodestone::minecraft::java::classic::minev2 {
 #endif
 
                     level::block::instance::BlockInstance b =
-                        pipeline->convertBlockToInternal(block::data::ClassicBlockData(bb));
+                        pipeline->convertTo(java::block::data::ClassicBlockData(bb));
 
                     if (b.getBlock() != level::block::BlockRegistry::s_defaultBlock) {
                         rc[x >> 4]->setBlockRaw(std::move(b), x & 15, y, lz);
@@ -102,7 +102,7 @@ namespace lodestone::minecraft::java::classic::minev2 {
         const WriteOptions &options
     ) const {
         bio::stream::BinaryOutputStream bos(options.output);
-        const auto pipeline = LodestoneJava::getInstance()->m_blockIo.getIo(options.version);
+        const auto pipeline = LodestoneJava::getInstance()->getBlockPipeline().createScoped(options.version);
 
         auto [min, max] = l->getBlockBounds();
 
@@ -143,8 +143,8 @@ namespace lodestone::minecraft::java::classic::minev2 {
 
                     uint8_t v = 0;
                     if (b.getBlock() != level::block::BlockRegistry::s_defaultBlock) {
-                        if (const auto data = pipeline->convertBlockFromInternal(&b)) {
-                            v = data->as<block::data::ClassicBlockData>()->getId();
+                        if (const auto data = pipeline->convertFrom(b)) {
+                            v = data->as<java::block::data::ClassicBlockData>()->getId();
                         }
                     }
 
