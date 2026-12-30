@@ -357,7 +357,7 @@
     "1.20-pre6": { "display_name": "1.20 Pre-release 6", "type": "pre_release", "data_version": 3460, "save_format_version": 19133 },
     "1.20-pre7": { "display_name": "1.20 Pre-release 7", "type": "pre_release", "data_version": 3461, "save_format_version": 19133 },
     "1.20-rc1": { "display_name": "1.20 Release Candidate 1", "type": "release_candidate", "data_version": 3462, "save_format_version": 19133 },
-    "1.2": { "type": "release", "data_version": 3463, "save_format_version": 19133 },
+    "1.20": { "type": "release", "data_version": 3463, "save_format_version": 19133 },
     "1.20.1-rc1": { "display_name": "1.20.1 Release Candidate 1", "type": "release_candidate", "data_version": 3464, "save_format_version": 19133 },
     "1.20.1": { "type": "release", "data_version": 3465, "save_format_version": 19133 },
     "23w31a": { "type": "snapshot", "data_version": 3567, "save_format_version": 19133 },

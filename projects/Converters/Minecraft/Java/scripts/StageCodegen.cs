@@ -29,7 +29,8 @@ public enum VersionType
 }
 
 public readonly record struct Version(
-    [property: JsonPropertyName("display_name")] string? DisplayName = null,
+    [property: JsonPropertyName("display_name")]
+    string? DisplayName = null,
     [property: JsonPropertyName("type")] VersionType Type = VersionType.Release,
     [property: JsonPropertyName("data_version")]
     int? DataVersion = null,
@@ -38,23 +39,7 @@ public readonly record struct Version(
     [property: JsonPropertyName("data_pack_version")]
     float? DataPackVersion = null,
     [property: JsonPropertyName("aliases")]
-    List<string>? Aliases = null)
-{
-    public string AsStructFields(string name)//todo this can be done better
-    {
-        List<string> fields = [];
-        List<string>? aliases = Aliases?.Where(a => !string.IsNullOrWhiteSpace(a)).Select(a => $"\"{a}\"").ToList();
-        
-        fields.Add($".id = \"{name}\"");
-        if (!string.IsNullOrWhiteSpace(DisplayName)) fields.Add($".displayName = \"{DisplayName}\"");
-        if (DataVersion.HasValue) fields.Add($".dataVersion = {DataVersion.Value}");
-        if (SaveFormatVersion.HasValue) fields.Add($".saveFormatVersion = {SaveFormatVersion.Value}");
-        if (DataPackVersion.HasValue) fields.Add($".dataPackVersion = {DataPackVersion.Value}");
-        if (aliases is { Count: > 0 }) fields.Add($".aliases = {{ {string.Join(", ", aliases)} }}");
-
-        return string.Join(", ", fields);
-    }
-}
+    List<string>? Aliases = null);
 
 public readonly record struct Stage(
     [property: JsonPropertyName("name")] string Name,
@@ -72,6 +57,7 @@ internal static partial class Program
         IndentSize = 2,
         WriteIndented = true
     };
+
     private static readonly string[] MetaExtensions = [".json", ".jsonc"];
 
     [GeneratedRegex(@"^\d+[-_]")]
@@ -87,22 +73,30 @@ internal static partial class Program
 
         //shitty rules cuz im half asleep and want to go to sleep now
         SymbolFormatter.Instance.Register(VersionType.Snapshot, (s, _, _) => $"snap{s}");
-        SymbolFormatter.Instance.Register(VersionType.Release, (s, _, _) => $"r{s.TrimStart('_')}", (_, stage) => stage.Key is "release" or "flattened" or "gamma");
-        SymbolFormatter.Instance.Register(VersionType.PreRelease, (s, _, _) => $"r{s.TrimStart('_')}", (_, stage) => stage.Key is "release" or "flattened" or "gamma");
-        SymbolFormatter.Instance.Register(VersionType.ReleaseCandidate, (s, _, _) => $"r{s.TrimStart('_')}", (_, stage) => stage.Key is "release" or "flattened" or "gamma");
-        SymbolFormatter.Instance.Register(VersionType.Experimental, (s, _, _) => $"r{s.TrimStart('_')}", (_, stage) => stage.Key is "release" or "flattened" or "gamma");
+        SymbolFormatter.Instance.Register(VersionType.Release, (s, _, _) => $"r{s.TrimStart('_')}",
+                                          (_, stage) => stage.Key is "release" or "flattened" or "gamma");
+        SymbolFormatter.Instance.Register(VersionType.PreRelease, (s, _, _) => $"r{s.TrimStart('_')}",
+                                          (_, stage) => stage.Key is "release" or "flattened" or "gamma");
+        SymbolFormatter.Instance.Register(VersionType.ReleaseCandidate, (s, _, _) => $"r{s.TrimStart('_')}",
+                                          (_, stage) => stage.Key is "release" or "flattened" or "gamma");
+        SymbolFormatter.Instance.Register(VersionType.Experimental, (s, _, _) => $"r{s.TrimStart('_')}",
+                                          (_, stage) => stage.Key is "release" or "flattened" or "gamma");
         SymbolFormatter.Instance.Register(VersionType.Release,
-          (s, _, _) => s.StartsWith("in_", StringComparison.Ordinal) ? s.Remove(2, 1) : s,
-          (_, stage) => stage.Key.Equals("indev", StringComparison.OrdinalIgnoreCase)
-        );
+                                          (s, _, _) =>
+                                              s.StartsWith("in_", StringComparison.Ordinal) ? s.Remove(2, 1) : s,
+                                          (_, stage) => stage.Key.Equals("indev", StringComparison.OrdinalIgnoreCase)
+                                         );
         SymbolFormatter.Instance.Register(VersionType.Release,
-          (s, _, _) => s.StartsWith("inf_", StringComparison.Ordinal) ? s.Remove(3, 1) : s,
-          (_, stage) => stage.Key.Equals("infdev", StringComparison.OrdinalIgnoreCase)
-        );
+                                          (s, _, _) =>
+                                              s.StartsWith("inf_", StringComparison.Ordinal) ? s.Remove(3, 1) : s,
+                                          (_, stage) => stage.Key.Equals("infdev", StringComparison.OrdinalIgnoreCase)
+                                         );
         SymbolFormatter.Instance.Register(VersionType.Release,
-          (s, _, _) => s.StartsWith("rd_", StringComparison.Ordinal) ? s.Remove(2, 1) : s,
-          (_, stage) => stage.Key.Equals("pre_classic", StringComparison.OrdinalIgnoreCase)
-        );
+                                          (s, _, _) =>
+                                              s.StartsWith("rd_", StringComparison.Ordinal) ? s.Remove(2, 1) : s,
+                                          (_, stage) =>
+                                              stage.Key.Equals("pre_classic", StringComparison.OrdinalIgnoreCase)
+                                         );
 
         var inputOption = new Argument<DirectoryInfo>("directory")
         {
@@ -131,8 +125,9 @@ internal static partial class Program
             //I really should publish shiki to nuget
             //I could just import storage from that
             var files = i.EnumerateFiles()
-                             .Where(f => !f.Name.StartsWith('.') && MetaExtensions.Contains(f.Extension, StringComparer.OrdinalIgnoreCase))
-                             .OrderBy(f => f.Name, StringComparer.OrdinalIgnoreCase);
+                         .Where(f => !f.Name.StartsWith('.') &&
+                                     MetaExtensions.Contains(f.Extension, StringComparer.OrdinalIgnoreCase))
+                         .OrderBy(f => f.Name, StringComparer.OrdinalIgnoreCase);
             foreach (FileInfo f in files)
             {
                 try
@@ -159,111 +154,297 @@ internal static partial class Program
             JsonNode sc = Options.GetJsonSchemaAsNode(typeof(Stage));
             await File.WriteAllTextAsync(sf.FullName, sc.ToJsonString(Options));
 
-            StageGenerator stageGenerator = new();
-            await stageGenerator.WriteAsync(o.FullName, stages);
+            HeaderGenerator<KeyValuePair<string, Stage>> historyHeaderGenerator = new("History.g.h");
+            historyHeaderGenerator.Register(HeaderGenerator.INCLUDE_HEADERS_IDX, new HeaderGenerator.IncludeGenerator([ "Lodestone.Minecraft.Java/versioning/Stage.h", "Lodestone.Minecraft.Java/versioning/Version.h" ]));
+            historyHeaderGenerator.Register(HeaderGenerator.FILE_CONTENT_IDX, new StageDeclarationsGenerator());
+            historyHeaderGenerator.Register(HeaderGenerator.FILE_CONTENT_IDX, new VersionsGenerator());
+            historyHeaderGenerator.Register(HeaderGenerator.FILE_CONTENT_IDX, new StageImplementationsGenerator());
 
-            VersionGenerator versionGenerator = new();
-            await versionGenerator.WriteAsync(o.FullName, stages);
+            await historyHeaderGenerator.WriteAsync(o.FullName, stages);
+            
+            Log.Information("Done!");
         });
 
         return await rootCommand.Parse(args).InvokeAsync();
     }
 }
 
+internal interface IGenerator
+{
+    Task<string> GenerateAsync();
+}
+
 internal interface IGenerator<in T>
+{
+    Task<string> GenerateAsync(IReadOnlyCollection<T> values);
+}
+
+internal union Generator<T>(IGenerator, IGenerator<T>);
+
+internal interface IFileGenerator<in T>
 {
     string FileName { get; }
 
     Task WriteAsync(string directory, IReadOnlyCollection<T> values);
 
     Task<string> GenerateAsync(IReadOnlyCollection<T> values);
+
+    Task<IReadOnlyCollection<string>> GetTemplate();
 }
 
-internal abstract class Generator<T> : IGenerator<T>
+internal abstract class FileGenerator<T> : IFileGenerator<T>
 {
     public abstract string FileName { get; }
+    private readonly OrderedDictionary<int, List<Generator<T>>> _generators = [];
+
+    public void Register(int idx, Generator<T> generator)
+    {
+        if (!_generators.TryGetValue(idx, out var generators))
+        {
+            generators = [];
+            _generators.Add(idx, generators);
+        }
+
+        generators.Add(generator);
+    }
 
     public async Task WriteAsync(string directory, IReadOnlyCollection<T> values)
     {
         string path = Path.Combine(directory, FileName);
 
-        await using FileStream fs = new(path, FileMode.Create, FileAccess.Write, FileShare.None, bufferSize: 4096, useAsync: true);
+        await using FileStream fs = new(path, FileMode.Create, FileAccess.Write, FileShare.None, bufferSize: 4096,
+                                        useAsync: true);
         await using StreamWriter writer = new(fs, Encoding.UTF8);
 
         await writer.WriteAsync(await GenerateAsync(values));
     }
 
-    public abstract Task<string> GenerateAsync(IReadOnlyCollection<T> values);
-}
-
-internal class StageGenerator : Generator<KeyValuePair<string, Stage>>
-{
-    public override string FileName => "Stage.Definitions.g.inl";
-
-    public override async Task<string> GenerateAsync(IReadOnlyCollection<KeyValuePair<string, Stage>> values)
+    public virtual async Task<string> GenerateAsync(IReadOnlyCollection<T> values)
     {
-        List<string> vals = [.. await Task.WhenAll(values.Select(GenerateMacroAsync))];
+        StringBuilder bs = new();
+        var template = await GetTemplate();
 
-        return $"""
-                /** AUTO GENERATED, DO NOT EDIT THIS FILE.
-                * 
-                * @file {FileName}
-                * @generator {Path.GetFileName(AppContext.GetData("EntryPointFilePath") as string)}
-                * @date {DateTime.Now.ToShortDateString()}
-                */
+        foreach ((int idx, string t) in template.Index())
+        {
+            if (_generators.TryGetValue(idx, out var generators))
+            {
+                List<string> vals = [.. await Task.WhenAll(generators.Select(x => x switch
+                {
+                    IGenerator g => g.GenerateAsync(),
+                    IGenerator<T> tg => tg.GenerateAsync(values)
+                }))];
+                
+                bs.Append(string.Join(Environment.NewLine, vals));
+            }
 
-                #ifndef LODESTONE_VERSION_STAGES_H
-                #define LODESTONE_VERSION_STAGES_H
+            bs.Append(t);
+        }
 
-                #define LODESTONE_STAGES(X) \
-                    {string.Join(" \\\n    ", vals)}
-
-                #endif // LODESTONE_VERSION_STAGES_H
-
-                """;
+        return bs.ToString();
     }
 
-    private static Task<string> GenerateMacroAsync(KeyValuePair<string, Stage> val) =>
-        Task.FromResult($"X({val.Key}, \"{val.Value.Name}\")");
+    public abstract Task<IReadOnlyCollection<string>> GetTemplate();
 }
 
-internal class VersionGenerator : Generator<KeyValuePair<string, Stage>>
+internal class HeaderGenerator
 {
-    public override string FileName => "Version.Definitions.g.inl";
-
-    public override async Task<string> GenerateAsync(IReadOnlyCollection<KeyValuePair<string, Stage>> values)
+    public const int INCLUDE_HEADERS_IDX = 1;
+    public const int FILE_CONTENT_IDX = 2;
+    
+    public class IncludeGenerator(IEnumerable<string> headers) : IGenerator
     {
-        List<string> vals = [.. await Task.WhenAll(values.Select(GenerateMacroAsync))];
+        public Task<string> GenerateAsync() => Task.FromResult(string.Join(Environment.NewLine, headers.Select(x => $"#include <{x}>")));
+    }
+}
 
-        return $"""
-                /** AUTO GENERATED, DO NOT EDIT THIS FILE.
-                * 
-                * @file {FileName}
-                * @generator {Path.GetFileName(AppContext.GetData("EntryPointFilePath") as string)}
-                * @date {DateTime.Now.ToShortDateString()}
-                */
+partial class HeaderGenerator<T>(string filename) : FileGenerator<T>
+{
+    public override string FileName => filename;
 
-                #ifndef LODESTONE_VERSION_VERSIONS_H
-                #define LODESTONE_VERSION_VERSIONS_H
+    public override Task<IReadOnlyCollection<string>> GetTemplate()
+    {
+        string header = HeaderCharRegex.Replace(FileName.ToUpperInvariant(), "_").Trim('_');
+        return Task.FromResult<IReadOnlyCollection<string>>([
+            $"""
+             /** AUTO GENERATED, DO NOT EDIT THIS FILE.
+              * 
+              * @file {FileName}
+              * @generator {Path.GetFileName(AppContext.GetData("EntryPointFilePath") as string)}
+              * @date {DateTime.Now.ToShortDateString()}
+              */
 
-                {string.Join("\n\n", vals)}
+             #ifndef {header}
+             #define {header}
+              
+             """,
+            Environment.NewLine,
+            $"""
 
-                #endif // LODESTONE_VERSION_VERSIONS_H
-                """;
+             #endif // {header}
+             """
+        ]);
     }
 
-    private static async Task<string> GenerateMacroAsync(KeyValuePair<string, Stage> stage) =>
-        $"""
-         #define LODESTONE_STAGE_{SymbolFormatter.Sanitize(stage.Key).ToUpperInvariant()}(X) \
-             {string.Join(" \\\n    ", await Task.WhenAll(stage.Value.Versions.Select(x => GenerateXMacroAsync(x, stage))))}
-         """;
+    [GeneratedRegex(@"[^A-Z0-9]+")] private static partial Regex HeaderCharRegex { get; }
+}
 
-    private static Task<string> GenerateXMacroAsync(KeyValuePair<string, Version> val, KeyValuePair<string, Stage> stage)
+internal class StageDeclarationsGenerator : IGenerator<KeyValuePair<string, Stage>>
+{
+    public async Task<string> GenerateAsync(IReadOnlyCollection<KeyValuePair<string, Stage>> values)
     {
-        string sym = SymbolFormatter.Instance.Format(val, stage);
+        List<string> indexes = [.. await Task.WhenAll(values.Select(GenerateIndex))];
+        List<string> decls = [.. await Task.WhenAll(values.Select(GenerateDeclaration))];
+
+        return $$"""
+                 namespace lodestone::minecraft::java::stages {
+                     enum class Index : std::uint32_t {
+                         {{string.Join(",\n        ", indexes)}},
+                         Count
+                     };
+                     
+                     {{string.Join("\n    ", decls)}}
+                 }
+
+                 """;
+    }
+
+    private static Task<string> GenerateIndex(KeyValuePair<string, Stage> val) => Task.FromResult(val.Key);
+
+    private static Task<string> GenerateDeclaration(KeyValuePair<string, Stage> val) =>
+        Task.FromResult($"extern inline const Stage {val.Key};");
+}
+
+internal class StageImplementationsGenerator : IGenerator<KeyValuePair<string, Stage>>
+{
+    public async Task<string> GenerateAsync(IReadOnlyCollection<KeyValuePair<string, Stage>> values)
+    {
+        List<string> impls = [.. await Task.WhenAll(values.Select(GenerateImplementation))];
+        List<string> refs = [.. await Task.WhenAll(values.Select(GenerateReference))];
+
+        return $$"""
+                 namespace lodestone::minecraft::java::stages {
+                     {{string.Join("\n    ", impls)}}
+
+                     inline constexpr std::array<const Stage*, {{values.Count}}> all {
+                        {{string.Join(",\n       ", refs)}}
+                     };
+                 }
+                 """;
+    }
+
+    private static Task<string> GenerateImplementation(KeyValuePair<string, Stage> val) => Task.FromResult(
+     $$"""
+       inline constexpr Stage {{val.Key}} {
+           .ordinal = static_cast<std::uint32_t>(Index::{{val.Key}}) + 1,
+           .name = "{{val.Value.Name}}",
+           .versions = versions::{{val.Key}}::all,
+       };
+       """);
+    
+    private static Task<string> GenerateReference(KeyValuePair<string, Stage> val) => Task.FromResult($"&{val.Key}");
+}
+
+internal class VersionsGenerator : IGenerator<KeyValuePair<string, Stage>>
+{
+    private static readonly ILogger Logger = Log.ForContext<VersionsGenerator>();
+    
+    public async Task<string> GenerateAsync(IReadOnlyCollection<KeyValuePair<string, Stage>> values)
+    {
+        Logger.Verbose("Generating versions for {Count} stages...", values.Count);
         
-        string f = val.Value.AsStructFields(val.Key);
-        return Task.FromResult(string.IsNullOrWhiteSpace(f) ? $"X({sym})" : $"X({sym}, {f})");
+        List<string> impls = [.. await Task.WhenAll(values.Select(GenerateImplementation))];
+
+        return $$"""
+                 namespace lodestone::minecraft::java::versions {
+                     {{string.Join("\n", impls)}}
+                 }
+                 """;
+    }
+
+    private static async Task<string> GenerateImplementation(KeyValuePair<string, Stage> val)
+    {
+        Logger.Information("Generating versions implementation for stage {Key}...", val.Key);
+        
+        IEnumerable<string> indexes = await Task.WhenAll(val.Value.Versions.Select(x => GenerateIndex(val, x)));
+        IEnumerable<string> details = (await Task.WhenAll(val.Value.Versions.Select(x => GenerateDetail(val, x)))).Where(x => !string.IsNullOrWhiteSpace(x));
+        IEnumerable<string> impls = await Task.WhenAll(val.Value.Versions.Select(x => GenerateImplementation(val, x)));
+        IEnumerable<string> decls = await Task.WhenAll(val.Value.Versions.Select(x => GenerateDeclaration(val, x)));
+        
+        return
+            $$$"""
+               namespace {{{val.Key}}} {
+                    inline constexpr const Stage *stage = &stages::{{{val.Key}}};
+               
+                    enum class Index : std::uint32_t {
+                        {{{string.Join(",\n", indexes)}}},
+                        Count
+                    };
+                    
+                    namespace detail {
+                         {{{string.Join("\n", details)}}}
+                    }
+                    
+                    inline constexpr std::array<Version, static_cast<std::size_t>(Index::Count)> all {{
+                        {{{string.Join(",\n", impls)}}}
+                    }};
+                    
+                    {{{string.Join("\n", decls)}}}
+               } // namespace {{{val.Key}}}
+               """;
+    }
+
+    private static Task<string> GenerateIndex(KeyValuePair<string, Stage> stage, KeyValuePair<string, Version> ver) => Task.FromResult(SymbolFormatter.Instance.Format(ver, stage));
+    private static Task<string> GenerateDetail(KeyValuePair<string, Stage> stage, KeyValuePair<string, Version> ver)
+    {
+        if (ver.Value.Aliases is not { Count: > 0 })
+        {
+            return Task.FromResult(string.Empty);
+        }
+
+        Logger.Verbose("Generating detail namespace for version {Id}", ver.Key);
+        
+        string sym = SymbolFormatter.Instance.Format(ver, stage);
+        return Task.FromResult($$"""
+                                 namespace {{sym}} {
+                                     inline constexpr std::array<std::string_view, {{ver.Value.Aliases.Count}}> aliases {
+                                         {{string.Join(",\n", ver.Value.Aliases.Select(a => $"\"{a}\""))}}
+                                     };
+                                 } // namespace {{sym}}
+                                 """);
+    }
+
+    private static Task<string> GenerateImplementation(KeyValuePair<string, Stage> stage, KeyValuePair<string, Version> ver)
+    {
+        Version version = ver.Value;
+        Logger.Verbose("Generating struct impl for version {Id}", ver.Key);
+        
+        List<string> fields = [];
+
+        string sym = SymbolFormatter.Instance.Format(ver, stage);
+
+        fields.Add($".ordinal = static_cast<std::uint32_t>(Index::{sym}) + 1");
+        fields.Add(".stage = stage");
+        fields.Add($".id = \"{ver.Key}\"");
+        if (!string.IsNullOrWhiteSpace(version.DisplayName)) fields.Add($".displayName = \"{version.DisplayName}\"");
+        if (version.DataVersion.HasValue) fields.Add($".dataVersion = {version.DataVersion.Value}");
+        if (version.SaveFormatVersion.HasValue) fields.Add($".saveFormatVersion = {version.SaveFormatVersion.Value}");
+        if (version.DataPackVersion.HasValue) fields.Add($".dataPackVersion = {version.DataPackVersion.Value}");
+        if (version.Aliases is { Count: > 0 }) fields.Add($".aliases = detail::{sym}::aliases");
+        
+        return Task.FromResult($$"""
+                                 {
+                                    {{string.Join(",\n", fields)}}
+                                 }
+                                 """);
+    }
+
+    private static Task<string> GenerateDeclaration(KeyValuePair<string, Stage> stage,
+                                                    KeyValuePair<string, Version> ver)
+    {
+        string sym = SymbolFormatter.Instance.Format(ver, stage);
+        
+        return
+            Task.FromResult($"inline constexpr const Version &{sym} = all[static_cast<std::size_t>(Index::{sym})];");
     }
 }
 
@@ -271,10 +452,14 @@ public class SymbolFormatter
 {
     public static SymbolFormatter Instance { get; } = new();
 
-    private SymbolFormatter() {}
-    
+    private SymbolFormatter()
+    {
+    }
+
     //todo switch away from valuetuple into own struct im too sleepy rn
-    private readonly Dictionary<VersionType, List<(Func<string, KeyValuePair<string, Version>, KeyValuePair<string, Stage>, string> Rule, Func<KeyValuePair<string, Version>, KeyValuePair<string, Stage>, bool> Predicate)>> _rules = [];
+    private readonly
+        Dictionary<VersionType, List<(Func<string, KeyValuePair<string, Version>, KeyValuePair<string, Stage>, string>
+            Rule, Func<KeyValuePair<string, Version>, KeyValuePair<string, Stage>, bool> Predicate)>> _rules = [];
 
     public void Register(VersionType version,
                          Func<string, KeyValuePair<string, Version>, KeyValuePair<string, Stage>, string> rule,
@@ -282,24 +467,26 @@ public class SymbolFormatter
     {
         ref var rules = ref CollectionsMarshal.GetValueRefOrAddDefault(_rules, version, out _);
         rules ??= [];
-        
+
         rules.Add((rule, predicate));
     }
 
 #pragma warning disable CA1822
     //IT DOES ACCESS INSTANCE DATA WTF ARE YOU ON RESHARPER
     //IT LITERALLY CALLS THROUGH THISPTR TO GET TO OTHER REGISTER
-    public void Register(VersionType version, Func<string, KeyValuePair<string, Version>, KeyValuePair<string, Stage>, string> rule) => Register(version, rule, (_, _) => true);
+    public void Register(VersionType version,
+                         Func<string, KeyValuePair<string, Version>, KeyValuePair<string, Stage>, string> rule) =>
+        Register(version, rule, (_, _) => true);
 #pragma warning restore CA1822
-    
+
     public string Format(KeyValuePair<string, Version> version, KeyValuePair<string, Stage> stage)
     {
         // if (!string.IsNullOrEmpty(version.Value.DisplayName))
         //     return version.Value.DisplayName;
-        
+
         string sym = Sanitize(version.Key);
         if (!_rules.TryGetValue(version.Value.Type, out var rules)) return sym;
-        
+
         foreach (var (rule, predicate) in rules)
         {
             if (predicate(version, stage))
@@ -317,7 +504,7 @@ public class SymbolFormatter
             return "_";
 
         var b = s.Length <= 256 ? stackalloc char[s.Length] : new char[s.Length];
-        
+
         bool u = false;
         int i = 0;
         foreach (char c in s)

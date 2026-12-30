@@ -4,9 +4,11 @@
 #ifndef LODESTONE_JAVA_VERSION_H
 #define LODESTONE_JAVA_VERSION_H
 
+#include <cmath>
 #include <compare>
 #include <cstdint>
-#include <initializer_list>
+#include <span>
+#include <string>
 #include <string_view>
 
 namespace lodestone::minecraft::java {
@@ -24,7 +26,7 @@ namespace lodestone::minecraft::java {
         /** NaN for versions that dont have it */
         float dataPackVersion = NAN;
 
-        std::initializer_list<const std::string_view> aliases = {};//TODO does this actually work though?
+        std::span<const std::string_view> aliases = {};
 
         //due to include order we actually implement this in History.h
         //sorry

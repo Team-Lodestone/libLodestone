@@ -10,9 +10,7 @@
 #define LODESTONE_HISTORY_H
 
 #include <Lodestone.Level/types/Range.h>
-#include "Lodestone.Minecraft.Java/versioning/Stage.Implementations.inl"
-#include "Lodestone.Minecraft.Java/versioning/Stage.h"
-#include "Lodestone.Minecraft.Java/versioning/Version.h"
+#include "Lodestone.Minecraft.Java/versioning/History.g.h"
 
 #include <compare>
 #include <cstddef>
