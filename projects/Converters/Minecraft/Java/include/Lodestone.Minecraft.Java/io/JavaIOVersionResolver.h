@@ -16,13 +16,13 @@
 #include <Lodestone.Level/world/World.h>
 
 #include "Lodestone.Minecraft.Java/Identifiers.h"
-#include "Lodestone.Minecraft.Java/conversion/alpha/AlphaWorldIo.h"
-#include "Lodestone.Minecraft.Java/conversion/anvil/jungle/JungleAnvilWorldIo.h"
-#include "Lodestone.Minecraft.Java/conversion/classic/minev1/MineV1LevelIo.h"
-#include "Lodestone.Minecraft.Java/conversion/classic/minev2/MineV2LevelIo.h"
-#include "Lodestone.Minecraft.Java/conversion/indev/McLevelLevelIo.h"
-#include "Lodestone.Minecraft.Java/conversion/infdev/InfdevWorldIo.h"
-#include "Lodestone.Minecraft.Java/conversion/mcregion/McRegionWorldIo.h"
+#include "Lodestone.Minecraft.Java/support/alpha/io/AlphaWorldIo.h"
+#include "Lodestone.Minecraft.Java/support/anvil/jungle/io/JungleAnvilWorldIo.h"
+#include "Lodestone.Minecraft.Java/support/classic/minev1/io/MineV1LevelIo.h"
+#include "Lodestone.Minecraft.Java/support/classic/minev2/io/MineV2LevelIo.h"
+#include "Lodestone.Minecraft.Java/support/indev/io/McLevelLevelIo.h"
+#include "Lodestone.Minecraft.Java/support/infdev/io/InfdevWorldIo.h"
+#include "Lodestone.Minecraft.Java/support/mcregion/io/McRegionWorldIo.h"
 
 namespace lodestone::minecraft::java::io {
     namespace options {

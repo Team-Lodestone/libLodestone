@@ -4,30 +4,30 @@
 
 #include "Lodestone.Minecraft.Java/LodestoneJava.h"
 
-#include "Lodestone.Minecraft.Java/conversion/classic/minev2/MineV2LevelIo.h"
+#include "Lodestone.Minecraft.Java/support/classic/minev2/io/MineV2LevelIo.h"
 
 #include <Lodestone.Core/Lodestone.h>
 
 #include <Lodestone.Minecraft.Common/LodestoneMinecraftCommon.h>
 
-#include "Lodestone.Minecraft.Java/conversion/alpha/AlphaPlayerIo.h"
-#include "Lodestone.Minecraft.Java/conversion/alpha/AlphaWorldIo.h"
-#include "Lodestone.Minecraft.Java/conversion/anvil/jungle/JungleAnvilChunkIo.h"
-#include "Lodestone.Minecraft.Java/conversion/anvil/jungle/JungleAnvilRegionIo.h"
-#include "Lodestone.Minecraft.Java/conversion/anvil/jungle/JungleAnvilWorldIo.h"
-#include "Lodestone.Minecraft.Java/conversion/classic/minev1/MineV1LevelIo.h"
-#include "Lodestone.Minecraft.Java/conversion/classic/minev2/MineV2WorldIo.h"
-#include "Lodestone.Minecraft.Java/conversion/indev/McLevelLevelIo.h"
-#include "Lodestone.Minecraft.Java/conversion/mcregion/McRegionChunkIo.h"
-#include "Lodestone.Minecraft.Java/conversion/mcregion/McRegionPlayerIo.h"
-#include "Lodestone.Minecraft.Java/conversion/mcregion/McRegionRegionIo.h"
-#include "Lodestone.Minecraft.Java/conversion/mcregion/McRegionWorldIo.h"
+#include "Lodestone.Minecraft.Java/support/alpha/io/AlphaPlayerIo.h"
+#include "Lodestone.Minecraft.Java/support/alpha/io/AlphaWorldIo.h"
+#include "Lodestone.Minecraft.Java/support/anvil/jungle/io/JungleAnvilChunkIo.h"
+#include "Lodestone.Minecraft.Java/support/anvil/jungle/io/JungleAnvilRegionIo.h"
+#include "Lodestone.Minecraft.Java/support/anvil/jungle/io/JungleAnvilWorldIo.h"
+#include "Lodestone.Minecraft.Java/support/classic/minev1/io/MineV1LevelIo.h"
+#include "Lodestone.Minecraft.Java/support/classic/minev2/io/MineV2WorldIo.h"
+#include "Lodestone.Minecraft.Java/support/indev/io/McLevelLevelIo.h"
+#include "Lodestone.Minecraft.Java/support/mcregion/io/McRegionChunkIo.h"
+#include "Lodestone.Minecraft.Java/support/mcregion/io/McRegionPlayerIo.h"
+#include "Lodestone.Minecraft.Java/support/mcregion/io/McRegionRegionIo.h"
+#include "Lodestone.Minecraft.Java/support/mcregion/io/McRegionWorldIo.h"
 
 
 #include <Lodestone.Conversion/registry/Registries.h>
 #include <Lodestone.Minecraft.Common/conversion/registry/Registries.h>
 
-#include "Lodestone.Minecraft.Java/conversion/infdev/InfdevWorldIo.h"
+#include "Lodestone.Minecraft.Java/support/infdev/io/InfdevWorldIo.h"
 #include "Lodestone.Minecraft.Java/io/JavaIODelegate.h"
 
 // ReSharper disable once CppUnusedIncludeDirective

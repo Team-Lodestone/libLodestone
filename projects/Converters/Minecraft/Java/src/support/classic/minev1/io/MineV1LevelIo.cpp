@@ -1,0 +1,81 @@
+//
+// Created by DexrnZacAttack on 10/15/25 using zPc-i2.
+//
+
+#include "Lodestone.Minecraft.Java/support/classic/minev1/io/MineV1LevelIo.h"
+
+#include <ranges>
+
+#include "Lodestone.Level/FiniteLevel.h"
+#include "Lodestone.Minecraft.Java/LodestoneJava.h"
+#include "Lodestone.Minecraft.Java/block/data/ClassicBlockData.h"
+
+
+#include <BinaryIO/stream/BinaryInputStream.h>
+#include <BinaryIO/stream/BinaryOutputStream.h>
+
+namespace lodestone::minecraft::java::classic::minev1 {
+    lodestone::common::safety::Result<std::unique_ptr<level::Level> >
+    MineV1LevelIo::read(const ReadOptions &options) const {
+        bio::stream::BinaryInputStream bis(options.input);
+
+        std::unique_ptr<level::FiniteLevel> l =
+                std::make_unique<level::FiniteLevel>(level::types::Bounds2i{
+                    {0, 0},
+                    {
+                        level::coords::ChunkCoordinates::blockToChunkCoord(WIDTH) - 1,
+                        level::coords::ChunkCoordinates::blockToChunkCoord(DEPTH) - 1
+                    }
+                });
+
+        const auto io = LodestoneJava::getInstance()->getBlockPipeline().createScoped(options.version);
+
+        for (int y = 0; y < HEIGHT; y++) {
+            for (int z = 0; z < DEPTH; z++) {
+                for (int x = 0; x < WIDTH; x++) {
+                    const uint8_t bb = bis.readByte();
+
+#ifdef USE_RISKY_OPTIMIZATIONS
+                    if (bb == 0) // since air is id 0
+                        continue; // this skips us having to convert the block
+#endif
+
+                    level::block::instance::BlockInstance b = io->convertTo(lodestone::minecraft::java::block::data::ClassicBlockData(bb));
+
+                    if (b.getBlock() !=
+                        level::block::BlockRegistry::s_defaultBlock)
+                        l->setBlockCreate(std::move(b), x, y, z, HEIGHT);
+                }
+            }
+        }
+
+        return l;
+    }
+
+    lodestone::common::safety::Status<> MineV1LevelIo::write(level::Level *l,
+                                                           const WriteOptions &
+                                                           options) const {
+        bio::stream::BinaryOutputStream bos(options.output);
+
+        const auto io = LodestoneJava::getInstance()->getBlockPipeline().createScoped(options.version);
+
+        for (int y = 0; y < HEIGHT; y++) {
+            for (int z = 0; z < DEPTH; z++) {
+                for (int x = 0; x < WIDTH; x++) {
+                    const level::block::instance::BlockInstance &b =
+                            l->getBlock(x, y, z);
+
+                    uint8_t v = 0;
+                    if (b.getBlock() != level::block::BlockRegistry::s_defaultBlock) {
+                        const std::unique_ptr<conversion::block::data::AbstractBlockData> bd = io->convertFrom(b);
+                        v = bd->as<lodestone::minecraft::java::block::data::ClassicBlockData>()->getId();
+                    }
+
+                    bos << v;
+                }
+            }
+        }
+
+        return {};
+    }
+} // namespace lodestone::minecraft::java::classic::minev1
