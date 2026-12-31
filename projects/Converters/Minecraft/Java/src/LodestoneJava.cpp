@@ -25,7 +25,6 @@
 
 
 #include <Lodestone.Conversion/registry/Registries.h>
-#include <Lodestone.Minecraft.Common/conversion/io/ObjectIOs.h>
 #include <Lodestone.Minecraft.Common/conversion/registry/Registries.h>
 
 #include "Lodestone.Minecraft.Java/conversion/infdev/InfdevWorldIo.h"
@@ -104,7 +103,7 @@ namespace lodestone::minecraft::java {
         REG_PUT(ChunkIORegistry, anvil::jungle::chunk::JungleAnvilNbtChunkIO);
         REG_PUT(RegionIORegistry, anvil::jungle::region::JungleAnvilRegionIO);
         REG_PUT(WorldIORegistry, anvil::jungle::world::JungleAnvilWorldIo);
-        // REG_PUT(IODelegateRegistry, io::JavaIODelegate);
+        REG_PUT(IODelegateRegistry, io::JavaIODelegate);
     }
 
     void LodestoneJava::initBlocks() {

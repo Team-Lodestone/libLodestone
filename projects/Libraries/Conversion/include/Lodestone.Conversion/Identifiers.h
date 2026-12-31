@@ -21,6 +21,9 @@ namespace lodestone::conversion::identifiers {
     inline constexpr const common::registry::Identifier CHUNK_IO_REGISTRY = {
         "lodestone", "registry/chunk_io"};
 
+    inline constexpr const common::registry::Identifier IO_REGISTRY = {
+        "lodestone", "registry/io"};
+
     // IO
     inline constexpr const common::registry::Identifier PLAYER_IO = {
         "lodestone", "io/player"};
