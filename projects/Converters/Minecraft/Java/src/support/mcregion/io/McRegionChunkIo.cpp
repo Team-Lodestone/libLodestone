@@ -130,7 +130,7 @@ namespace lodestone::minecraft::java::mcregion::chunk {
                                 uint8_t id = 0;
                                 uint8_t dat = 0;
 
-                                if (b.getProperties().empty()) {//if we have no properties, we can directly to converted block cache. TODO fix if/when we revamp block properties
+                                if (b.propertiesEmpty()) {//if we have no properties, we can directly to converted block cache. TODO fix if/when we revamp block properties
                                     if (const auto it = cache.find(blk); it != cache.end()) {
                                         id = it->second.getId();
                                         dat = it->second.getData();

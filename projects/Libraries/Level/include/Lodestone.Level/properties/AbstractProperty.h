@@ -25,10 +25,10 @@ namespace lodestone::level::properties {
             if (rhs == nullptr)
                 return false;
 
-            if (typeid(rhs) != typeid(this))
-                return false;
+            if (this == rhs)
+                return true;
 
-            return true;
+            return *getTypeName() == *rhs->getTypeName();
         }
 
         template <typename T>

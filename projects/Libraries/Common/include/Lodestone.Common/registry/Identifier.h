@@ -17,7 +17,14 @@ namespace lodestone::common::registry {
         explicit constexpr Identifier(const char *name) noexcept : m_namespace("lodestone"), m_path(name) {};
 
       public:
+        static const Identifier DEFAULT;
+
         constexpr Identifier(const char *_namespace, const char *path) noexcept : m_namespace(_namespace), m_path(path) {}
+
+        constexpr Identifier(const Identifier&) = default;
+        constexpr Identifier(Identifier&&) = default;
+        constexpr Identifier& operator=(const Identifier&) = default;
+        constexpr Identifier& operator=(Identifier&&) = default;
 
         constexpr std::string_view getPath() const noexcept { return m_path; }
 
@@ -36,6 +43,10 @@ namespace lodestone::common::registry {
             return res;
         }
 
+        constexpr size_t hash() const {
+            return util::math::combineHashes(util::math::fnv1a64(m_namespace), util::math::fnv1a64(m_path));
+        }
+
         constexpr std::string toString() const override { return getString(); };
 
         constexpr bool operator==(const Identifier &rhs) const noexcept { return std::string_view{m_path} == rhs.m_path && std::string_view{m_namespace} == rhs.m_namespace; }
@@ -51,6 +62,8 @@ namespace lodestone::common::registry {
         std::string_view m_namespace;
         std::string_view m_path;
     };
+
+    inline constexpr Identifier Identifier::DEFAULT { "lodestone", "default_identifier" };
 } // namespace lodestone::common::registry
 
 template<>

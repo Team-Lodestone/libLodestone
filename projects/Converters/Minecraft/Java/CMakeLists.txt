@@ -52,6 +52,11 @@ set(FILES
         # Registrars
         include/Lodestone.Minecraft.Java/registrar/PreClassicBlockRuleRegistrar.h
         include/Lodestone.Minecraft.Java/registrar/ClassicBlockRuleRegistrar.h
+        include/Lodestone.Minecraft.Java/registrar/IndevBlockRuleRegistrar.h
+        include/Lodestone.Minecraft.Java/registrar/InfdevBlockRuleRegistrar.h
+        include/Lodestone.Minecraft.Java/registrar/AlphaBlockRuleRegistrar.h
+        include/Lodestone.Minecraft.Java/registrar/BetaBlockRuleRegistrar.h
+        include/Lodestone.Minecraft.Java/registrar/ReleaseBlockRuleRegistrar.h
 
         # History
         ${STAGE_CODEGEN_OUTPUTS}
