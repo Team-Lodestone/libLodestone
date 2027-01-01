@@ -71,7 +71,7 @@ void lodestone::tests::util::ZipUtils::extractEntry(const unzFile zip_file, cons
                 std::filesystem::create_directories(parentDir);
             }
 
-            std::ofstream outputFile(file_path);
+            std::ofstream outputFile(file_path, std::ios::binary);
             if (outputFile.is_open()) {
                 int error = UNZ_OK;
                 do {
@@ -84,7 +84,8 @@ void lodestone::tests::util::ZipUtils::extractEntry(const unzFile zip_file, cons
 
                     if (error > 0) {
                         outputFile.write(buffer, error);
-                        error = outputFile.good() ? 0 : 1;
+                        if (!outputFile.good())
+                            throw std::runtime_error("fuck");
                     }
                 } while (error > 0);
 
