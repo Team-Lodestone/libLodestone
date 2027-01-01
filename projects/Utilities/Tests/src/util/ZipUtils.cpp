@@ -1,5 +1,5 @@
 /** @file ZipUtils.cpp
-*
+ *
  * @author Zero_DSRS_VX
  * @date 6/22/26
  *
@@ -10,11 +10,10 @@
 #include <cstring>
 #include <fstream>
 #include <iostream>
-#include <unzip.h>
 #include <sys/stat.h>
+#include <unzip.h>
 
-void lodestone::tests::util::ZipUtils::extractAll(const std::filesystem::path &input_path,
-                                                  const std::filesystem::path &output_path) {
+void lodestone::tests::util::ZipUtils::extractAll(const std::filesystem::path &input_path, const std::filesystem::path &output_path) {
     const unzFile zip_file = unzOpen(input_path.c_str());
     if (!zip_file) {
         throw std::runtime_error("unzOpen failed for " + input_path.string());
@@ -51,8 +50,7 @@ void lodestone::tests::util::ZipUtils::extractAll(const std::filesystem::path &i
     unzClose(zip_file);
 }
 
-void lodestone::tests::util::ZipUtils::extractEntry(const unzFile zip_file, const char *file_name,
-                                                           const char *output_file_name, char buffer[]) {
+void lodestone::tests::util::ZipUtils::extractEntry(const unzFile zip_file, const char *file_name, const char *output_file_name, char buffer[]) {
     // Check if file entry is a directory
     if (file_name[std::strlen(file_name) - 1] == '/') {
         mkdir(file_name, S_IRWXU);

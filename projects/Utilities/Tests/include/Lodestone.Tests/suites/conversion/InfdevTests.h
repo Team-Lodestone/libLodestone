@@ -8,9 +8,9 @@
 #include <TestFramework/TestFramework.h>
 
 namespace lodestone::tests::test {
-    class InfdevTests : public tfw::test::suite::ITestSuite {
+    class InfdevTests final : public tfw::test::suite::TestSuite {
       public:
-        void registerMethods(tfw::test::ITestRegistrar &reg) override;
+        InfdevTests();
     };
 } // namespace lodestone::tests::test
 
