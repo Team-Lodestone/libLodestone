@@ -50,8 +50,8 @@ target_include_directories(Lodestone.Conversion
 
 target_link_libraries(Lodestone.Conversion PUBLIC Lodestone.Common Lodestone.Level msft_proxy4::proxy)
 
-if (USE_FALLBACK_BLOCK STREQUAL ON)
-    target_compile_definitions(Lodestone.Conversion PRIVATE USE_FALLBACK_BLOCK)
+if (USE_FALLBACK_BLOCK)
+    target_compile_definitions(Lodestone.Conversion PUBLIC USE_FALLBACK_BLOCK)
 endif ()
 setupLinter(Lodestone.Conversion)
 setupDoxygen()

@@ -79,9 +79,7 @@ namespace lodestone::minecraft::java::anvil::jungle::chunk {
                                 lodestone::minecraft::java::block::data::
                                     ExtendedNumericBlockData(
                                         bb,
-                                        0)); // TODO metadata (maybe MetadataIO
-                                             // or
-                        // BlockPropertyIO
+                                        d));
 
                         if (b.getBlock() !=
                             level::block::BlockRegistry::s_defaultBlock) {

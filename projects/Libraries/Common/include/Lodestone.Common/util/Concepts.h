@@ -31,6 +31,11 @@ namespace lodestone::common::util::concepts {
     template <typename T, typename... TArgs>
     concept derived_from_all =
         (std::derived_from<std::remove_cvref_t<T>, std::remove_cvref_t<TArgs>> && ...);
+
+    template <typename T>
+    concept indexed = requires(T a, std::size_t idx) {
+            a[idx];
+    };
 }
 
 #endif // LODESTONE_CONCEPTS_H

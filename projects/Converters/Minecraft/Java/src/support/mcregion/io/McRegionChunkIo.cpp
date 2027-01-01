@@ -12,7 +12,6 @@
 #include "Lodestone.Minecraft.Java/LodestoneJava.h"
 #include "Lodestone.Minecraft.Java/block/data/NumericBlockData.h"
 
-
 #include <Lodestone.Common/io/DataBuffer.h>
 #include <libnbt++/io/stream_reader.h>
 #include <libnbt++/tag_array.h>
@@ -51,9 +50,7 @@ namespace lodestone::minecraft::java::mcregion::chunk {
 
                     const uint8_t d = GET_NIBBLE(data, idx);
 
-                    level::block::instance::BlockInstance b = io->convertTo(lodestone::minecraft::java::block::data::NumericBlockData(bb,
-                                                                                                                                 0)); // TODO metadata (maybe MetadataIO or
-                                                                                                                                      // BlockPropertyIO?)
+                    level::block::instance::BlockInstance b = io->convertTo(lodestone::minecraft::java::block::data::NumericBlockData(bb, d));
 
                     if (b.getBlock() != level::block::BlockRegistry::s_defaultBlock)
                         c->McRegionChunk::setBlock(std::move(b), cx, cy, cz);
@@ -69,9 +66,7 @@ namespace lodestone::minecraft::java::mcregion::chunk {
         return c;
     }
 
-    lodestone::common::safety::Status<>
-    McRegionNbtChunkIO::write(level::chunk::Chunk *c,
-                              const WriteOptions &options) const {
+    lodestone::common::safety::Status<> McRegionNbtChunkIO::write(level::chunk::Chunk *c, const WriteOptions &options) const {
         nbt::tag_compound root{};
         nbt::tag_compound level{};
 
@@ -99,12 +94,12 @@ namespace lodestone::minecraft::java::mcregion::chunk {
         int8_t *blockLightData = blockLight.data();
         int8_t *heightMapData = heightMap.data();
 
-        map_t<const level::block::Block *, lodestone::minecraft::java::block::data::NumericBlockData> cache;//block cache
-        //TODO we can actually probably have parts of the pipeline intentionally opt out of caching (such as for tiles that need to process position data)
+        map_t<const level::block::Block *, lodestone::minecraft::java::block::data::NumericBlockData> cache; // block cache
+        // TODO we can actually probably have parts of the pipeline intentionally opt out of caching (such as for tiles that need to process position data)
 
         const auto *emptySection = level::chunk::section::ImmutableSection::getInstance();
         const auto *emptyChunk = level::chunk::ImmutableChunk::getInstance();
-        if (c != emptyChunk) {//nothing to write if empty
+        if (c != emptyChunk) { // nothing to write if empty
             for (int cx = 0; cx < McRegionChunkIO::CHUNK_WIDTH; cx++) {
                 for (int cz = 0; cz < McRegionChunkIO::CHUNK_DEPTH; cz++) {
                     for (int sectionY = 0; sectionY < (McRegionChunkIO::CHUNK_HEIGHT >> 4); sectionY++) {
@@ -116,7 +111,7 @@ namespace lodestone::minecraft::java::mcregion::chunk {
                         const int cy = sectionY << 4;
 
                         if (!s || s == emptySection) {
-                            continue;//do nothing, section is empty.
+                            continue; // do nothing, section is empty.
                         }
 
                         for (int dy = 0; dy < 16; dy++) {
@@ -130,7 +125,7 @@ namespace lodestone::minecraft::java::mcregion::chunk {
                                 uint8_t id = 0;
                                 uint8_t dat = 0;
 
-                                if (b.propertiesEmpty()) {//if we have no properties, we can directly to converted block cache. TODO fix if/when we revamp block properties
+                                if (b.propertiesEmpty()) { // if we have no properties, we can directly to converted block cache. TODO fix if/when we revamp block properties
                                     if (const auto it = cache.find(blk); it != cache.end()) {
                                         id = it->second.getId();
                                         dat = it->second.getData();
@@ -191,8 +186,7 @@ namespace lodestone::minecraft::java::mcregion::chunk {
 
         const McRegionNbtChunkIO *io = this->getByRelation<&identifiers::NBT_CHUNK_IO>();
 
-        return io->read(CommonNbtReadOptions{common::conversion::io::options::NbtReaderOptions{level},
-                                                                              conversion::io::options::versioned::VersionedOptions{options.version}});
+        return io->read(CommonNbtReadOptions{common::conversion::io::options::NbtReaderOptions{level}, conversion::io::options::versioned::VersionedOptions{options.version}});
         ;
     }
 
@@ -200,8 +194,7 @@ namespace lodestone::minecraft::java::mcregion::chunk {
         auto w = nbt::io::stream_writer(options.output, endian::big);
 
         const McRegionNbtChunkIO *io = this->getByRelation<&identifiers::NBT_CHUNK_IO>();
-        return io->writeToNbtStreamWriter(c, "", w,
-                                          CommonChunkOptions{common::conversion::io::options::ChunkOptions{options.coords},
-                                                                                              conversion::io::options::versioned::VersionedOptions{options.version}});
+        return io->writeToNbtStreamWriter(
+            c, "", w, CommonChunkOptions{common::conversion::io::options::ChunkOptions{options.coords}, conversion::io::options::versioned::VersionedOptions{options.version}});
     }
 } // namespace lodestone::minecraft::java::mcregion::chunk

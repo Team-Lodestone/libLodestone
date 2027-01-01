@@ -40,6 +40,8 @@ namespace lodestone::minecraft::common {
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::COAL_ORE, materials::STONE, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::DIAMOND_ORE, materials::STONE, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::OAK_LOG, materials::WOOD, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::SPRUCE_LOG, materials::WOOD, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::JUNGLE_LOG, materials::WOOD, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::OAK_LEAVES, materials::LEAVES, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::SPONGE, materials::SPONGE, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::GLASS, materials::GLASS, nullptr);
@@ -126,6 +128,8 @@ namespace lodestone::minecraft::common {
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::GLOWING_PUMPKIN, materials::VEGETABLE, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::NETHER_PORTAL, materials::PORTAL, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::BIRCH_LEAVES, materials::LEAVES, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::SPRUCE_LEAVES, materials::LEAVES, nullptr);
+        MC_REGISTER_BLOCK_FUNC(&block::Blocks::JUNGLE_LEAVES, materials::LEAVES, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::BIRCH_LOG, materials::WOOD, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::CAKE, materials::CAKE, nullptr);
         MC_REGISTER_BLOCK_FUNC(&block::Blocks::DISPENSER, materials::STONE, nullptr);

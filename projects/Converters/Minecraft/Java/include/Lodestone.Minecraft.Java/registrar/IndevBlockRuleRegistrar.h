@@ -12,13 +12,16 @@
 
 namespace lodestone::minecraft::java::registrar {
     class IndevBlockRuleRegistrar : public common::registrar::IBlockRuleRegistrar<block::data::NumericBlockData, JavaBlockConversionPipeline> {
-    public:
+      public:
         static void doRegisterAll(java::JavaBlockConversionPipeline &pipeline) {
             using Blocks = common::block::Blocks;
             namespace indev = java::versions::indev;
             namespace infdev = java::versions::infdev;
             namespace alpha = java::versions::alpha;
+            namespace beta = java::versions::beta;
             namespace release = java::versions::release;
+
+            auto &registry = level::block::BlockRegistry::getInstance();
 
             doRegister(pipeline, Range::until(indev::in20091223_1457, release::snap_12w07a), &level::block::Blocks::NONE, 0, 0);
             doRegister(pipeline, Range::until(indev::in20091223_1457, release::snap_12w07a), &Blocks::STONE, 1, 0);
@@ -26,7 +29,14 @@ namespace lodestone::minecraft::java::registrar {
             doRegister(pipeline, Range::until(indev::in20091223_1457, release::snap_12w07a), &Blocks::DIRT, 3, 0);
             doRegister(pipeline, Range::until(indev::in20091223_1457, release::snap_12w07a), &Blocks::COBBLESTONE, 4, 0);
             doRegister(pipeline, Range::until(indev::in20091223_1457, release::snap_12w07a), &Blocks::OAK_PLANKS, 5, 0);
-            doRegister(pipeline, Range::until(indev::in20091223_1457, release::snap_12w07a), &Blocks::OAK_SAPLING, 6, 0);
+
+            const auto *oakSaplingBlock = registry.getBlock(&Blocks::OAK_SAPLING);
+            pipeline.registerTypeRule(common::pipeline::BlockPipelineRuleFactory::createRule<block::data::NumericBlockData>(
+                Range::until(indev::in20091223_1457, beta::b1_5), 0, [](const block::data::NumericBlockData *d) { return d->getId() == 6; },
+                [oakSaplingBlock](const level::block::Block *blk) { return blk == oakSaplingBlock; },
+                [oakSaplingBlock](const block::data::NumericBlockData *d) { return oakSaplingBlock; },
+                [](const level::block::Block *blk) { return std::make_unique<block::data::NumericBlockData>(6, 0); }));
+
             doRegister(pipeline, Range::until(indev::in20091223_1457, release::snap_12w07a), &Blocks::BEDROCK, 7, 0);
             doRegister(pipeline, Range::until(indev::in20091223_1457, release::snap_12w07a), &Blocks::FLOWING_WATER, 8, 0);
             doRegister(pipeline, Range::until(indev::in20091223_1457, release::snap_12w07a), &Blocks::WATER, 9, 0);
@@ -37,8 +47,20 @@ namespace lodestone::minecraft::java::registrar {
             doRegister(pipeline, Range::until(indev::in20091223_1457, release::snap_12w07a), &Blocks::GOLD_ORE, 14, 0);
             doRegister(pipeline, Range::until(indev::in20091223_1457, release::snap_12w07a), &Blocks::IRON_ORE, 15, 0);
             doRegister(pipeline, Range::until(indev::in20091223_1457, release::snap_12w07a), &Blocks::COAL_ORE, 16, 0);
-            doRegister(pipeline, Range::until(indev::in20091223_1457, release::snap_12w07a), &Blocks::OAK_LOG, 17, 0);
-            doRegister(pipeline, Range::until(indev::in20091223_1457, release::snap_12w07a), &Blocks::OAK_LEAVES, 18, 0);
+
+            const auto *oakLogBlock = registry.getBlock(&Blocks::OAK_LOG);
+            pipeline.registerTypeRule(common::pipeline::BlockPipelineRuleFactory::createRule<block::data::NumericBlockData>(
+                Range::until(indev::in20091223_1457, beta::b1_2), 0, [](const block::data::NumericBlockData *d) { return d->getId() == 17; },
+                [oakLogBlock](const level::block::Block *blk) { return blk == oakLogBlock; }, [oakLogBlock](const block::data::NumericBlockData *) { return oakLogBlock; },
+                [](const level::block::Block *blk) { return std::make_unique<block::data::NumericBlockData>(17, 0); }));
+
+            const auto *oakLeavesBlock = registry.getBlock(&Blocks::OAK_LEAVES);
+            pipeline.registerTypeRule(common::pipeline::BlockPipelineRuleFactory::createRule<block::data::NumericBlockData>(
+                Range::until(indev::in20091223_1457, beta::b1_2), 0, [](const block::data::NumericBlockData *d) { return d->getId() == 18; },
+                [oakLeavesBlock](const level::block::Block *blk) { return blk == oakLeavesBlock; },
+                [oakLeavesBlock](const block::data::NumericBlockData *d) { return oakLeavesBlock; },
+                [](const level::block::Block *blk) { return std::make_unique<block::data::NumericBlockData>(18, 0); }));
+
             doRegister(pipeline, Range::until(indev::in20091223_1457, release::snap_12w07a), &Blocks::SPONGE, 19, 0);
             doRegister(pipeline, Range::until(indev::in20091223_1457, release::snap_12w07a), &Blocks::GLASS, 20, 0);
             doRegister(pipeline, Range::until(indev::in20091223_1457, infdev::inf20100624), &Blocks::RED_WOOL, 21, 0);

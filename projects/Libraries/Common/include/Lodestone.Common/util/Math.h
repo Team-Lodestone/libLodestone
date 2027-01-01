@@ -3,6 +3,7 @@
 //
 #ifndef LODESTONE_MATH_H
 #define LODESTONE_MATH_H
+#include "Lodestone.Common/util/Concepts.h"
 #include "Lodestone.Common/Defines.h"
 #include "Lodestone.Common/util/Util.h"
 
@@ -133,9 +134,24 @@ namespace lodestone::common::util {
 #define INDEX_YX(x, y, w) (::lodestone::common::util::math::indexing::indexYX((x), (y), (w)))
 #define INDEX_XY(x, y, h) (::lodestone::common::util::math::indexing::indexXY((x), (y), (h)))
 
-// https://stackoverflow.com/a/34165114
-#define GET_NIBBLE(ary, idx) (idx % 2 ? /* if odd */ ary[idx / 2] & 0xf0 >> 4 : /* if even */ ary[idx / 2] & 0x0f)
-#define SET_NIBBLE(ary, idx, val) (idx % 2 ? ary[idx / 2] = (ary[idx / 2] & 0x0f) | ((val & 0x0f) << 4) : ary[idx / 2] = (ary[idx / 2] & 0xf0) | (val & 0x0f))
+            template <concepts::indexed TArray>
+            [[nodiscard]] constexpr uint8_t getNibble(const TArray &arr, const std::size_t idx) noexcept {
+                const uint8_t b = static_cast<uint8_t>(arr[idx >> 1]);
+
+                return static_cast<uint8_t>((idx & 1) ? (b >> 4) : (b & 0x0f));
+            }
+
+            template <concepts::indexed TArray, typename T>
+            constexpr void setNibble(TArray &arr, const std::size_t idx, const T val) noexcept {
+                const std::size_t i = idx >> 1;
+
+                const uint8_t b = static_cast<uint8_t>(arr[i]);
+                const uint8_t v = static_cast<uint8_t>(val) & 0x0f;
+                arr[i] = static_cast<std::remove_cvref_t<decltype(arr[i])>>((idx & 1) ? ((b & 0x0f) | (v << 4)) : ((b & 0xf0) | v));
+            }
+
+#define GET_NIBBLE(arr, idx) (::lodestone::common::util::math::indexing::getNibble((arr), (idx)))
+#define SET_NIBBLE(arr, idx, val) (::lodestone::common::util::math::indexing::setNibble((arr), (idx), (val)))
         } // namespace indexing
     } // namespace math
 

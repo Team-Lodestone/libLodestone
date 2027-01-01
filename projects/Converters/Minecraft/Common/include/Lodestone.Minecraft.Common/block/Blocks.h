@@ -129,6 +129,10 @@ namespace lodestone::minecraft::common::block {
         ADD_BLOCK(NETHER_PORTAL, "nether_portal");
         ADD_BLOCK(BIRCH_LEAVES, "birch_leaves");
         ADD_BLOCK(BIRCH_LOG, "birch_log");
+        ADD_BLOCK(SPRUCE_LOG, "spruce_log");
+        ADD_BLOCK(JUNGLE_LOG, "jungle_log");
+        ADD_BLOCK(SPRUCE_LEAVES, "spruce_log");
+        ADD_BLOCK(JUNGLE_LEAVES, "jungle_leaves");
         ADD_BLOCK(CAKE, "cake");
         ADD_BLOCK(DISPENSER, "dispenser");
         ADD_BLOCK(LAPIS_BLOCK, "lapis_block");

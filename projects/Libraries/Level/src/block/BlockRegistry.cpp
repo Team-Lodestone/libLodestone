@@ -53,8 +53,7 @@ namespace lodestone::level::block {
         return true;
     }
 
-    const Block *BlockRegistry::getBlock(
-        const lodestone::common::registry::Identifier *id) const {
+    const Block *BlockRegistry::getBlock(const lodestone::common::registry::Identifier *id) const {
         if (const auto it = m_blocks.find(id); it != m_blocks.end())
             return it->second;
 

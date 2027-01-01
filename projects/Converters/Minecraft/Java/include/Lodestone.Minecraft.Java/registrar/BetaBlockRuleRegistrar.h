@@ -20,13 +20,69 @@ namespace lodestone::minecraft::java::registrar {
             namespace beta = java::versions::beta;
             namespace release = java::versions::release;
 
+            auto &registry = level::block::BlockRegistry::getInstance();
+
             doRegister(pipeline, Range::until(beta::b1_2, release::snap_12w07a), &Blocks::LAPIS_ORE, 21, 0);
             doRegister(pipeline, Range::until(beta::b1_2, release::snap_12w07a), &Blocks::LAPIS_BLOCK, 22, 0);
             doRegister(pipeline, Range::until(beta::b1_2, release::snap_12w07a), &Blocks::DISPENSER, 23, 0);
             doRegister(pipeline, Range::until(beta::b1_2, release::snap_12w07a), &Blocks::SANDSTONE, 24, 0);
             doRegister(pipeline, Range::until(beta::b1_2, release::snap_12w07a), &Blocks::NOTE_BLOCK, 25, 0);
-            doRegister(pipeline, Range::until(beta::b1_2, release::snap_12w07a), &Blocks::BIRCH_LOG, 17, 2);
-            doRegister(pipeline, Range::until(beta::b1_2, release::snap_12w07a), &Blocks::BIRCH_LEAVES, 18, 2);
+
+            const auto *oakLogBlock = registry.getBlock(&Blocks::OAK_LOG);
+            const auto *spruceLogBlock = registry.getBlock(&Blocks::SPRUCE_LOG);
+            const auto *birchLogBlock = registry.getBlock(&Blocks::BIRCH_LOG);
+            pipeline.registerTypeRule(common::pipeline::BlockPipelineRuleFactory::createRule<block::data::NumericBlockData>(
+                Range::until(beta::b1_2, release::snap_12w07a), 0, [](const block::data::NumericBlockData *d) { return d->getId() == 17; },
+                [oakLogBlock, spruceLogBlock, birchLogBlock](const level::block::Block *blk) { return blk == oakLogBlock || blk == spruceLogBlock || blk == birchLogBlock; },
+                [oakLogBlock, spruceLogBlock, birchLogBlock](const block::data::NumericBlockData *d) {
+                    switch (d->getData() & 0x3) {
+                    case 1:
+                        return spruceLogBlock;
+                    case 2:
+                        return birchLogBlock;
+                    default:
+                        return oakLogBlock;
+                    }
+                },
+                [spruceLogBlock, birchLogBlock](const level::block::Block *blk) {
+                    uint8_t data = 0;
+                    if (blk == spruceLogBlock) {
+                        data = 1;
+                    } else if (blk == birchLogBlock) {
+                        data = 2;
+                    }
+                    return std::make_unique<block::data::NumericBlockData>(17, data);
+                }));
+
+            const auto *oakLeavesBlock = registry.getBlock(&Blocks::OAK_LEAVES);
+            const auto *spruceLeavesBlock = registry.getBlock(&Blocks::SPRUCE_LEAVES);
+            const auto *birchLeavesBlock = registry.getBlock(&Blocks::BIRCH_LEAVES);
+            pipeline.registerTypeRule(common::pipeline::BlockPipelineRuleFactory::createRule<block::data::NumericBlockData>(
+                Range::until(beta::b1_2, release::snap_12w07a), 0, [](const block::data::NumericBlockData *d) { return d->getId() == 18; },
+                [oakLeavesBlock, spruceLeavesBlock, birchLeavesBlock](const level::block::Block *blk) {
+                    return blk == oakLeavesBlock || blk == spruceLeavesBlock || blk == birchLeavesBlock;
+                },
+                [oakLeavesBlock, spruceLeavesBlock, birchLeavesBlock](const block::data::NumericBlockData *d) {
+                    switch (d->getData() & 0x3) {
+                    case 1:
+                        return spruceLeavesBlock;
+                    case 2:
+                        return birchLeavesBlock;
+                    default:
+                        return oakLeavesBlock;
+                    }
+                },
+                [spruceLeavesBlock, birchLeavesBlock](const level::block::Block *blk) {
+                    uint8_t data = 0;
+                    if (blk == spruceLeavesBlock) {
+                        data = 1;
+                    } else if (blk == birchLeavesBlock) {
+                        data = 2;
+                    }
+
+                    return std::make_unique<block::data::NumericBlockData>(18, data);
+                }));
+
             doRegister(pipeline, Range::until(beta::b1_2, release::snap_12w07a), &Blocks::WHITE_WOOL, 35, 0);
             doRegister(pipeline, Range::until(beta::b1_2, release::snap_12w07a), &Blocks::ORANGE_WOOL, 35, 1);
             doRegister(pipeline, Range::until(beta::b1_2, release::snap_12w07a), &Blocks::MAGENTA_WOOL, 35, 2);
@@ -43,11 +99,6 @@ namespace lodestone::minecraft::java::registrar {
             doRegister(pipeline, Range::until(beta::b1_2, release::snap_12w07a), &Blocks::GREEN_WOOL, 35, 13);
             doRegister(pipeline, Range::until(beta::b1_2, release::snap_12w07a), &Blocks::RED_WOOL, 35, 14);
             doRegister(pipeline, Range::until(beta::b1_2, release::snap_12w07a), &Blocks::BLACK_WOOL, 35, 15);
-            // m_blockIo.removeBlock(beta::b1_2, &Blocks::CHARTREUSE_WOOL);
-            // m_blockIo.removeBlock(beta::b1_2, &Blocks::SPRING_GREEN_WOOL);
-            // m_blockIo.removeBlock(beta::b1_2, &Blocks::CAPRI_WOOL);
-            // m_blockIo.removeBlock(beta::b1_2, &Blocks::ULTRAMARINE_WOOL);
-            // m_blockIo.removeBlock(beta::b1_2, &Blocks::VIOLET_WOOL);
 
             doRegister(pipeline, Range::until(beta::b1_3, release::snap_12w07a), &Blocks::BED, 26, 0);
             doRegister(pipeline, Range::until(beta::b1_3, release::snap_12w07a), &Blocks::REDSTONE_REPEATER, 93, 0);
@@ -58,9 +109,37 @@ namespace lodestone::minecraft::java::registrar {
             doRegister(pipeline, Range::until(beta::b1_3, release::snap_12w07a), &Blocks::DOUBLE_SMOOTH_STONE_SLAB, 43, 0);
             doRegister(pipeline, Range::until(beta::b1_3, release::snap_12w07a), &Blocks::SMOOTH_STONE_SLAB, 44, 0);
 
-            doRegister(pipeline, Range::until(beta::b1_4, release::snap_12w07a), &Blocks::APRIL_FOOLS_CHEST, 95, 0); // NOTE in 1.7.10 this ID is replaced with stained glass, so we actually will convert this to chest block entity.
-            doRegister(pipeline, Range::until(beta::b1_5, release::snap_12w07a), &Blocks::SPRUCE_SAPLING, 6, 1);
-            doRegister(pipeline, Range::until(beta::b1_5, release::snap_12w07a), &Blocks::BIRCH_SAPLING, 6, 2);
+            doRegister(pipeline, Range::until(beta::b1_4, release::snap_12w07a), &Blocks::APRIL_FOOLS_CHEST, 95,
+                       0); // NOTE in 1.7.10 this ID is replaced with stained glass, so we actually will convert this to chest block entity.
+
+            const auto *oakSaplingBlock = registry.getBlock(&Blocks::OAK_SAPLING);
+            const auto *spruceSaplingBlock = registry.getBlock(&Blocks::SPRUCE_SAPLING);
+            const auto *birchSaplingBlock = registry.getBlock(&Blocks::BIRCH_SAPLING);
+            pipeline.registerTypeRule(common::pipeline::BlockPipelineRuleFactory::createRule<block::data::NumericBlockData>(
+                Range::until(beta::b1_5, release::snap_12w07a), 0, [](const block::data::NumericBlockData *d) { return d->getId() == 6; },
+                [oakSaplingBlock, spruceSaplingBlock, birchSaplingBlock](const level::block::Block *blk) {
+                    return blk == oakSaplingBlock || blk == spruceSaplingBlock || blk == birchSaplingBlock;
+                },
+                [oakSaplingBlock, spruceSaplingBlock, birchSaplingBlock](const block::data::NumericBlockData *d) {
+                    switch (d->getData() & 0x3) {
+                    case 1:
+                        return spruceSaplingBlock;
+                    case 2:
+                        return birchSaplingBlock;
+                    default:
+                        return oakSaplingBlock;
+                    }
+                },
+                [spruceSaplingBlock, birchSaplingBlock](const level::block::Block *blk) {
+                    uint8_t data = 0;
+                    if (blk == spruceSaplingBlock) {
+                        data = 1;
+                    } else if (blk == birchSaplingBlock) {
+                        data = 2;
+                    }
+                    return std::make_unique<block::data::NumericBlockData>(6, data);
+                }));
+
             doRegister(pipeline, Range::until(beta::b1_5, release::snap_12w07a), &Blocks::POWERED_RAIL, 27, 0);
             doRegister(pipeline, Range::until(beta::b1_5, release::snap_12w07a), &Blocks::DETECTOR_RAIL, 28, 0);
             doRegister(pipeline, Range::until(beta::b1_5, release::snap_12w07a), &Blocks::COBWEB, 30, 0);

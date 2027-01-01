@@ -32,11 +32,11 @@ namespace lodestone::minecraft::java::anvil::jungle::region {
         std::vector<common::region::RegionChunkIndice> locations;
         locations.reserve(CHUNK_COUNT);
 
-        bio::container::FixedArray<uint8_t> locs = bio::container::FixedArray<uint8_t>(CHUNK_COUNT * 4);
-        bis.readInto(locs.startPtr(), CHUNK_COUNT * 4);
+        bio::container::FixedArray<uint8_t> locs = bio::container::FixedArray<uint8_t>(CHUNK_COUNT * sizeof(uint32_t));
+        bis.readInto(locs.startPtr(), CHUNK_COUNT * sizeof(uint32_t));
 
-        bio::container::FixedArray<uint8_t> timestamps = bio::container::FixedArray<uint8_t>(CHUNK_COUNT * 4);
-        bis.readInto(timestamps.startPtr(), CHUNK_COUNT * 4);
+        bio::container::FixedArray<uint8_t> timestamps = bio::container::FixedArray<uint8_t>(CHUNK_COUNT * sizeof(uint32_t));
+        bis.readInto(timestamps.startPtr(), CHUNK_COUNT * sizeof(uint32_t));
 
         bio::buffer::BinaryBuffer locBuf(locs);
         bio::buffer::BinaryBuffer timeBuf(timestamps);

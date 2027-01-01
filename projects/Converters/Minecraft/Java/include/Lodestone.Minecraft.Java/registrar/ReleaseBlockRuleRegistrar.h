@@ -11,19 +11,85 @@
 #include <Lodestone.Minecraft.Common/registrar/BlockRuleRegistrar.h>
 namespace lodestone::minecraft::java::registrar {
     class ReleaseBlockRuleRegistrar : public common::registrar::IBlockRuleRegistrar<block::data::ExtendedNumericBlockData, JavaBlockConversionPipeline> {
-    public:
+      public:
         static void doRegisterAll(java::JavaBlockConversionPipeline &pipeline) {
             using Blocks = common::block::Blocks;
             namespace release = java::versions::release;
+
+            auto &registry = level::block::BlockRegistry::getInstance();
 
             // NOTE: anvil uses 8bit per block, 8 bit plus 4 bit extended block id (extended stored elsewhere)
             // new blocks
             doRegister(pipeline, Range::from(release::r1_2_1), &Blocks::REDSTONE_LAMP, 123, 0);
             doRegister(pipeline, Range::from(release::r1_2_1), &Blocks::CHISELED_STONE_BRICKS, 98, 3);
-            doRegister(pipeline, Range::from(release::r1_2_1), &Blocks::OAK_LOG, 17, 0);
-            doRegister(pipeline, Range::from(release::r1_2_1), &Blocks::OAK_LEAVES, 18, 0);
-            doRegister(pipeline, Range::from(release::r1_2_1), &Blocks::BIRCH_LOG, 17, 2);
-            doRegister(pipeline, Range::from(release::r1_2_1), &Blocks::BIRCH_LEAVES, 18, 2);
+
+            const auto *oakLogBlock = registry.getBlock(&Blocks::OAK_LOG);
+            const auto *spruceLogBlock = registry.getBlock(&Blocks::SPRUCE_LOG);
+            const auto *birchLogBlock = registry.getBlock(&Blocks::BIRCH_LOG);
+            const auto *jungleLogBlock = registry.getBlock(&Blocks::JUNGLE_LOG);
+            pipeline.registerTypeRule(common::pipeline::BlockPipelineRuleFactory::createRule<block::data::ExtendedNumericBlockData>(
+                Range::from(release::r1_2_1), 0, [](const block::data::ExtendedNumericBlockData *d) { return d->getId() == 17; },
+                [birchLogBlock, oakLogBlock, spruceLogBlock, jungleLogBlock](const level::block::Block *blk) {
+                    return blk == oakLogBlock || blk == spruceLogBlock || blk == birchLogBlock || blk == jungleLogBlock;
+                },
+                [birchLogBlock, oakLogBlock, spruceLogBlock, jungleLogBlock](const block::data::ExtendedNumericBlockData *d) {
+                    switch (d->getData() & 0x3) {
+                    case 1:
+                        return spruceLogBlock;
+                    case 2:
+                        return birchLogBlock;
+                    case 3:
+                        return jungleLogBlock;
+                    default:
+                        return oakLogBlock;
+                    }
+                },
+                [birchLogBlock, jungleLogBlock, spruceLogBlock](const level::block::Block *blk) {
+                    uint8_t data = 0;
+                    if (blk == spruceLogBlock) {
+                        data = 1;
+                    } else if (blk == birchLogBlock) {
+                        data = 2;
+                    } else if (blk == jungleLogBlock) {
+                        data = 3;
+                    }
+
+                    return std::make_unique<block::data::ExtendedNumericBlockData>(17, data);
+                }));
+
+            const auto *oakLeavesBlock = registry.getBlock(&Blocks::OAK_LEAVES);
+            const auto *spruceLeavesBlock = registry.getBlock(&Blocks::SPRUCE_LEAVES);
+            const auto *birchLeavesBlock = registry.getBlock(&Blocks::BIRCH_LEAVES);
+            const auto *jungleLeavesBlock = registry.getBlock(&Blocks::JUNGLE_LEAVES);
+            pipeline.registerTypeRule(common::pipeline::BlockPipelineRuleFactory::createRule<block::data::ExtendedNumericBlockData>(
+                Range::from(release::r1_2_1), 0, [](const block::data::ExtendedNumericBlockData *d) { return d->getId() == 18; },
+                [birchLeavesBlock, oakLeavesBlock, spruceLeavesBlock, jungleLeavesBlock](const level::block::Block *blk) {
+                    return blk == oakLeavesBlock || blk == spruceLeavesBlock || blk == birchLeavesBlock || blk == jungleLeavesBlock;
+                },
+                [birchLeavesBlock, oakLeavesBlock, spruceLeavesBlock, jungleLeavesBlock](const block::data::ExtendedNumericBlockData *d) {
+                    switch (d->getData() & 0x3) { // TODO other flags too but this is for instance rule
+                    case 1:
+                        return spruceLeavesBlock;
+                    case 2:
+                        return birchLeavesBlock;
+                    case 3:
+                        return jungleLeavesBlock;
+                    default:
+                        return oakLeavesBlock;
+                    }
+                },
+                [birchLeavesBlock, spruceLeavesBlock, jungleLeavesBlock](const level::block::Block *blk) {
+                    uint8_t data = 0; // TODO other flags too but this is for instance rule
+                    if (blk == spruceLeavesBlock) {
+                        data = 1;
+                    } else if (blk == birchLeavesBlock) {
+                        data = 2;
+                    } else if (blk == jungleLeavesBlock) {
+                        data = 3;
+                    }
+
+                    return std::make_unique<block::data::ExtendedNumericBlockData>(18, data);
+                }));
 
             // id change
             doRegister(pipeline, Range::from(release::r1_2_1), &level::block::Blocks::NONE, 0, 0);
