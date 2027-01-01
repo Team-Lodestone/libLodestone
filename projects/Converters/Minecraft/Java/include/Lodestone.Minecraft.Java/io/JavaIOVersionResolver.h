@@ -485,7 +485,7 @@ namespace lodestone::minecraft::java::io {
             {
                 .identifier = &identifiers::MCLEVEL_LEVEL_IO,
                 .ranges = {
-                    {.first = versions::indev::in20091223_1457, .last = versions::indev::in20100219}
+                    {.first = versions::indev::in20091223_0040, .last = versions::indev::in20100219}
                 },
                 .type = conversion::io::interfaces::SaveType::Level,
 
