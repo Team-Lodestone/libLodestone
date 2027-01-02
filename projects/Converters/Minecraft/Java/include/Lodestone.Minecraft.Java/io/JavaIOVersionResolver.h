@@ -23,6 +23,7 @@
 #include "Lodestone.Minecraft.Java/support/indev/io/McLevelLevelIo.h"
 #include "Lodestone.Minecraft.Java/support/infdev/io/InfdevWorldIo.h"
 #include "Lodestone.Minecraft.Java/support/mcregion/io/McRegionWorldIo.h"
+#include <libnbt++/io/ozlibstream.h>
 
 namespace lodestone::minecraft::java::io {
     namespace options {
@@ -42,7 +43,7 @@ namespace lodestone::minecraft::java::io {
         Version last;
 
         [[nodiscard]]
-        constexpr bool contains(const Version version) const {
+        constexpr bool contains(const Version &version) const {
             return version >= first && version <= last;
         }
     };
@@ -59,7 +60,7 @@ namespace lodestone::minecraft::java::io {
         std::function<lodestone::common::safety::Status<>(const options::JavaWriteOptions &, level::world::World &)> write;
 
         [[nodiscard]]
-        bool supports(const Version version) const {
+        bool supports(const Version &version) const {
             for (const auto &range : ranges) {
                 if (range.contains(version))
                     return true;
@@ -81,7 +82,7 @@ namespace lodestone::minecraft::java::io {
         std::function<lodestone::common::safety::Status<>(const options::JavaWriteOptions &, level::Level &)> write;
 
         [[nodiscard]]
-        bool supports(const Version version) const {
+        bool supports(const Version &version) const {
             for (const auto &range : ranges) {
                 if (range.contains(version))
                     return true;
@@ -128,24 +129,23 @@ namespace lodestone::minecraft::java::io {
 
              .read =
                  [](const options::JavaReadOptions &options) {
-                     const auto *io = conversion::registry::WorldIORegistry::getInstance().getAs<const support::infdev::io::InfdevWorldIo>(identifiers::INF_624_WORLD_IO);
+                     const auto *io = conversion::registry::WorldIORegistry::getInstance().getAs<const InfdevWorldIo>(identifiers::INF_624_WORLD_IO);
 
                      if (!io)
                          throw std::runtime_error("Infdev 20100624 WorldIO unavailable");
 
-                     return io->read(common::conversion::io::options::presets::CommonFilesystemOptions{conversion::io::options::fs::FilesystemPathOptions{options.path},
-                                                                                                       conversion::io::options::versioned::VersionedOptions{options.version}});
+                     return io->read(CommonFilesystemOptions{conversion::io::options::fs::FilesystemPathOptions{options.path},
+                                                             conversion::io::options::versioned::VersionedOptions{options.version}});
                  },
              .write =
                  [](const options::JavaWriteOptions &options, level::world::World &wld) {
-                     const auto *io = conversion::registry::WorldIORegistry::getInstance().getAs<const support::infdev::io::InfdevWorldIo>(identifiers::INF_624_WORLD_IO);
+                     const auto *io = conversion::registry::WorldIORegistry::getInstance().getAs<const InfdevWorldIo>(identifiers::INF_624_WORLD_IO);
 
                      if (!io)
                          throw std::runtime_error("Infdev 20100624 WorldIO unavailable");
 
-                     return io->write(&wld,
-                                      common::conversion::io::options::presets::CommonFilesystemOptions{conversion::io::options::fs::FilesystemPathOptions{options.path},
-                                                                                                        conversion::io::options::versioned::VersionedOptions{options.version}});
+                     return io->write(&wld, CommonFilesystemOptions{conversion::io::options::fs::FilesystemPathOptions{options.path},
+                                                                    conversion::io::options::versioned::VersionedOptions{options.version}});
                  }},
 
             // Alpha
@@ -160,8 +160,8 @@ namespace lodestone::minecraft::java::io {
                      if (!io)
                          throw std::runtime_error("Alpha WorldIO unavailable");
 
-                     return io->read(common::conversion::io::options::presets::CommonFilesystemOptions{conversion::io::options::fs::FilesystemPathOptions{options.path},
-                                                                                                       conversion::io::options::versioned::VersionedOptions{options.version}});
+                     return io->read(CommonFilesystemOptions{conversion::io::options::fs::FilesystemPathOptions{options.path},
+                                                             conversion::io::options::versioned::VersionedOptions{options.version}});
                  },
 
              .write =
@@ -171,9 +171,8 @@ namespace lodestone::minecraft::java::io {
                      if (!io)
                          throw std::runtime_error("Alpha WorldIO unavailable");
 
-                     return io->write(&wld,
-                                      common::conversion::io::options::presets::CommonFilesystemOptions{conversion::io::options::fs::FilesystemPathOptions{options.path},
-                                                                                                        conversion::io::options::versioned::VersionedOptions{options.version}});
+                     return io->write(&wld, CommonFilesystemOptions{conversion::io::options::fs::FilesystemPathOptions{options.path},
+                                                                    conversion::io::options::versioned::VersionedOptions{options.version}});
                  }},
 
             // McRegion
@@ -188,8 +187,8 @@ namespace lodestone::minecraft::java::io {
                      if (!io)
                          throw std::runtime_error("McRegion WorldIO unavailable");
 
-                     return io->read(common::conversion::io::options::presets::CommonFilesystemOptions{conversion::io::options::fs::FilesystemPathOptions{options.path},
-                                                                                                       conversion::io::options::versioned::VersionedOptions{options.version}});
+                     return io->read(CommonFilesystemOptions{conversion::io::options::fs::FilesystemPathOptions{options.path},
+                                                             conversion::io::options::versioned::VersionedOptions{options.version}});
                  },
 
              .write =
@@ -199,9 +198,8 @@ namespace lodestone::minecraft::java::io {
                      if (!io)
                          throw std::runtime_error("McRegion WorldIO unavailable");
 
-                     return io->write(&wld,
-                                      common::conversion::io::options::presets::CommonFilesystemOptions{conversion::io::options::fs::FilesystemPathOptions{options.path},
-                                                                                                        conversion::io::options::versioned::VersionedOptions{options.version}});
+                     return io->write(&wld, CommonFilesystemOptions{conversion::io::options::fs::FilesystemPathOptions{options.path},
+                                                                    conversion::io::options::versioned::VersionedOptions{options.version}});
                  }},
             // Anvil Jungle (r1.1+)
             {.identifier = &identifiers::ANVIL_JUNGLE_WORLD_IO,
@@ -216,8 +214,8 @@ namespace lodestone::minecraft::java::io {
                      if (!io)
                          throw std::runtime_error("Anvil WorldIO unavailable");
 
-                     return io->read(common::conversion::io::options::presets::CommonFilesystemOptions{conversion::io::options::fs::FilesystemPathOptions{options.path},
-                                                                                                       conversion::io::options::versioned::VersionedOptions{options.version}});
+                     return io->read(CommonFilesystemOptions{conversion::io::options::fs::FilesystemPathOptions{options.path},
+                                                             conversion::io::options::versioned::VersionedOptions{options.version}});
                  },
 
              .write =
@@ -228,9 +226,8 @@ namespace lodestone::minecraft::java::io {
                      if (!io)
                          throw std::runtime_error("Anvil WorldIO unavailable");
 
-                     return io->write(&wld,
-                                      common::conversion::io::options::presets::CommonFilesystemOptions{conversion::io::options::fs::FilesystemPathOptions{options.path},
-                                                                                                        conversion::io::options::versioned::VersionedOptions{options.version}});
+                     return io->write(&wld, CommonFilesystemOptions{conversion::io::options::fs::FilesystemPathOptions{options.path},
+                                                                    conversion::io::options::versioned::VersionedOptions{options.version}});
                  }}};
 
         [[nodiscard]]
@@ -262,16 +259,16 @@ namespace lodestone::minecraft::java::io {
                      std::ifstream strm(options.path, std::ios::binary);
                      zlib::izlibstream zstrm(strm);
 
-                     return io->read(common::conversion::io::options::presets::CommonReadOptions{conversion::io::options::fs::file::FileReaderOptions{zstrm},
-                                                                                                 conversion::io::options::versioned::VersionedOptions{options.version}});
+                     return io->read(
+                         CommonReadOptions{conversion::io::options::fs::file::FileReaderOptions{zstrm}, conversion::io::options::versioned::VersionedOptions{options.version}});
                  },
              .write =
                  [](const options::JavaWriteOptions &options, level::Level &level) {
                      const auto *io = conversion::registry::LevelIORegistry::getInstance().getAs<const support::classic::minev1::io::MineV1LevelIo>(identifiers::MINEV1_LEVEL_IO);
 
                      std::ofstream os(options.path, std::ios::binary);
-                     return io->write(&level, common::conversion::io::options::presets::CommonWriteOptions{conversion::io::options::fs::file::FileWriterOptions{os},
-                                                                                                           conversion::io::options::versioned::VersionedOptions{options.version}});
+                     return io->write(&level, CommonWriteOptions{conversion::io::options::fs::file::FileWriterOptions{os},
+                                                                 conversion::io::options::versioned::VersionedOptions{options.version}});
                  }},
 
             // Mine v2
@@ -289,10 +286,21 @@ namespace lodestone::minecraft::java::io {
                      std::ifstream strm(options.path, std::ios::binary);
                      zlib::izlibstream zstrm(strm);
 
-                     return io->read(common::conversion::io::options::presets::CommonReadOptions{conversion::io::options::fs::file::FileReaderOptions{zstrm},
-                                                                                                 conversion::io::options::versioned::VersionedOptions{options.version}});
+                     return io->read(
+                         CommonReadOptions{conversion::io::options::fs::file::FileReaderOptions{zstrm}, conversion::io::options::versioned::VersionedOptions{options.version}});
                  },
-             .write = [](const options::JavaWriteOptions &options, level::Level &level) -> lodestone::common::safety::Status<> { throw std::runtime_error("Not implemented!"); }},
+             .write = [](const options::JavaWriteOptions &options, level::Level &level) -> lodestone::common::safety::Status<> {
+                 const auto *io = conversion::registry::LevelIORegistry::getInstance().getAs<const support::classic::minev2::io::MineV2LevelIo>(identifiers::MINEV2_LEVEL_IO);
+
+                 if (!io)
+                     throw std::runtime_error("Mine V2 LevelIO unavailable");
+
+                 std::ofstream strm(options.path, std::ios::binary);
+                 zlib::ozlibstream zstrm(strm);
+
+                 return io->write(&level, CommonWriteOptions{conversion::io::options::fs::file::FileWriterOptions{zstrm},
+                                                             conversion::io::options::versioned::VersionedOptions{options.version}});
+             }},
 
             // Mine v3
             // TODO: Enable when Mine v3 support is finalized.
@@ -307,7 +315,7 @@ namespace lodestone::minecraft::java::io {
 
             // Indev
             {.identifier = &identifiers::MCLEVEL_LEVEL_IO,
-             .ranges = {{.first = versions::indev::in20091223_0040, .last = versions::indev::in20100219}},
+             .ranges = {{.first = versions::indev::in20091223_0040, .last = versions::indev::in20100223}},
              .type = conversion::io::interfaces::SaveType::Level,
 
              .read =
@@ -320,11 +328,20 @@ namespace lodestone::minecraft::java::io {
                      std::ifstream strm(options.path, std::ios::binary);
                      zlib::izlibstream zstrm(strm);
 
-                     return io->read(common::conversion::io::options::presets::CommonReadOptions{conversion::io::options::fs::file::FileReaderOptions{zstrm},
-                                                                                                 conversion::io::options::versioned::VersionedOptions{options.version}});
+                     return io->read(
+                         CommonReadOptions{conversion::io::options::fs::file::FileReaderOptions{zstrm}, conversion::io::options::versioned::VersionedOptions{options.version}});
                  },
              .write = [](const options::JavaWriteOptions &options, level::Level &level) -> lodestone::common::safety::Status<> {
-                 throw new std::runtime_error("McLevel LevelIO unavailable");
+                 const auto *io = conversion::registry::LevelIORegistry::getInstance().getAs<const support::indev::io::McLevelLevelIo>(identifiers::MCLEVEL_LEVEL_IO);
+
+                 if (!io)
+                     throw std::runtime_error("McLevel LevelIO unavailable");
+
+                 std::ofstream strm(options.path, std::ios::binary);
+                 zlib::ozlibstream zstrm(strm, Z_DEFAULT_COMPRESSION, true);
+
+                 return io->write(&level, support::indev::io::McLevelLevelIo::WriteOptions{conversion::io::options::fs::file::FileWriterOptions{zstrm},
+                                                                                           conversion::io::options::versioned::VersionedOptions{options.version}});
              }}};
 
         [[nodiscard]]
