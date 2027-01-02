@@ -3,6 +3,4 @@
 //
 #include "Lodestone.Level/properties/ReflectiveProperties.h"
 
-std::unique_ptr<lodestone::level::properties::AbstractProperty> lodestone::level::properties::ReflectiveProperties::getProperty(const std::string &name) {
-    return nullptr;
-}
+std::unique_ptr<lodestone::level::properties::AbstractProperty> lodestone::level::properties::ReflectiveProperties::getProperty(const std::string &name) { return nullptr; }

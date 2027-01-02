@@ -16,8 +16,8 @@
 #include <zlib.h>
 
 #include "Lodestone.Minecraft.Java/Identifiers.h"
-#include "Lodestone.Minecraft.Java/support/mcregion/io/McRegionChunkIo.h"
 #include "Lodestone.Minecraft.Java/support/mcregion/McRegionChunk.h"
+#include "Lodestone.Minecraft.Java/support/mcregion/io/McRegionChunkIo.h"
 #include <Lodestone.Minecraft.Common/region/Region.h>
 
 #include <BinaryIO/stream/BinaryInputStream.h>
@@ -28,13 +28,12 @@
 #include <BinaryIO/stream/BinaryOutputStream.h>
 #include <libnbt++/io/ozlibstream.h>
 
-namespace lodestone::minecraft::java::mcregion::region {
+namespace lodestone::minecraft::java::support::mcregion::io {
 
-    lodestone::common::safety::Result<std::unique_ptr<common::region::Region>>
-    McRegionRegionIO::read(const ReadOptions &options) const {
+    lodestone::common::safety::Result<std::unique_ptr<common::region::Region>> McRegionRegionIO::read(const ReadOptions &options) const {
         bio::stream::BinaryInputStream bis(options.input);
 
-        const chunk::McRegionChunkIO *chunkIo = this->getByRelation<&conversion::identifiers::CHUNK_IO>();
+        const io::McRegionChunkIO *chunkIo = this->getByRelation<&conversion::identifiers::CHUNK_IO>();
 
         std::unique_ptr<common::region::Region> region = std::make_unique<McRegionRegion>(options.coords);
 
@@ -73,12 +72,12 @@ namespace lodestone::minecraft::java::mcregion::region {
             case common::region::ZLIB: {
                 zlib::izlibstream strm(bis.getStream());
 
-                auto c = chunkIo->read(chunk::McRegionChunkIO::ReadOptions{strm, options.version});
+                auto c = chunkIo->read(io::McRegionChunkIO::ReadOptions{strm, options.version});
                 if (!c) {
                     continue;
                 }
 
-                std::unique_ptr<chunk::McRegionChunk> cc = lodestone::common::util::casts::dynamic_unique_pointer_cast<chunk::McRegionChunk>(std::move(*c));
+                std::unique_ptr<McRegionChunk> cc = lodestone::common::util::casts::dynamic_unique_pointer_cast<McRegionChunk>(std::move(*c));
                 region->addChunk(std::move(cc));
 
                 break;
@@ -123,11 +122,8 @@ namespace lodestone::minecraft::java::mcregion::region {
 
                 // create z stream
                 zlib::ozlibstream zs(bos.getStream());
-                const auto res = chunkIo->write(ch, chunk::McRegionChunkIO::WriteOptions{
-                    common::conversion::io::options::ChunkOptions { { cx, cz } },
-                    zs,
-                    options.version
-                }); // write w/ zlib
+                const auto res =
+                    chunkIo->write(ch, io::McRegionChunkIO::WriteOptions{common::conversion::io::options::ChunkOptions{{cx, cz}}, zs, options.version}); // write w/ zlib
                 zs.close();
 
                 if (!res) {
@@ -169,4 +165,4 @@ namespace lodestone::minecraft::java::mcregion::region {
 
         return {}; // TODO error handling
     }
-} // namespace lodestone::minecraft::java::mcregion::region
+} // namespace lodestone::minecraft::java::support::mcregion::io

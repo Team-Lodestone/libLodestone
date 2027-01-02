@@ -13,6 +13,6 @@ namespace lodestone::conversion::io::options::fs::file {
 
         explicit(false) FileReaderOptions(std::istream &input) : input(input) {}
     };
-}
+} // namespace lodestone::conversion::io::options::fs::file
 
 #endif // LODESTONE_FILEREADEROPTIONS_H

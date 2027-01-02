@@ -14,16 +14,16 @@
 #include <Lodestone.Minecraft.Common/conversion/io/ObjectIOs.h>
 #include <Lodestone.Minecraft.Common/region/Region.h>
 
-namespace lodestone::minecraft::java::anvil::jungle::region {
+namespace lodestone::minecraft::java::support::anvil::jungle::io {
     using namespace common::conversion::io::options::presets;
 
     using conversion::registry::IORegistryRelations;
     using conversion::registry::RegistryRelation;
 
-    class JungleAnvilRegionIO : public common::conversion::io::RegionIO<&identifiers::ANVIL_JUNGLE_REGION_IO, const CommonChunkReadOptions<Version>, const CommonChunkWriteOptions<Version>>,
-    IORegistryRelations<
-        RegistryRelation<&conversion::identifiers::CHUNK_IO, const chunk::JungleAnvilChunkIO, &identifiers::ANVIL_JUNGLE_CHUNK_IO, conversion::registry::ChunkIORegistry>
-        > {
+    class JungleAnvilRegionIO
+        : public common::conversion::io::RegionIO<&identifiers::ANVIL_JUNGLE_REGION_IO, const CommonChunkReadOptions<Version>, const CommonChunkWriteOptions<Version>>,
+          IORegistryRelations<
+              RegistryRelation<&conversion::identifiers::CHUNK_IO, const io::JungleAnvilChunkIO, &identifiers::ANVIL_JUNGLE_CHUNK_IO, conversion::registry::ChunkIORegistry>> {
       public:
         static constexpr int CHUNK_COUNT = 1024;
         static constexpr int SECTOR_SIZE = 4096;
@@ -35,6 +35,6 @@ namespace lodestone::minecraft::java::anvil::jungle::region {
         // the chunks
         lodestone::common::safety::Status<> write(level::Level *c, const WriteOptions &options) const override;
     };
-} // namespace lodestone::minecraft::java::anvil::jungle::region
+} // namespace lodestone::minecraft::java::support::anvil::jungle::io
 
 #endif // LODESTONE_ANVILREGIONIO_H

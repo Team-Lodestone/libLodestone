@@ -18,14 +18,14 @@ namespace lodestone::minecraft::java {
     enum class PreClassicStage : std::uint32_t;
 }
 
-namespace lodestone::minecraft::java::classic::minev1 {
+namespace lodestone::minecraft::java::support::classic::minev1::io {
     using namespace common::conversion::io::options::presets;
 
     using lodestone::conversion::registry::IORegistryRelations;
     using lodestone::conversion::registry::RegistryRelation;
 
     class MineV1LevelIo : public conversion::io::LevelIO<&identifiers::MINEV1_LEVEL_IO, const CommonReadOptions<Version>, const CommonWriteOptions<Version>> {
-    public:
+      public:
         static constexpr int WIDTH = 256;
         static constexpr int HEIGHT = 64;
         static constexpr int DEPTH = 256;
@@ -33,6 +33,6 @@ namespace lodestone::minecraft::java::classic::minev1 {
         lodestone::common::safety::Result<std::unique_ptr<level::Level>> read(const ReadOptions &options) const override;
         lodestone::common::safety::Status<> write(level::Level *l, const WriteOptions &options) const override;
     };
-} // namespace lodestone::minecraft::java::classic::minev1
+} // namespace lodestone::minecraft::java::support::classic::minev1::io
 
 #endif // LODESTONE_MINEV1CHUNKIO_H

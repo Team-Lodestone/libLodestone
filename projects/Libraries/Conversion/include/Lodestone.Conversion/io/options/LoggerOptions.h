@@ -9,8 +9,8 @@
 #ifndef LODESTONE_LOGGEROPTIONS_H
 #define LODESTONE_LOGGEROPTIONS_H
 
-#include <Lodestone.Common/util/Logging.h>
 #include "Lodestone.Conversion/io/options/OptionsBuilder.h"
+#include <Lodestone.Common/util/Logging.h>
 
 #include <spdlog/spdlog.h>
 

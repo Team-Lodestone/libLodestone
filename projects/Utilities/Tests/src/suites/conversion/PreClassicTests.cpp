@@ -13,7 +13,8 @@
 
 namespace lodestone::tests::test {
     PreClassicTests::PreClassicTests() : tfw::test::suite::TestSuite("PreClassicTests") {
-        addTest<READ_PRECLASSIC_WORLD_ZERO, tests::ConversionTests::readLevelTest<minecraft::java::identifiers::MINEV1_LEVEL_IO, minecraft::java::classic::minev1::MineV1LevelIo>>(
+        addTest<READ_PRECLASSIC_WORLD_ZERO,
+                tests::ConversionTests::readLevelTest<minecraft::java::identifiers::MINEV1_LEVEL_IO, minecraft::java::support::classic::minev1::io::MineV1LevelIo>>(
             "Read Preclassic World (Zero)", minecraft::java::versions::pre_classic::rd132211, "worlds/PreclassicWorldZero.dat", true);
     }
 } // namespace lodestone::tests::test

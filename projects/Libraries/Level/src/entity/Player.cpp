@@ -13,8 +13,7 @@ namespace lodestone::level::entity {
 
     void Player::setLevel(level::Level *level, const bool resetCoords) {
         if (!level)
-            throw std::runtime_error(
-                "Attempted to move player into null level");
+            throw std::runtime_error("Attempted to move player into null level");
 
         if (this->m_currentLevel != level) {
             this->m_currentLevel = level;
@@ -29,13 +28,11 @@ namespace lodestone::level::entity {
 
     void Player::setWorld(world::World *world, const bool resetCoords) {
         if (!world)
-            throw std::runtime_error(
-                "Attempted to move player into null world");
+            throw std::runtime_error("Attempted to move player into null world");
 
         this->m_world = world;
 
-        if (!(this->m_currentLevel &&
-              this->m_currentLevel->getWorld() == world)) {
+        if (!(this->m_currentLevel && this->m_currentLevel->getWorld() == world)) {
             this->m_currentLevel = world->getDefaultLevel();
             if (resetCoords) {
                 this->resetCoords();
@@ -43,9 +40,7 @@ namespace lodestone::level::entity {
         }
     }
 
-    const common::registry::Identifier *Player::getType() const {
-        return &PLAYER;
-    }
+    const common::registry::Identifier *Player::getType() const { return &PLAYER; }
 
     Level *Player::getLevel() const { return m_currentLevel; }
 
@@ -54,10 +49,8 @@ namespace lodestone::level::entity {
     void Player::respawn(const bool inDefaultLevel) {
         this->resetCoords();
 
-        if (const world::World *wld = getWorld();
-            inDefaultLevel && wld && wld->getDefaultLevel()) {
-            this->position =
-                static_cast<types::Vec3d>(wld->getDefaultLevel()->getSpawnPos());
+        if (const world::World *wld = getWorld(); inDefaultLevel && wld && wld->getDefaultLevel()) {
+            this->position = static_cast<types::Vec3d>(wld->getDefaultLevel()->getSpawnPos());
         } else if (const Level *lvl = this->getLevel(); lvl != nullptr) {
             this->position = static_cast<types::Vec3d>(lvl->getSpawnPos());
         } else {
@@ -80,17 +73,11 @@ namespace lodestone::level::entity {
         //
         // Additionally, we don't check for collision, but this *probably* won't
         // be an issue as the game will reset it afterward anyway.
-        if (std::modf(this->position.y, &t) == 0 &&
-            lvl->getBlock(this->position.x, this->position.y - 1,
-                          this->position.z)
-                    .getBlock()->hasCollision())
+        if (std::modf(this->position.y, &t) == 0 && lvl->getBlock(this->position.x, this->position.y - 1, this->position.z).getBlock()->hasCollision())
             return true;
 
         return false;
     }
 
-    std::unique_ptr<level::properties::AbstractProperty>
-    Player::getProperty(const std::string &name) {
-        return nullptr;
-    }
+    std::unique_ptr<level::properties::AbstractProperty> Player::getProperty(const std::string &name) { return nullptr; }
 } // namespace lodestone::level::entity

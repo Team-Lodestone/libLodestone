@@ -8,18 +8,17 @@
 
 #include <Lodestone.Common/util/Logging.h>
 
-
 #include <Lodestone.Minecraft.Common/region/Region.h>
 
 #include "Lodestone.Minecraft.Java/Identifiers.h"
 #include "Lodestone.Minecraft.Java/LodestoneJava.h"
 #include "Lodestone.Minecraft.Java/support/anvil/jungle/JungleAnvilWorld.h"
-#include "Lodestone.Minecraft.Java/support/mcregion/io/McRegionPlayerIo.h"
-#include "Lodestone.Minecraft.Java/support/mcregion/io/McRegionRegionIo.h"
 #include "Lodestone.Minecraft.Java/support/anvil/jungle/io/JungleAnvilChunkIo.h"
 #include "Lodestone.Minecraft.Java/support/anvil/jungle/io/JungleAnvilRegionIo.h"
 #include "Lodestone.Minecraft.Java/support/mcregion/McRegionPlayer.h"
 #include "Lodestone.Minecraft.Java/support/mcregion/McRegionRegion.h"
+#include "Lodestone.Minecraft.Java/support/mcregion/io/McRegionPlayerIo.h"
+#include "Lodestone.Minecraft.Java/support/mcregion/io/McRegionRegionIo.h"
 #include <Lodestone.Threading/Threading.h>
 #include <libnbt++/io/izlibstream.h>
 #include <libnbt++/io/stream_reader.h>
@@ -31,9 +30,8 @@
 
 #include <fstream>
 
-namespace lodestone::minecraft::java::anvil::jungle::world {
-    lodestone::common::safety::Result<std::unique_ptr<level::world::World>> JungleAnvilWorldIo::read(const CommonFilesystemOptions<Version> &options)
-        const {
+namespace lodestone::minecraft::java::support::anvil::jungle::io {
+    lodestone::common::safety::Result<std::unique_ptr<level::world::World>> JungleAnvilWorldIo::read(const CommonFilesystemOptions<Version> &options) const {
         if (!std::filesystem::exists(options.path))
             throw std::system_error(std::make_error_code(std::errc::no_such_file_or_directory), options.path.string());
 
@@ -47,16 +45,14 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
             if (!d.is_directory() || !name.starts_with("DIM"))
                 continue;
 
-            const std::string nm =
-                name.substr(3, name.size() - 3); // remove dim
+            const std::string nm = name.substr(3, name.size() - 3); // remove dim
 
             int i = std::stoi(nm);
             dims.emplace(i, d.path());
         }
 
         level::types::Vec3i spawnPos = {0, 64, 0};
-        std::unique_ptr<level::world::World> world =
-            std::make_unique<level::world::World>();
+        std::unique_ptr<level::world::World> world = std::make_unique<level::world::World>();
         if (std::filesystem::exists(options.path / "level.dat")) {
             // TODO we can get DataVersion later and check for fields depending
             // on it another way is to just try to get fields and if they dont
@@ -68,12 +64,10 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
             nbt::io::stream_reader nbt(strm);
             auto [nm, tag] = nbt.read_compound();
 
-            nbt::tag_compound &data =
-                (tag.get()->at("Data").as<nbt::tag_compound>());
+            nbt::tag_compound &data = (tag.get()->at("Data").as<nbt::tag_compound>());
 
             std::string name = data["LevelName"].get().as<nbt::tag_string>();
-            std::unique_ptr<JungleAnvilWorld> w =
-                std::make_unique<JungleAnvilWorld>(name);
+            std::unique_ptr<JungleAnvilWorld> w = std::make_unique<JungleAnvilWorld>(name);
 
             // todo handle player tag
 
@@ -96,12 +90,10 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
             dat.close();
         }
 
-        if (std::filesystem::exists(options.path / "players") &&
-            std::filesystem::is_directory(options.path / "players")) {
+        if (std::filesystem::exists(options.path / "players") && std::filesystem::is_directory(options.path / "players")) {
 
             auto pio = this->getByRelation<&identifiers::NBT_PLAYER_IO>();
-            for (const auto &f :
-                 std::filesystem::directory_iterator(options.path / "players")) {
+            for (const auto &f : std::filesystem::directory_iterator(options.path / "players")) {
                 if (!std::filesystem::is_regular_file(f))
                     continue;
 
@@ -111,91 +103,64 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
                 nbt::io::stream_reader nbt(strm);
                 auto [nm, root] = nbt.read_compound();
 
-                auto res =
-                    pio->read(mcregion::player::McRegionNbtPlayerIO::ReadOptions {
-                            *root,
-                            options.version,
-                            f
-                    }); // todo return value?
+                auto res = pio->read(mcregion::io::McRegionNbtPlayerIO::ReadOptions{*root, options.version, f}); // todo return value?
 
                 LODESTONE_DEBUG((*res)->toString());
 
                 world->addPlayer(std::move(*res), false);
                 ifs.close();
-                 }
             }
+        }
 
-        const region::JungleAnvilRegionIO *io = this->getByRelation<&lodestone::minecraft::common::identifiers::io::REGION_IO>();
+        const JungleAnvilRegionIO *io = this->getByRelation<&lodestone::minecraft::common::identifiers::io::REGION_IO>();
 
         int t = 2;
         // do I need to call exists?
         for (auto [id, pth] : dims) {
-            if (!std::filesystem::exists(pth / "region") ||
-                !std::filesystem::is_directory(pth / "region"))
+            if (!std::filesystem::exists(pth / "region") || !std::filesystem::is_directory(pth / "region"))
                 continue;
 
-                LODESTONE_DEBUG(pth);
+            LODESTONE_DEBUG(pth);
 
-                level::Level *dim = new level::Level();
-                std::vector<std::filesystem::path> paths;
-                for (const auto &f : std::filesystem::directory_iterator(pth / "region")) {
-                    if (!std::filesystem::is_regular_file(f) || f.path().extension() != ".mca")
-                        continue;
+            level::Level *dim = new level::Level();
+            std::vector<std::filesystem::path> paths;
+            for (const auto &f : std::filesystem::directory_iterator(pth / "region")) {
+                if (!std::filesystem::is_regular_file(f) || f.path().extension() != ".mca")
+                    continue;
 
-                    paths.push_back(f);
-                }
+                paths.push_back(f);
+            }
 
-                THREADED_LOOP_START_VEC(paths, &io, &options, &dim)
-                    const level::coords::ChunkCoordinates coords =
-                        mcregion::region::McRegionRegion::getCoordsFromFilename(
-                            item.filename().string());
+            THREADED_LOOP_START_VEC(paths, &io, &options, &dim)
+            const level::coords::ChunkCoordinates coords = mcregion::McRegionRegion::getCoordsFromFilename(item.filename().string());
 
-                    std::ifstream ifs(item, std::ifstream::binary);
+            std::ifstream ifs(item, std::ifstream::binary);
 
-                    auto res =
-                        io->read(CommonChunkReadOptions<Version> {
-                            common::conversion::io::options::ChunkOptions {
-                                coords
-                            },
-                            CommonReadOptions {
-                                lodestone::conversion::io::options::fs::file::FileReaderOptions {
-                                    ifs
-                                },
-                                lodestone::conversion::io::options::versioned::VersionedOptions {
-                                    options.version
-                                }
-                            }
-                        }); // todo return value?
+            auto res = io->read(
+                CommonChunkReadOptions<Version>{common::conversion::io::options::ChunkOptions{coords},
+                                                CommonReadOptions{lodestone::conversion::io::options::fs::file::FileReaderOptions{ifs},
+                                                                  lodestone::conversion::io::options::versioned::VersionedOptions{options.version}}}); // todo return value?
 
-                    LODESTONE_DEBUG((*res)->toString());
+            LODESTONE_DEBUG((*res)->toString());
 
-                    dim->merge(std::move(*res));
-                    ifs.close();
-                THREADED_LOOP_END();
+            dim->merge(std::move(*res));
+            ifs.close();
+            THREADED_LOOP_END();
 
-                dim->setSpawnPos(
-                    spawnPos); // in beta, only worlds have the spawn position
-                // get dim (or temp name if conversion unknown)
-                lodestone::common::registry::Identifier d =
-                    mcregion::player::McRegionPlayer::dimensionIdToIdentifier(
-                        id);
+            dim->setSpawnPos(spawnPos); // in beta, only worlds have the spawn position
+            // get dim (or temp name if conversion unknown)
+            lodestone::common::registry::Identifier d = mcregion::McRegionPlayer::dimensionIdToIdentifier(id);
 
-                if (d == level::world::World::LevelIdentifiers::UNKNOWN)
-                    d = lodestone::common::registry::Identifier(
-                        "lodestone",
-                        ("unknown_dim_" + std::to_string(t)).c_str());
+            if (d == level::world::World::LevelIdentifiers::UNKNOWN)
+                d = lodestone::common::registry::Identifier("lodestone", ("unknown_dim_" + std::to_string(t)).c_str());
 
-                world->addLevel(
-                    d, std::unique_ptr<level::Level>(
-                           dim)); // todo move dimension id shit to world
+            world->addLevel(d, std::unique_ptr<level::Level>(dim)); // todo move dimension id shit to world
             t++;
-
 
             // move players to correct level otherwise they're stuck at correct
             // coords in diff level
             for (const auto &[name, plr] : world->getPlayers()) {
-                const mcregion::player::McRegionPlayer *p =
-                    dynamic_cast<mcregion::player::McRegionPlayer *>(plr.get());
+                const mcregion::McRegionPlayer *p = dynamic_cast<mcregion::McRegionPlayer *>(plr.get());
                 if (!p)
                     continue;
 
@@ -207,13 +172,11 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
         return world;
     }
 
-    lodestone::common::safety::Status<> JungleAnvilWorldIo::write(level::world::World *w, const CommonFilesystemOptions<Version> &options)
-        const {
-                if (!std::filesystem::exists(options.path))
+    lodestone::common::safety::Status<> JungleAnvilWorldIo::write(level::world::World *w, const CommonFilesystemOptions<Version> &options) const {
+        if (!std::filesystem::exists(options.path))
             std::filesystem::create_directories(options.path);
         if (!std::filesystem::is_directory(options.path))
-            throw std::runtime_error(
-                "Cannot write a world to a path that is not a directory");
+            throw std::runtime_error("Cannot write a world to a path that is not a directory");
 
         {
             // Leveldat
@@ -229,21 +192,10 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
             data["LevelName"] = w->getName();
 
             auto lastPlayed = w->getProperty("lastPlayed");
-            data["LastPlayed"] =
-                lastPlayed
-                    ? lastPlayed
-                          ->as<
-                              level::properties::TemplatedProperty<int64_t>>()
-                          ->getValue()
-                    : static_cast<int64_t>(0);
+            data["LastPlayed"] = lastPlayed ? lastPlayed->as<level::properties::TemplatedProperty<int64_t>>()->getValue() : static_cast<int64_t>(0);
 
             auto seed = w->getProperty("seed");
-            data["RandomSeed"] =
-                seed
-                    ? seed->as<
-                              level::properties::TemplatedProperty<int64_t>>()
-                          ->getValue()
-                    : static_cast<int64_t>(0);
+            data["RandomSeed"] = seed ? seed->as<level::properties::TemplatedProperty<int64_t>>()->getValue() : static_cast<int64_t>(0);
 
             // TODO: Write default player tag here
 
@@ -253,12 +205,7 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
             data["SpawnZ"] = sp.z;
 
             auto time = w->getProperty("time");
-            data["Time"] =
-                time
-                    ? time->as<
-                              level::properties::TemplatedProperty<int64_t>>()
-                          ->getValue()
-                    : static_cast<int64_t>(0);
+            data["Time"] = time ? time->as<level::properties::TemplatedProperty<int64_t>>()->getValue() : static_cast<int64_t>(0);
 
             data["SizeOnDisk"] = static_cast<int64_t>(0);
 
@@ -274,13 +221,12 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
         // we need to register custom dims in Level, and then make an internal conversion in this lib.
         int i = 2; // for writing other dims
         for (auto &[id, lvl] : w->getLevels()) {
-            const int dim = mcregion::player::McRegionPlayer::identifierToDimensionId(id);
+            const int dim = mcregion::McRegionPlayer::identifierToDimensionId(id);
 
             if (dim == 0) {
                 p = options.path;
             } else {
-                p = options.path /
-                    ("DIM" + std::to_string(dim == 0x7FFFFFFF ? i : dim));
+                p = options.path / ("DIM" + std::to_string(dim == 0x7FFFFFFF ? i : dim));
             }
             i++;
 
@@ -297,19 +243,10 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
                 for (int rz = bounds.min.z >> 5; rz <= bounds.max.z >> 5; rz++) {
                     std::ofstream o(r / std::format("r.{}.{}.mca", rx, rz));
 
-                    io->write(lvl.get(), CommonChunkWriteOptions<Version> {
-                                  common::conversion::io::options::ChunkOptions {
-                                          {rx, rz}
-                                  },
-                                  CommonWriteOptions {
-                                      lodestone::conversion::io::options::fs::file::FileWriterOptions {
-                                          o
-                                      },
-                                      lodestone::conversion::io::options::versioned::VersionedOptions<Version> {
-                                        options.version
-                                      }
-                                  }
-                    });
+                    io->write(lvl.get(),
+                              CommonChunkWriteOptions<Version>{common::conversion::io::options::ChunkOptions{{rx, rz}},
+                                                               CommonWriteOptions{lodestone::conversion::io::options::fs::file::FileWriterOptions{o},
+                                                                                  lodestone::conversion::io::options::versioned::VersionedOptions<Version>{options.version}}});
 
                     o.close();
                 }
@@ -324,4 +261,4 @@ namespace lodestone::minecraft::java::anvil::jungle::world {
 
         return {};
     }
-} // namespace lodestone::minecraft::java::anvil::jungle::world
+} // namespace lodestone::minecraft::java::support::anvil::jungle::io

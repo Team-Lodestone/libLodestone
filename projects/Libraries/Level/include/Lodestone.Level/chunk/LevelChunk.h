@@ -19,8 +19,7 @@ namespace lodestone::level::chunk {
          * @param coords The coordinates of the chunk in level space
          * @param container The container that holds the chunk
          */
-        LevelChunk(int height,
-                   const coords::ChunkCoordinates &coords, ChunkContainer *container = nullptr);
+        LevelChunk(int height, const coords::ChunkCoordinates &coords, ChunkContainer *container = nullptr);
 
         ChunkType type() override;
 
@@ -42,14 +41,11 @@ namespace lodestone::level::chunk {
 
         void calculateHeightmapAtColumn(int localX, int localZ, int startHeight) override;
 
-        [[nodiscard]] const block::instance::BlockInstance &
-        getBlock(const int localX, const int blockY, const int localZ) const override;
+        [[nodiscard]] const block::instance::BlockInstance &getBlock(const int localX, const int blockY, const int localZ) const override;
 
-        void setBlock(block::instance::BlockInstance &&block, int localX, int y,
-                      int localZ) override;
+        void setBlock(block::instance::BlockInstance &&block, int localX, int y, int localZ) override;
 
-        void setBlockRaw(block::instance::BlockInstance &&block, int localX, int y,
-                         int localZ) override;
+        void setBlockRaw(block::instance::BlockInstance &&block, int localX, int y, int localZ) override;
 
         int getSectionCount() const override;
 

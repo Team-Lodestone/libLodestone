@@ -2,7 +2,7 @@
  *
  * @author DexrnZacAttack
  * @date 3/11/26
- * 
+ *
  * @device zPc-i2
  *
  * @copyright Copyright (c) 2026 Team Lodestone
@@ -10,5 +10,4 @@
  */
 #include "Lodestone.Minecraft.Java/support/mcregion/io/McRegionLevelDataIo.h"
 
-namespace lodestone::minecraft::java::conversion::mcregion {
-}
+namespace lodestone::minecraft::java::support::mcregion::io {}

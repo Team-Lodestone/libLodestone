@@ -24,32 +24,34 @@
 #endif
 
 #if LODESTONE_THREADING_TYPE == THREADING_TYPE_TBB || LODESTONE_THREADING_TYPE == THREADING_TYPE_STL_TBB
-#   define THREADING_HEADER <oneapi/tbb/parallel_for_each.h>
+#define THREADING_HEADER <oneapi/tbb/parallel_for_each.h>
 #elif LODESTONE_THREADING_TYPE == THREADING_TYPE_OPENMP
-#   define THREADING_HEADER <omp.h>
+#define THREADING_HEADER <omp.h>
 #elif LODESTONE_THREADING_TYPE == THREADING_TYPE_STL
-#   define THREADING_HEADER <execution>
+#define THREADING_HEADER <execution>
 #else
-    //useless, just need it here lmao
-#   define THREADING_HEADER <vector>
+// useless, just need it here lmao
+#define THREADING_HEADER <vector>
 #endif
 
 #if LODESTONE_THREADING_TYPE == THREADING_TYPE_TBB
-#   define THREADED_LOOP_START_VEC(vector, capture...) oneapi::tbb::parallel_for_each(vector.begin(), vector.end(), [capture](auto &item) {
-#   define THREADED_LOOP_END() })
+#define THREADED_LOOP_START_VEC(vector, capture...) oneapi::tbb::parallel_for_each(vector.begin(), vector.end(), [capture](auto &item) {
+#define THREADED_LOOP_END()                                                                                                                                                        \
+    })
 #elif LODESTONE_THREADING_TYPE == THREADING_TYPE_STL_TBB || LODESTONE_THREADING_TYPE == THREADING_TYPE_STL
-#   define THREADED_LOOP_START_VEC(vector, capture...) std::for_each(std::execution::par_unseq, vector.begin(), vector.end(), [capture](auto &item) {
-#   define THREADED_LOOP_END() })
+#define THREADED_LOOP_START_VEC(vector, capture...) std::for_each(std::execution::par_unseq, vector.begin(), vector.end(), [capture](auto &item) {
+#define THREADED_LOOP_END()                                                                                                                                                        \
+    })
 #elif LODESTONE_THREADING_TYPE == THREADING_TYPE_OPENMP
-#   define THREADED_LOOP_START_VEC(vector, capture...)       \
-OMP_PARALLEL_FOR                                     \
-for (size_t i = 0; i < vector.size(); ++i) {         \
-const auto &item = vector[i];
+#define THREADED_LOOP_START_VEC(vector, capture...)                                                                                                                                \
+    OMP_PARALLEL_FOR                                                                                                                                                               \
+    for (size_t i = 0; i < vector.size(); ++i) {                                                                                                                                   \
+        const auto &item = vector[i];
 
-#   define THREADED_LOOP_END() }
+#define THREADED_LOOP_END() }
 #else
-#   define THREADED_LOOP_START_VEC(vector, capture...) for (auto &item : vector) {
-#   define THREADED_LOOP_END() }
+#define THREADED_LOOP_START_VEC(vector, capture...) for (auto &item : vector) {
+#define THREADED_LOOP_END() }
 #endif
 
-#endif //LODESTONE_THREADING_H
+#endif // LODESTONE_THREADING_H

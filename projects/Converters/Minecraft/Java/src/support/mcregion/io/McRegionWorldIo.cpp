@@ -8,8 +8,8 @@
 #include <fstream>
 #include <iostream>
 
-#include <ranges>
 #include <Lodestone.Threading/Threading.h>
+#include <ranges>
 #include THREADING_HEADER
 #include <stack>
 
@@ -19,21 +19,20 @@
 #include <libnbt++/io/stream_reader.h>
 #include <libnbt++/nbt_tags.h>
 
-#include "Lodestone.Minecraft.Java/support/mcregion/io/McRegionChunkIo.h"
-#include "Lodestone.Minecraft.Java/support/mcregion/io/McRegionPlayerIo.h"
-#include "Lodestone.Minecraft.Java/support/mcregion/io/McRegionRegionIo.h"
 #include "Lodestone.Minecraft.Java/support/mcregion/McRegionChunk.h"
 #include "Lodestone.Minecraft.Java/support/mcregion/McRegionPlayer.h"
 #include "Lodestone.Minecraft.Java/support/mcregion/McRegionRegion.h"
+#include "Lodestone.Minecraft.Java/support/mcregion/io/McRegionChunkIo.h"
+#include "Lodestone.Minecraft.Java/support/mcregion/io/McRegionPlayerIo.h"
+#include "Lodestone.Minecraft.Java/support/mcregion/io/McRegionRegionIo.h"
 
-#include <libnbt++/io/ozlibstream.h>
 #include <libnbt++/io/izlibstream.h>
+#include <libnbt++/io/ozlibstream.h>
 
 #include <Lodestone.Common/util/Logging.h>
 
-namespace lodestone::minecraft::java::mcregion::world {
-    lodestone::common::safety::Result<std::unique_ptr<level::world::World>> McRegionWorldIo::read(const ReadOptions &options)
-        const {
+namespace lodestone::minecraft::java::support::mcregion::io {
+    lodestone::common::safety::Result<std::unique_ptr<level::world::World>> McRegionWorldIo::read(const ReadOptions &options) const {
         if (!std::filesystem::exists(options.path))
             throw std::system_error(std::make_error_code(std::errc::no_such_file_or_directory), options.path.string());
 
@@ -47,8 +46,7 @@ namespace lodestone::minecraft::java::mcregion::world {
             if (!d.is_directory() || !name.starts_with("DIM"))
                 continue;
 
-            const std::string nm =
-                name.substr(3, name.size() - 3); // remove dim
+            const std::string nm = name.substr(3, name.size() - 3); // remove dim
 
             int i = std::stoi(nm);
             dims.emplace(i, d.path());
@@ -60,8 +58,7 @@ namespace lodestone::minecraft::java::mcregion::world {
         // "DIM-1");
 
         level::types::Vec3i spawnPos = {0, 64, 0};
-        std::unique_ptr<level::world::World> world =
-            std::make_unique<level::world::World>();
+        std::unique_ptr<level::world::World> world = std::make_unique<level::world::World>();
         if (std::filesystem::exists(options.path / "level.dat")) {
             std::ifstream dat(options.path / "level.dat", std::ios::binary);
             zlib::izlibstream strm(dat);
@@ -69,12 +66,10 @@ namespace lodestone::minecraft::java::mcregion::world {
             nbt::io::stream_reader nbt(strm);
             auto [nm, tag] = nbt.read_compound();
 
-            nbt::tag_compound &data =
-                (tag.get()->at("Data").as<nbt::tag_compound>());
+            nbt::tag_compound &data = (tag.get()->at("Data").as<nbt::tag_compound>());
 
             std::string name = data["LevelName"].get().as<nbt::tag_string>();
-            std::unique_ptr<McRegionWorld> w =
-                std::make_unique<McRegionWorld>(name);
+            std::unique_ptr<McRegionWorld> w = std::make_unique<McRegionWorld>(name);
 
             // todo handle player tag
 
@@ -99,11 +94,9 @@ namespace lodestone::minecraft::java::mcregion::world {
             dat.close();
         }
 
-        if (std::filesystem::exists(options.path / "players") &&
-            std::filesystem::is_directory(options.path / "players")) {
-            const player::McRegionNbtPlayerIO *pio = this->getByRelation<&identifiers::NBT_PLAYER_IO>();
-            for (const auto &f :
-                 std::filesystem::directory_iterator(options.path / "players")) {
+        if (std::filesystem::exists(options.path / "players") && std::filesystem::is_directory(options.path / "players")) {
+            const McRegionNbtPlayerIO *pio = this->getByRelation<&identifiers::NBT_PLAYER_IO>();
+            for (const auto &f : std::filesystem::directory_iterator(options.path / "players")) {
                 if (!std::filesystem::is_regular_file(f))
                     continue;
 
@@ -113,20 +106,9 @@ namespace lodestone::minecraft::java::mcregion::world {
                 nbt::io::stream_reader nbt(strm);
                 auto [nm, root] = nbt.read_compound();
 
-                auto res =
-                    pio->read(CommonNbtFilesystemReadOptions<Version> {
-                        CommonNbtReadOptions {common::conversion::io::options::NbtReaderOptions {
-                                *root
-                            },
-                            conversion::io::options::versioned::VersionedOptions {
-                                options.version
-                            }
-                        },
-                        conversion::io::options::fs::FilesystemPathOptions {
-                            f
-                        }
-                    }); // todo return value?
-
+                auto res = pio->read(CommonNbtFilesystemReadOptions<Version>{
+                    CommonNbtReadOptions{common::conversion::io::options::NbtReaderOptions{*root}, conversion::io::options::versioned::VersionedOptions{options.version}},
+                    conversion::io::options::fs::FilesystemPathOptions{f}}); // todo return value?
 
                 LODESTONE_DEBUG((*res)->toString());
 
@@ -135,13 +117,12 @@ namespace lodestone::minecraft::java::mcregion::world {
             }
         }
 
-        const region::McRegionRegionIO *io = this->getByRelation<&lodestone::minecraft::common::identifiers::io::REGION_IO>();
+        const io::McRegionRegionIO *io = this->getByRelation<&lodestone::minecraft::common::identifiers::io::REGION_IO>();
 
         int t = 2;
         // do I need to call exists?
         for (auto [id, pth] : dims) {
-            if (std::filesystem::exists(pth / "region") &&
-                std::filesystem::is_directory(pth / "region")) {
+            if (std::filesystem::exists(pth / "region") && std::filesystem::is_directory(pth / "region")) {
 
                 LODESTONE_DEBUG(pth);
 
@@ -155,45 +136,27 @@ namespace lodestone::minecraft::java::mcregion::world {
                 }
 
                 THREADED_LOOP_START_VEC(paths, &io, &options, &dim)
-                    const level::coords::ChunkCoordinates coords =
-                        region::McRegionRegion::getCoordsFromFilename(
-                            item.filename().string());
+                const level::coords::ChunkCoordinates coords = McRegionRegion::getCoordsFromFilename(item.filename().string());
 
-                    std::ifstream ifs(item, std::ifstream::binary);
+                std::ifstream ifs(item, std::ifstream::binary);
 
-                    auto res =
-                        io->read(CommonChunkReadOptions<Version> {
-                            common::conversion::io::options::ChunkOptions {
-                                coords
-                            },
-                            CommonReadOptions {
-                                lodestone::conversion::io::options::fs::file::FileReaderOptions {
-                                    ifs
-                                },
-                                lodestone::conversion::io::options::versioned::VersionedOptions {
-                                    options.version
-                                }
-                            }
-                        }); // todo return value?
+                auto res = io->read(
+                    CommonChunkReadOptions<Version>{common::conversion::io::options::ChunkOptions{coords},
+                                                    CommonReadOptions{lodestone::conversion::io::options::fs::file::FileReaderOptions{ifs},
+                                                                      lodestone::conversion::io::options::versioned::VersionedOptions{options.version}}}); // todo return value?
 
-                    LODESTONE_DEBUG((*res)->toString());
+                LODESTONE_DEBUG((*res)->toString());
 
-                    dim->merge(std::move(*res));
-                    ifs.close();
+                dim->merge(std::move(*res));
+                ifs.close();
                 THREADED_LOOP_END();
 
-                dim->setSpawnPos(
-                    spawnPos); // in beta, only worlds have the spawn position
+                dim->setSpawnPos(spawnPos); // in beta, only worlds have the spawn position
                 // get dim (or temp name if conversion unknown)
-                lodestone::common::registry::Identifier d =
-                    player::McRegionPlayer::dimensionIdToIdentifier(id);
+                lodestone::common::registry::Identifier d = McRegionPlayer::dimensionIdToIdentifier(id);
                 if (d == level::world::World::LevelIdentifiers::UNKNOWN)
-                    d = lodestone::common::registry::Identifier(
-                        "lodestone",
-                        ("unknown_dim_" + std::to_string(t)).c_str());
-                world->addLevel(
-                    d, std::unique_ptr<level::Level>(
-                           dim)); // todo move dimension id shit to world
+                    d = lodestone::common::registry::Identifier("lodestone", ("unknown_dim_" + std::to_string(t)).c_str());
+                world->addLevel(d, std::unique_ptr<level::Level>(dim)); // todo move dimension id shit to world
             }
             t++;
         }
@@ -201,8 +164,7 @@ namespace lodestone::minecraft::java::mcregion::world {
         // move players to correct level otherwise they're stuck at correct
         // coords in diff level
         for (const auto &[name, plr] : world->getPlayers()) {
-            const player::McRegionPlayer *p =
-                dynamic_cast<player::McRegionPlayer *>(plr.get());
+            const McRegionPlayer *p = dynamic_cast<McRegionPlayer *>(plr.get());
             if (!p)
                 continue;
 
@@ -213,13 +175,11 @@ namespace lodestone::minecraft::java::mcregion::world {
         return world;
     }
 
-    lodestone::common::safety::Status<> McRegionWorldIo::write(level::world::World *w, const WriteOptions &options)
-        const {
+    lodestone::common::safety::Status<> McRegionWorldIo::write(level::world::World *w, const WriteOptions &options) const {
         if (!std::filesystem::exists(options.path))
             std::filesystem::create_directories(options.path);
         if (!std::filesystem::is_directory(options.path))
-            throw std::runtime_error(
-                "Cannot write a world to a path that is not a directory");
+            throw std::runtime_error("Cannot write a world to a path that is not a directory");
 
         {
             // Leveldat
@@ -235,21 +195,10 @@ namespace lodestone::minecraft::java::mcregion::world {
             data["LevelName"] = w->getName();
 
             auto lastPlayed = w->getProperty("lastPlayed");
-            data["LastPlayed"] =
-                lastPlayed
-                    ? lastPlayed
-                          ->as<
-                              level::properties::TemplatedProperty<int64_t>>()
-                          ->getValue()
-                    : static_cast<int64_t>(0);
+            data["LastPlayed"] = lastPlayed ? lastPlayed->as<level::properties::TemplatedProperty<int64_t>>()->getValue() : static_cast<int64_t>(0);
 
             auto seed = w->getProperty("seed");
-            data["RandomSeed"] =
-                seed
-                    ? seed->as<
-                              level::properties::TemplatedProperty<int64_t>>()
-                          ->getValue()
-                    : static_cast<int64_t>(0);
+            data["RandomSeed"] = seed ? seed->as<level::properties::TemplatedProperty<int64_t>>()->getValue() : static_cast<int64_t>(0);
 
             // TODO: Write default player tag here
 
@@ -259,21 +208,16 @@ namespace lodestone::minecraft::java::mcregion::world {
             data["SpawnZ"] = sp.z;
 
             auto time = w->getProperty("time");
-            data["Time"] =
-                time
-                    ? time->as<
-                              level::properties::TemplatedProperty<int64_t>>()
-                          ->getValue()
-                    : static_cast<int64_t>(0);
+            data["Time"] = time ? time->as<level::properties::TemplatedProperty<int64_t>>()->getValue() : static_cast<int64_t>(0);
 
             data["SizeOnDisk"] = static_cast<int64_t>(0);
             data["version"] = 19132;
 
-            const player::McRegionNbtPlayerIO *playerIO = this->getByRelation<&identifiers::NBT_PLAYER_IO>();
-            const auto& players = w->getPlayers();
+            const McRegionNbtPlayerIO *playerIO = this->getByRelation<&identifiers::NBT_PLAYER_IO>();
+            const auto &players = w->getPlayers();
             if (players.empty()) {
                 // Create default player object with Y set to highest block of the mid-point.
-                player::McRegionPlayer player("Player");
+                McRegionPlayer player("Player");
 
                 // Might be a good idea to refactor this to not use getBlockBounds
                 // Also a good idea to let the player set this in settings...
@@ -283,18 +227,12 @@ namespace lodestone::minecraft::java::mcregion::world {
 
                 player.position.y = w->getDefaultLevel()->getHeightAt(player.position.x, player.position.z) + 1;
 
-                playerIO->write(&player, NbtOutputWriteOptions<const conversion::io::options::EmptyOptions>{
-                    conversion::io::options::EmptyOptions{},
-                                                                                                           common::conversion::io::options::NbtOutputOptions{
-                        data
-                }});
+                playerIO->write(&player, NbtOutputWriteOptions<const conversion::io::options::EmptyOptions>{conversion::io::options::EmptyOptions{},
+                                                                                                            common::conversion::io::options::NbtOutputOptions{data}});
             } else {
                 const auto player = players.begin()->second.get();
-                playerIO->write(player, NbtOutputWriteOptions<const conversion::io::options::EmptyOptions>{
-                                    conversion::io::options::EmptyOptions{},
-                                                                                                           common::conversion::io::options::NbtOutputOptions{
-                    data
-                }});
+                playerIO->write(player, NbtOutputWriteOptions<const conversion::io::options::EmptyOptions>{conversion::io::options::EmptyOptions{},
+                                                                                                           common::conversion::io::options::NbtOutputOptions{data}});
             }
             // TODO settings class for readers & writers, lets us pass a default
             // player to put in level.dat too!
@@ -313,11 +251,8 @@ namespace lodestone::minecraft::java::mcregion::world {
         // we need to register custom dims in Level, and then make an internal conversion in this lib.
         int i = 2; // for writing other dims
         for (auto &[id, lvl] : w->getLevels()) {
-            if (const int dim =
-                    player::McRegionPlayer::identifierToDimensionId(id);
-                dim != 0) {
-                p = options.path /
-                    ("DIM" + std::to_string(dim == 0x7FFFFFFF ? i : dim));
+            if (const int dim = McRegionPlayer::identifierToDimensionId(id); dim != 0) {
+                p = options.path / ("DIM" + std::to_string(dim == 0x7FFFFFFF ? i : dim));
             }
             i++;
 
@@ -329,28 +264,17 @@ namespace lodestone::minecraft::java::mcregion::world {
 
             for (int rx = bounds.min.x >> 5; rx <= bounds.max.x >> 5; rx++) {
                 for (int rz = bounds.min.z >> 5; rz <= bounds.max.z >> 5; rz++) {
-                    std::ofstream o(r / ("r." + std::to_string(rx) + "." +
-                                         std::to_string(rz) + ".mcr"));
+                    std::ofstream o(r / ("r." + std::to_string(rx) + "." + std::to_string(rz) + ".mcr"));
 
-                    io->write(lvl.get(), CommonChunkWriteOptions<Version> {
-                                  common::conversion::io::options::ChunkOptions {
-                                          {rx, rz}
-                                  },
-                                  CommonWriteOptions {
-                                      lodestone::conversion::io::options::fs::file::FileWriterOptions {
-                                          o
-                                      },
-                                      lodestone::conversion::io::options::versioned::VersionedOptions {
-                                      options.version
-                                      }
-                                  }
-                    });
+                    io->write(lvl.get(), CommonChunkWriteOptions<Version>{common::conversion::io::options::ChunkOptions{{rx, rz}},
+                                                                          CommonWriteOptions{lodestone::conversion::io::options::fs::file::FileWriterOptions{o},
+                                                                                             lodestone::conversion::io::options::versioned::VersionedOptions{options.version}}});
 
                     o.close();
                 }
             }
         }
 
-        return {};//TODO error handling
+        return {}; // TODO error handling
     }
-} // namespace lodestone::minecraft::java::mcregion::world
+} // namespace lodestone::minecraft::java::support::mcregion::io

@@ -24,9 +24,7 @@ namespace lodestone::common::util::logging {
         }
 
         const auto def = spdlog::default_logger();
-        auto logger = def->sinks().empty()
-            ? std::make_shared<spdlog::logger>(name, std::make_shared<spdlog::sinks::null_sink_mt>())
-            : def->clone(name);
+        auto logger = def->sinks().empty() ? std::make_shared<spdlog::logger>(name, std::make_shared<spdlog::sinks::null_sink_mt>()) : def->clone(name);
 
 #ifndef NDEBUG
         if (def->level() == spdlog::level::info) {

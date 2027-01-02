@@ -4,9 +4,8 @@
 
 #include "Lodestone.Minecraft.Java/support/alpha/AlphaWorld.h"
 
-namespace lodestone::minecraft::java::alpha::world {
-    AlphaWorld::AlphaWorld(const std::string &name, const data::AlphaLevelData &levelData) : MinecraftWorld(name, levelData) {}
+namespace lodestone::minecraft::java::support::alpha {
+    AlphaWorld::AlphaWorld(const std::string &name, const AlphaLevelData &levelData) : MinecraftWorld(name, levelData) {}
 
-    AlphaWorld::AlphaWorld(const std::string &name) : MinecraftWorld(name, data::AlphaLevelData()) {
-    }
-} // namespace lodestone::minecraft::java::alpha::world
+    AlphaWorld::AlphaWorld(const std::string &name) : MinecraftWorld(name, AlphaLevelData()) {}
+} // namespace lodestone::minecraft::java::support::alpha

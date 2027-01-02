@@ -12,41 +12,30 @@
 #include "Lodestone.Conversion/io/options/fs/FilesystemPathOptions.h"
 
 namespace lodestone::conversion::io::interfaces {
-    enum class SaveType {
-        Level,
-        World
-    };
+    enum class SaveType { Level, World };
 
     class IDelegateIO : virtual public IObjectIO {
-    public:
+      public:
         // TODO: This is weird af
         virtual bool canReadWorld(const std::filesystem::path &path) = 0;
 
         virtual bool canReadLevel(const std::filesystem::path &path) = 0;
 
-        [[nodiscard]] virtual common::safety::Result<std::unique_ptr<lodestone::level::world::World>> readWorld(
-            const options::fs::FilesystemPathOptions &filesystem,
-            const std::string_view &version
-        ) const = 0;
+        [[nodiscard]] virtual common::safety::Result<std::unique_ptr<lodestone::level::world::World>> readWorld(const options::fs::FilesystemPathOptions &filesystem,
+                                                                                                                const std::string_view &version) const = 0;
 
         // TODO: Replace return type with Result or something
-        virtual common::safety::Status<> writeWorld(const options::fs::FilesystemPathOptions &filesystem,
-                                                    const std::string_view &version,
-                                                    const std::unique_ptr<level::world::World> &world) const
-        = 0;
+        virtual common::safety::Status<> writeWorld(const options::fs::FilesystemPathOptions &filesystem, const std::string_view &version,
+                                                    const std::unique_ptr<level::world::World> &world) const = 0;
 
-        [[nodiscard]] virtual common::safety::Result<std::unique_ptr<level::Level>> readLevel(
-            const options::fs::FilesystemPathOptions &filesystem,
-            const std::string_view &version
-        ) const = 0;
+        [[nodiscard]] virtual common::safety::Result<std::unique_ptr<level::Level>> readLevel(const options::fs::FilesystemPathOptions &filesystem,
+                                                                                              const std::string_view &version) const = 0;
 
-        virtual common::safety::Status<> writeLevel(const options::fs::FilesystemPathOptions &filesystem,
-                                                    const std::string_view &version,
-                                                    const std::unique_ptr<level::Level> &level) const
-        = 0;
+        virtual common::safety::Status<> writeLevel(const options::fs::FilesystemPathOptions &filesystem, const std::string_view &version,
+                                                    const std::unique_ptr<level::Level> &level) const = 0;
 
         [[nodiscard]] virtual SaveType getSaveType(const std::string_view &version) const = 0;
     };
-}
+} // namespace lodestone::conversion::io::interfaces
 
 #endif // LODESTONE_IDELEGATEIO_H

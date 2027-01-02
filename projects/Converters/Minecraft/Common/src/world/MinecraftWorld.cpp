@@ -5,5 +5,4 @@
 
 #include "Lodestone.Common/util/Math.h"
 
-namespace lodestone::minecraft::common::world {
-} // namespace lodestone::minecraft::common::world
+namespace lodestone::minecraft::common::world {} // namespace lodestone::minecraft::common::world

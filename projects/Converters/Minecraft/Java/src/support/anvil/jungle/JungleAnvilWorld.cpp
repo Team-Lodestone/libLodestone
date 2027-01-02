@@ -4,8 +4,7 @@
 
 #include "Lodestone.Minecraft.Java/support/anvil/jungle/JungleAnvilWorld.h"
 
-namespace lodestone::minecraft::java::anvil::jungle::world {
+namespace lodestone::minecraft::java::support::anvil::jungle {
 
-    JungleAnvilWorld::JungleAnvilWorld(const std::string &name)
-        : McRegionWorld(name) {}
-} // namespace lodestone::minecraft::java::anvil::jungle::world
+    JungleAnvilWorld::JungleAnvilWorld(const std::string &name) : McRegionWorld(name) {}
+} // namespace lodestone::minecraft::java::support::anvil::jungle

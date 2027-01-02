@@ -28,36 +28,23 @@ namespace lodestone::level::block {
 
         static BlockRegistry &getInstance();
 
-        void registerBlock(const lodestone::common::registry::Identifier *id,
-                           const Block *block);
+        void registerBlock(const lodestone::common::registry::Identifier *id, const Block *block);
 
         // couldn't come up with a better name
-        bool registerBlockIfNonExistent(
-            const lodestone::common::registry::Identifier *id,
-            const Block *block) noexcept;
+        bool registerBlockIfNonExistent(const lodestone::common::registry::Identifier *id, const Block *block) noexcept;
 
-        const Block *
-        getBlock(const lodestone::common::registry::Identifier *id) const;
+        const Block *getBlock(const lodestone::common::registry::Identifier *id) const;
 
-        const Block *
-        operator[](const lodestone::common::registry::Identifier *id) const;
+        const Block *operator[](const lodestone::common::registry::Identifier *id) const;
 
-        map_t<const lodestone::common::registry::Identifier *,
-              const Block *>::iterator
-        begin() {
-            return m_blocks.begin();
-        }
+        map_t<const lodestone::common::registry::Identifier *, const Block *>::iterator begin() { return m_blocks.begin(); }
 
-        map_t<const lodestone::common::registry::Identifier *,
-              const Block *>::iterator
-        end() {
-            return m_blocks.end();
-        }
+        map_t<const lodestone::common::registry::Identifier *, const Block *>::iterator end() { return m_blocks.end(); }
 
         common::event::Event<const lodestone::common::registry::Identifier *, const Block *> blockRegisteredEvent;
+
       private:
-        map_t<const lodestone::common::registry::Identifier *, const Block *>
-            m_blocks;
+        map_t<const lodestone::common::registry::Identifier *, const Block *> m_blocks;
     };
 } // namespace lodestone::level::block
 

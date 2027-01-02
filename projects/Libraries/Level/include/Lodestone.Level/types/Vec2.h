@@ -9,24 +9,20 @@
 
 namespace lodestone::level::types {
     template <typename T>
-    requires std::is_scalar_v<std::remove_cvref_t<T>>
+        requires std::is_scalar_v<std::remove_cvref_t<T>>
     struct Vec2 {
         T x{}, y{};
 
         constexpr Vec2(const T x, const T z) : x(x), y(z) {}
 
-        template <typename O>
-        explicit constexpr Vec2(const Vec2<O>& rhs) : x(static_cast<T>(rhs.x)), y(static_cast<T>(rhs.y)) {
-        }
+        template <typename O> explicit constexpr Vec2(const Vec2<O> &rhs) : x(static_cast<T>(rhs.x)), y(static_cast<T>(rhs.y)) {}
 
         constexpr ~Vec2() = default;
 
         constexpr explicit(false) operator T *() { return &x; }
         constexpr explicit(false) operator const T *() const { return &x; }
 
-        constexpr bool operator==(const Vec2 &rhs) const {
-            return x == rhs.x && y == rhs.y;
-        }
+        constexpr bool operator==(const Vec2 &rhs) const { return x == rhs.x && y == rhs.y; }
 
         constexpr Vec2 operator+(const T v) const { return {x + v, y + v}; }
 
@@ -36,32 +32,20 @@ namespace lodestone::level::types {
 
         constexpr Vec2 operator/(const T v) const { return {x / v, y / v}; }
 
-        constexpr Vec2 operator+(const Vec2 &rhs) const {
-            return {x + rhs.x, y + rhs.y};
-        }
+        constexpr Vec2 operator+(const Vec2 &rhs) const { return {x + rhs.x, y + rhs.y}; }
 
-        constexpr Vec2 operator-(const Vec2 &rhs) const {
-            return {x - rhs.x, y - rhs.y};
-        }
+        constexpr Vec2 operator-(const Vec2 &rhs) const { return {x - rhs.x, y - rhs.y}; }
 
-        constexpr Vec2 operator*(const Vec2 &rhs) const {
-            return {x * rhs.x, y * rhs.y};
-        }
+        constexpr Vec2 operator*(const Vec2 &rhs) const { return {x * rhs.x, y * rhs.y}; }
 
-        constexpr Vec2 operator/(const Vec2 &rhs) const {
-            return {x / rhs.x, y / rhs.y};
-        }
+        constexpr Vec2 operator/(const Vec2 &rhs) const { return {x / rhs.x, y / rhs.y}; }
 
-        std::string toString() const {
-            return std::format("Vec2[x={}, y={}]", x, y);
-        };
+        std::string toString() const { return std::format("Vec2[x={}, y={}]", x, y); };
     };
 
-    template <typename T>
-    constexpr Vec2<T> VEC2_ZERO{0,0};
+    template <typename T> constexpr Vec2<T> VEC2_ZERO{0, 0};
 
-    template <typename T>
-    constexpr Vec2<T> VEC2_ONE{1,1};
+    template <typename T> constexpr Vec2<T> VEC2_ONE{1, 1};
 
     using Vec2i = Vec2<int>;
     using Vec2f = Vec2<float>;
@@ -69,14 +53,10 @@ namespace lodestone::level::types {
 } // namespace lodestone::level::types
 
 template <typename T> struct std::hash<lodestone::level::types::Vec2<T>> {
-    size_t
-    operator()(const lodestone::level::types::Vec2<T> &v) const noexcept {
-        return std::hash<T>()(v.x) ^ (std::hash<T>()(v.y) << 1);
-    }
+    size_t operator()(const lodestone::level::types::Vec2<T> &v) const noexcept { return std::hash<T>()(v.x) ^ (std::hash<T>()(v.y) << 1); }
 };
 
-template <typename T>
-struct std::formatter<lodestone::level::types::Vec2<T>> {
+template <typename T> struct std::formatter<lodestone::level::types::Vec2<T>> {
     template <typename FormatParseContext> constexpr auto parse(FormatParseContext &pc) { return pc.begin(); }
     template <typename FormatContext> auto format(lodestone::level::types::Vec2<T> vec, FormatContext &fc) const { return std::format_to(fc.out(), "x={}, y={}", vec.x, vec.y); }
 };

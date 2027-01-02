@@ -12,22 +12,22 @@
 #include <Lodestone.Conversion/registry/RegistryRelations.h>
 #include <Lodestone.Minecraft.Common/conversion/io/options/OptionPresets.h>
 
-namespace lodestone::minecraft::java::alpha::world {
+namespace lodestone::minecraft::java::support::alpha::io {
     using namespace common::conversion::io::options::presets;
 
     using conversion::registry::IORegistryRelations;
     using conversion::registry::RegistryRelation;
 
     class AlphaWorldIo : public conversion::io::WorldIO<&identifiers::ALPHA_WORLD_IO, const CommonFilesystemOptions<Version>, const CommonFilesystemOptions<Version>>,
-    public IORegistryRelations<
-            RegistryRelation<&conversion::identifiers::CHUNK_IO, const mcregion::chunk::McRegionChunkIO, &identifiers::MCREGION_CHUNK_IO, conversion::registry::ChunkIORegistry>,
-            RegistryRelation<&conversion::identifiers::PLAYER_IO, const player::AlphaPlayerIO, &identifiers::ALPHA_PLAYER_IO, conversion::registry::PlayerIORegistry>,
-            RegistryRelation<&identifiers::NBT_PLAYER_IO, const player::AlphaNbtPlayerIO, &identifiers::ALPHA_NBT_PLAYER_IO, conversion::registry::PlayerIORegistry>
-        > {
+                         public IORegistryRelations<
+                             RegistryRelation<&conversion::identifiers::CHUNK_IO, const support::mcregion::io::McRegionChunkIO, &identifiers::MCREGION_CHUNK_IO,
+                                              conversion::registry::ChunkIORegistry>,
+                             RegistryRelation<&conversion::identifiers::PLAYER_IO, const io::AlphaPlayerIO, &identifiers::ALPHA_PLAYER_IO, conversion::registry::PlayerIORegistry>,
+                             RegistryRelation<&identifiers::NBT_PLAYER_IO, const io::AlphaNbtPlayerIO, &identifiers::ALPHA_NBT_PLAYER_IO, conversion::registry::PlayerIORegistry>> {
       public:
         lodestone::common::safety::Result<std::unique_ptr<level::world::World>> read(const ReadOptions &options) const override;
         lodestone::common::safety::Status<> write(level::world::World *w, const WriteOptions &options) const override;
     };
-} // namespace lodestone::minecraft::java::alpha::world
+} // namespace lodestone::minecraft::java::support::alpha::io
 
 #endif // LODESTONE_JAVA_ALPHAWORLDIO_H

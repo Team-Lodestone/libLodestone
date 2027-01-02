@@ -8,11 +8,8 @@
 
 namespace lodestone::level::item {
     struct Items {
-#define ADD_ITEM(name, id)                                                     \
-    static constexpr const lodestone::common::registry::Identifier name =      \
-        lodestone::common::registry::Identifier {                              \
-        "lodestone", id                                                        \
-    }
+#define ADD_ITEM(name, id)                                                                                                                                                         \
+    static constexpr const lodestone::common::registry::Identifier name = lodestone::common::registry::Identifier { "lodestone", id }
 
         ADD_ITEM(NONE, "none");
     };

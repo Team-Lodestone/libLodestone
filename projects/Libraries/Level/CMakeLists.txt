@@ -94,9 +94,9 @@ set(FILES
 
 if (BUILD_SHARED_LIBS)
     add_library(Lodestone.Level SHARED ${FILES})
-else()
+else ()
     add_library(Lodestone.Level STATIC ${FILES})
-endif()
+endif ()
 target_include_directories(Lodestone.Level PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 )

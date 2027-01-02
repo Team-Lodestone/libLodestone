@@ -6,6 +6,6 @@
 #include "Lodestone.Minecraft.Java/Identifiers.h"
 #include <Lodestone.Level/world/World.h>
 
-namespace lodestone::minecraft::java::alpha::player {
+namespace lodestone::minecraft::java::support::alpha {
     AlphaPlayer::AlphaPlayer(const std::string &name) : MinecraftPlayer(name) {}
-} // namespace lodestone::minecraft::java::alpha::player
+} // namespace lodestone::minecraft::java::support::alpha

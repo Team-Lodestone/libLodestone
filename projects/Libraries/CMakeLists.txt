@@ -19,25 +19,25 @@ if (NOT TARGET bio)
     )
 
     FetchContent_MakeAvailable(bio)
-endif()
+endif ()
 
 # GTL
 include(FetchContent)
 FetchContent_Declare(
         gtl
         GIT_REPOSITORY https://github.com/greg7mdp/gtl.git
-        GIT_TAG        main
+        GIT_TAG main
 )
 FetchContent_MakeAvailable(gtl)
 
 if (NOT TARGET zlib)
     FetchContent_Declare(
-        zlib
-        GIT_REPOSITORY "https://github.com/madler/zlib.git"
-        FIND_PACKAGE_ARGS NAMES ZLIB
+            zlib
+            GIT_REPOSITORY "https://github.com/madler/zlib.git"
+            FIND_PACKAGE_ARGS NAMES ZLIB
     )
     FetchContent_MakeAvailable(zlib)
-endif()
+endif ()
 
 #add_library(ZLIB::ZLIB ALIAS zlibstatic)
 

@@ -7,24 +7,16 @@
 
 #include <memory>
 
-namespace lodestone::minecraft::java::mcregion::world::data {
+namespace lodestone::minecraft::java::support::mcregion {
     struct McRegionLevelData : common::world::data::LevelData {
         static constexpr int DEFAULT_VERSION = 19132;
 
-        McRegionLevelData(const int64_t seed, const int64_t lastPlayed, const int64_t time,
-            const bool isHardcore, const bool isRaining, const int rainTime, const bool isThundering,
-            const int thunderTime, const int32_t version = DEFAULT_VERSION)
-            : LevelData(seed, lastPlayed, time),
-              isHardcore(isHardcore),
-              isRaining(isRaining),
-              rainTime(rainTime),
-              isThundering(isThundering),
-              thunderTime(thunderTime),
-              version(version) {
-        }
+        McRegionLevelData(const int64_t seed, const int64_t lastPlayed, const int64_t time, const bool isHardcore, const bool isRaining, const int rainTime,
+                          const bool isThundering, const int thunderTime, const int32_t version = DEFAULT_VERSION)
+            : LevelData(seed, lastPlayed, time), isHardcore(isHardcore), isRaining(isRaining), rainTime(rainTime), isThundering(isThundering), thunderTime(thunderTime),
+              version(version) {}
 
-        std::unique_ptr<level::properties::AbstractProperty>
-        getProperty(const std::string &name) override;
+        std::unique_ptr<level::properties::AbstractProperty> getProperty(const std::string &name) override;
 
         /** Whether the world difficulty has been set to Hardcore
          *
@@ -56,6 +48,6 @@ namespace lodestone::minecraft::java::mcregion::world::data {
          */
         int32_t version = DEFAULT_VERSION;
     };
-}
+} // namespace lodestone::minecraft::java::support::mcregion
 
 #endif // LODESTONE_MCREGIONLEVELDATA_H

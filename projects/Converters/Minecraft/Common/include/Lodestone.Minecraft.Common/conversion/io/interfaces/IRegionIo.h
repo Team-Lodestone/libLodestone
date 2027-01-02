@@ -6,8 +6,7 @@
 #include <Lodestone.Conversion/io/IObjectIo.h>
 
 namespace lodestone::minecraft::common::conversion::io::interfaces {
-    class IRegionIO : virtual public lodestone::conversion::io::IObjectIO {
-    };
-}
+    class IRegionIO : virtual public lodestone::conversion::io::IObjectIO {};
+} // namespace lodestone::minecraft::common::conversion::io::interfaces
 
 #endif // LODESTONE_IREGIONIO_H

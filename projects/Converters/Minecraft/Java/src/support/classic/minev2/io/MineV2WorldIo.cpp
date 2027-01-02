@@ -13,11 +13,11 @@
 #include <BinaryIO/stream/BinaryInputStream.h>
 #include <BinaryIO/stream/BinaryOutputStream.h>
 
-namespace lodestone::minecraft::java::classic::minev2 {
+namespace lodestone::minecraft::java::support::classic::minev2::io {
     lodestone::common::safety::Result<std::unique_ptr<level::world::World>> MineV2WorldIo::read(const ReadOptions &options) const {
         if (options.version.stage != &stages::classic)
-            return lodestone::common::safety::fail<std::runtime_error>(std::format("Expected a version inside the '{}' stage, got version '{}' found inside stage '{}'", stages::classic.name, options.version.id, options.version.stage->name));
-
+            return lodestone::common::safety::fail<std::runtime_error>(std::format("Expected a version inside the '{}' stage, got version '{}' found inside stage '{}'",
+                                                                                   stages::classic.name, options.version.id, options.version.stage->name));
 
         bio::stream::BinaryInputStream bis(options.input);
 
@@ -35,14 +35,8 @@ namespace lodestone::minecraft::java::classic::minev2 {
         uint64_t creationTime = bis.readBE<uint64_t>(); // todo use
 
         const auto *lio = this->getByRelation<&lodestone::conversion::identifiers::LEVEL_IO>();
-        auto res = lio->read(CommonReadOptions<Version> {
-            conversion::io::options::fs::file::FileReaderOptions {
-                bis.getStream()
-            },
-            conversion::io::options::versioned::VersionedOptions {
-                options.version
-            }
-        });
+        auto res = lio->read(CommonReadOptions<Version>{conversion::io::options::fs::file::FileReaderOptions{bis.getStream()},
+                                                        conversion::io::options::versioned::VersionedOptions{options.version}});
 
         if (!res)
             return std::unexpected(std::move(res.error()));
@@ -52,8 +46,7 @@ namespace lodestone::minecraft::java::classic::minev2 {
         return std::make_unique<MineV2World>(std::move(*res), name, author);
     }
 
-    lodestone::common::safety::Status<> MineV2WorldIo::write(level::world::World *w, const MineV2WriteOptions &options)
-        const {
+    lodestone::common::safety::Status<> MineV2WorldIo::write(level::world::World *w, const MineV2WriteOptions &options) const {
         bio::stream::BinaryOutputStream bos(options.output);
 
         bos.writeBE<uint32_t>(SIGNATURE);
@@ -70,13 +63,7 @@ namespace lodestone::minecraft::java::classic::minev2 {
         bos.writeBE<uint64_t>(w->getCreationTime());
 
         const auto *lio = this->getByRelation<&conversion::identifiers::LEVEL_IO>();
-        return lio->write(w->getLevel(options.level), CommonWriteOptions<Version> {
-            conversion::io::options::fs::file::FileWriterOptions {
-                bos.getStream()
-            },
-            conversion::io::options::versioned::VersionedOptions {
-                options.version
-            }
-        });         // todo: VERSION STUFF
+        return lio->write(w->getLevel(options.level), CommonWriteOptions<Version>{conversion::io::options::fs::file::FileWriterOptions{bos.getStream()},
+                                                                                  conversion::io::options::versioned::VersionedOptions{options.version}}); // todo: VERSION STUFF
     }
-} // namespace lodestone::minecraft::java::classic::minev2
+} // namespace lodestone::minecraft::java::support::classic::minev2::io

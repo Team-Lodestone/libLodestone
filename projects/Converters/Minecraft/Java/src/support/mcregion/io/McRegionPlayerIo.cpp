@@ -9,9 +9,8 @@
 #include "Lodestone.Minecraft.Java/support/mcregion/McRegionPlayer.h"
 #include <libnbt++/tag_list.h>
 
-namespace lodestone::minecraft::java::mcregion::player {
-    lodestone::common::safety::Result<std::unique_ptr<level::entity::Player>>
-    McRegionNbtPlayerIO::read(const ReadOptions &options) const {
+namespace lodestone::minecraft::java::support::mcregion::io {
+    lodestone::common::safety::Result<std::unique_ptr<level::entity::Player>> McRegionNbtPlayerIO::read(const ReadOptions &options) const {
         // FOR LATER
         // I was accidentally reading from Project Poseidon player files which
         // included some UUID long uuidLeast =
@@ -39,13 +38,10 @@ namespace lodestone::minecraft::java::mcregion::player {
         // };
         // uuids::uuid uuid(u);
 
-        std::unique_ptr<McRegionPlayer> p =
-            std::make_unique<McRegionPlayer>(options.path.stem().string());
+        std::unique_ptr<McRegionPlayer> p = std::make_unique<McRegionPlayer>(options.path.stem().string());
 
         const nbt::tag_list pos = options.input["Pos"].as<nbt::tag_list>();
-        p->position = level::types::Vec3d{static_cast<double>(pos[0]),
-                                           static_cast<double>(pos[1]),
-                                           static_cast<double>(pos[2])};
+        p->position = level::types::Vec3d{static_cast<double>(pos[0]), static_cast<double>(pos[1]), static_cast<double>(pos[2])};
 
         const nbt::tag_list rot = options.input["Rotation"].as<nbt::tag_list>();
         p->rotation = level::types::Vec2f{
@@ -54,9 +50,7 @@ namespace lodestone::minecraft::java::mcregion::player {
         };
 
         const nbt::tag_list motion = options.input["Motion"].as<nbt::tag_list>();
-        p->setMotion(level::types::Vec3d{static_cast<double>(motion[0]),
-                                         static_cast<double>(motion[1]),
-                                         static_cast<double>(motion[2])});
+        p->setMotion(level::types::Vec3d{static_cast<double>(motion[0]), static_cast<double>(motion[1]), static_cast<double>(motion[2])});
 
         p->setHealth(static_cast<short>(options.input["Health"]));
         p->setSleepTimer(options.input["SleepTimer"].as<nbt::tag_short>());
@@ -65,8 +59,7 @@ namespace lodestone::minecraft::java::mcregion::player {
         p->setFireTime(options.input["Fire"].as<nbt::tag_short>());
         p->setHurtTime(options.input["HurtTime"].as<nbt::tag_short>());
         p->setAttackTime(options.input["AttackTime"].as<nbt::tag_short>());
-        p->setDimension(McRegionPlayer::dimensionIdToIdentifier(
-            options.input["Dimension"].as<nbt::tag_int>()));
+        p->setDimension(McRegionPlayer::dimensionIdToIdentifier(options.input["Dimension"].as<nbt::tag_int>()));
         p->setSleeping(options.input["Sleeping"].as<nbt::tag_byte>());
         p->setFallDistance(options.input["FallDistance"].as<nbt::tag_float>());
 
@@ -76,8 +69,7 @@ namespace lodestone::minecraft::java::mcregion::player {
     }
 
     lodestone::common::safety::Status<> McRegionNbtPlayerIO::write(level::entity::Player *c,
-       const NbtOutputWriteOptions<
-        const conversion::io::options::EmptyOptions> &options) const {
+                                                                   const NbtOutputWriteOptions<const conversion::io::options::EmptyOptions> &options) const {
 
         nbt::tag_compound playerTag{};
 
@@ -91,7 +83,7 @@ namespace lodestone::minecraft::java::mcregion::player {
         playerTag.put("DeathTime", static_cast<int16_t>(deathTime));
 
         const auto dimension = c->getPropertyOr("dimension", level::world::World::LevelIdentifiers::PRIMARY)->getValue();
-        playerTag.put("Dimension",  McRegionPlayer::identifierToDimensionId(dimension));
+        playerTag.put("Dimension", McRegionPlayer::identifierToDimensionId(dimension));
 
         const auto fallDistance = c->getPropertyOr("FallDistance", 0.0F)->getValue();
         playerTag.put("FallDistance", fallDistance);
@@ -135,31 +127,19 @@ namespace lodestone::minecraft::java::mcregion::player {
 
         options.output.emplace<nbt::tag_compound>("Player", playerTag);
 
-        return {};//TODO error handling
+        return {}; // TODO error handling
     }
 
-    lodestone::common::safety::Result<std::unique_ptr<level::entity::Player>>
-    McRegionPlayerIO::read(const CommonPlayerReadOptions<Version> &options) const {
+    lodestone::common::safety::Result<std::unique_ptr<level::entity::Player>> McRegionPlayerIO::read(const CommonPlayerReadOptions<Version> &options) const {
         nbt::io::stream_reader streamReader(options.input, endian::big);
         auto [key, tag] = streamReader.read_compound();
 
         const McRegionNbtPlayerIO *io = this->getByRelation<&identifiers::NBT_PLAYER_IO>();
-        return io->read(CommonNbtFilesystemReadOptions<Version> {
-            CommonNbtReadOptions {common::conversion::io::options::NbtReaderOptions {
-                    *tag
-                },
-                conversion::io::options::versioned::VersionedOptions {
-                    options.version
-                }
-            },
-            conversion::io::options::fs::FilesystemPathOptions {
-                options.path
-            }
-        });
+        return io->read(CommonNbtFilesystemReadOptions<Version>{
+            CommonNbtReadOptions{common::conversion::io::options::NbtReaderOptions{*tag}, conversion::io::options::versioned::VersionedOptions{options.version}},
+            conversion::io::options::fs::FilesystemPathOptions{options.path}});
     }
 
-    lodestone::common::safety::Status<> McRegionPlayerIO::write(lodestone::level::entity::Player *p,
-        const WriteOptions &options) const {
-    }
+    lodestone::common::safety::Status<> McRegionPlayerIO::write(lodestone::level::entity::Player *p, const WriteOptions &options) const {}
 
-} // namespace lodestone::minecraft::java::mcregion::player
+} // namespace lodestone::minecraft::java::support::mcregion::io

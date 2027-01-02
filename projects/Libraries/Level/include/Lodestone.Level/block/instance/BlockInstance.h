@@ -30,10 +30,10 @@ namespace lodestone::level::block::instance {
         explicit BlockInstance(const common::registry::Identifier *id) : BlockInstance(BlockRegistry::getInstance().getBlock(id)) {}
         BlockInstance() : BlockInstance(BlockRegistry::s_defaultBlock) {}
 
-        BlockInstance(const BlockInstance&) = default;
-        BlockInstance& operator=(const BlockInstance&) = default;
-        BlockInstance(BlockInstance&&) noexcept = default;
-        BlockInstance& operator=(BlockInstance&&) noexcept = default;
+        BlockInstance(const BlockInstance &) = default;
+        BlockInstance &operator=(const BlockInstance &) = default;
+        BlockInstance(BlockInstance &&) noexcept = default;
+        BlockInstance &operator=(BlockInstance &&) noexcept = default;
         ~BlockInstance() override = default;
 
         std::generator<PropertyPair> properties() const;
@@ -46,11 +46,10 @@ namespace lodestone::level::block::instance {
         virtual void setProperty(const common::registry::Identifier &id, std::shared_ptr<const level::properties::AbstractProperty> property);
 
         template <typename T>
-        requires (!std::convertible_to<T, std::shared_ptr<const level::properties::AbstractProperty>>)
+            requires(!std::convertible_to<T, std::shared_ptr<const level::properties::AbstractProperty>>)
         void setProperty(const common::registry::Identifier &id, T property) {
             setProperty(id, std::static_pointer_cast<const level::properties::AbstractProperty>(
-                std::make_shared<properties::TemplatedProperty<std::decay_t<T>>>(std::forward<T>(property))
-            ));
+                                std::make_shared<properties::TemplatedProperty<std::decay_t<T>>>(std::forward<T>(property))));
         }
 
         virtual std::shared_ptr<const level::properties::AbstractProperty> operator[](const common::registry::Identifier &id) const;

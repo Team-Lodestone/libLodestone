@@ -2,7 +2,7 @@
  *
  * @author DexrnZacAttack
  * @date 4/8/26
- * 
+ *
  * @device zPc-i2
  */
 #ifndef LODESTONE_VISUALIZER_H
@@ -15,7 +15,7 @@
 
 namespace lodestone::visualizer {
     class Visualizer {
-    public:
+      public:
         // http://www.paulbourke.net/dataformats/tga/ temp for writing map tga
 #pragma pack(push, 1)
         struct TgaHeader {
@@ -34,8 +34,7 @@ namespace lodestone::visualizer {
         } __attribute__((packed));
 #pragma pack(pop)
 
-        static std::filesystem::path getDirectory(const std::filesystem::path &outputFolder,
-                                                  const level::world::World *world, const common::registry::Identifier &levelType);
+        static std::filesystem::path getDirectory(const std::filesystem::path &outputFolder, const level::world::World *world, const common::registry::Identifier &levelType);
 
         // Minecraft-style map image generator made by a friend who does not wish to be named
         static uint8_t *generateMap(const level::Level *l);
@@ -50,6 +49,6 @@ namespace lodestone::visualizer {
 
         static void createAll(const std::filesystem::path &outputFolder, level::world::World *world);
     };
-}
+} // namespace lodestone::visualizer
 
 #endif // LODESTONE_VISUALIZER_H

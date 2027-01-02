@@ -21,7 +21,7 @@
 
 #include <libnbt++/tag_list.h>
 
-namespace lodestone::minecraft::java::mcregion::chunk {
+namespace lodestone::minecraft::java::support::mcregion::io {
     lodestone::common::safety::Result<std::unique_ptr<level::chunk::Chunk>> McRegionNbtChunkIO::read(const ReadOptions &options) const {
         const int32_t x = options.input["xPos"].get().as<nbt::tag_int>().get();
         const int32_t z = options.input["zPos"].get().as<nbt::tag_int>().get();
@@ -197,4 +197,4 @@ namespace lodestone::minecraft::java::mcregion::chunk {
         return io->writeToNbtStreamWriter(
             c, "", w, CommonChunkOptions{common::conversion::io::options::ChunkOptions{options.coords}, conversion::io::options::versioned::VersionedOptions{options.version}});
     }
-} // namespace lodestone::minecraft::java::mcregion::chunk
+} // namespace lodestone::minecraft::java::support::mcregion::io

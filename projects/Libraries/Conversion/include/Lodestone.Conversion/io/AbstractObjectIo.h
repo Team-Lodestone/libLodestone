@@ -27,21 +27,16 @@ namespace lodestone::conversion::io {
      * @tparam WR Optional return type from the Writer
      */
     template <const common::registry::Identifier *I, typename R, typename W, typename RO = void, typename WO = void, typename WR = void>
-    requires lodestone::common::util::concepts::void_or_derived_from_v<options::IOptions, RO> && lodestone::common::util::concepts::void_or_derived_from_v<options::IOptions, WO>
+        requires lodestone::common::util::concepts::void_or_derived_from_v<options::IOptions, RO> &&
+                     lodestone::common::util::concepts::void_or_derived_from_v<options::IOptions, WO>
     struct AbstractObjectIO : virtual IObjectIO, common::registry::Identifiable<I>, types::Readable<R, RO>, types::Writable<W, WO, WR> {
         AbstractObjectIO() = default;
 
         lodestone::common::safety::Result<pro::proxy<ReallyAny>> baseRead(void *options) const override {
             if constexpr (std::is_void_v<RO>) {
-                return this->read()
-                    .transform([](R &&val) {
-                        return pro::proxy<ReallyAny>(std::move(val));
-                    });
+                return this->read().transform([](R &&val) { return pro::proxy<ReallyAny>(std::move(val)); });
             } else {
-                return this->read(*static_cast<std::remove_reference_t<RO> *>(options))
-                    .transform([](R &&val) {
-                        return pro::proxy<ReallyAny>(std::move(val));
-                    });
+                return this->read(*static_cast<std::remove_reference_t<RO> *>(options)).transform([](R &&val) { return pro::proxy<ReallyAny>(std::move(val)); });
             }
         }
 
@@ -53,6 +48,6 @@ namespace lodestone::conversion::io {
             }
         }
     };
-}
+} // namespace lodestone::conversion::io
 
 #endif // LODESTONE_ABSTRACTOBJECTIO_H

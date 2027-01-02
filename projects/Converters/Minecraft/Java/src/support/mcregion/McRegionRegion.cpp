@@ -5,13 +5,10 @@
 
 #include <sstream>
 
-namespace lodestone::minecraft::java::mcregion::region {
-    std::string McRegionRegion::getFilename() const {
-        return std::format("r.{}.{}.mcr", this->m_coords.x, this->m_coords.y);
-    }
+namespace lodestone::minecraft::java::support::mcregion {
+    std::string McRegionRegion::getFilename() const { return std::format("r.{}.{}.mcr", this->m_coords.x, this->m_coords.y); }
 
-    level::coords::ChunkCoordinates
-    McRegionRegion::getCoordsFromFilename(const std::string &name) {
+    level::coords::ChunkCoordinates McRegionRegion::getCoordsFromFilename(const std::string &name) {
         std::stringstream ss(name);
         std::string p;
         constexpr char d = '.';
@@ -28,4 +25,4 @@ namespace lodestone::minecraft::java::mcregion::region {
 
         return coords;
     }
-} // namespace lodestone::minecraft::java::mcregion::region
+} // namespace lodestone::minecraft::java::support::mcregion

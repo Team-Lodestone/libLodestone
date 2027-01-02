@@ -12,22 +12,20 @@
 #include <Lodestone.Level/block/instance/BlockInstance.h>
 
 namespace lodestone::conversion::pipeline {
-    //TODO we should come up with standard naming for concepts
+    // TODO we should come up with standard naming for concepts
     template <typename TFunction, typename... TArgs>
     concept RulePredicate = std::predicate<const std::decay_t<TFunction> &, TArgs &...>;
 
     template <typename TFunction, typename TRet, typename... TArgs>
-    concept RuleConverter = std::invocable<const std::decay_t<TFunction> &, TArgs...>
-                         && std::is_assignable_v<TRet &, std::invoke_result_t<const std::decay_t<TFunction> &, TArgs...>>;
+    concept RuleConverter =
+        std::invocable<const std::decay_t<TFunction> &, TArgs...> && std::is_assignable_v<TRet &, std::invoke_result_t<const std::decay_t<TFunction> &, TArgs...>>;
 
     template <typename TToSignature, typename TFromSignature> class ConversionRule;
 
     namespace detail {
-        template <typename T>
-        inline constexpr bool is_conversion_rule_v = false;
+        template <typename T> inline constexpr bool is_conversion_rule_v = false;
 
-        template <typename TToSignature, typename TFromSignature>
-        inline constexpr bool is_conversion_rule_v<ConversionRule<TToSignature, TFromSignature>> = true;
+        template <typename TToSignature, typename TFromSignature> inline constexpr bool is_conversion_rule_v<ConversionRule<TToSignature, TFromSignature>> = true;
     } // namespace detail
 
     template <typename T>
@@ -63,23 +61,18 @@ namespace lodestone::conversion::pipeline {
         [[nodiscard]] virtual bool tryConvertFrom(TFromRet &out, TFromArgs... args) const = 0;
 
         template <typename TToPredicate, typename TFromPredicate, typename TConvertTo, typename TConvertFrom>
-        requires RulePredicate<TToPredicate, TToArgs...> &&
-             RulePredicate<TFromPredicate, TFromArgs...> &&
-             RuleConverter<TConvertTo, TToRet, TToArgs...> &&
-             RuleConverter<TConvertFrom, TFromRet, TFromArgs...>
+            requires RulePredicate<TToPredicate, TToArgs...> && RulePredicate<TFromPredicate, TFromArgs...> && RuleConverter<TConvertTo, TToRet, TToArgs...> &&
+                     RuleConverter<TConvertFrom, TFromRet, TFromArgs...>
         [[nodiscard]] static std::unique_ptr<const ConversionRule> make(int priority, std::pair<TToPredicate, TFromPredicate> predicates,
                                                                         std::pair<TConvertTo, TConvertFrom> converters) {
-            using TRule = TypedConversionRule<
-                    TToRet(TToArgs...), TFromRet(TFromArgs...),
-                    std::decay_t<TToPredicate>, std::decay_t<TFromPredicate>,
-                    std::decay_t<TConvertTo>, std::decay_t<TConvertFrom>>;
+            using TRule = TypedConversionRule<TToRet(TToArgs...), TFromRet(TFromArgs...), std::decay_t<TToPredicate>, std::decay_t<TFromPredicate>, std::decay_t<TConvertTo>,
+                                              std::decay_t<TConvertFrom>>;
 
             return std::make_unique<const TRule>(priority, std::move(predicates), std::move(converters));
         }
 
         template <typename TConvertTo, typename TConvertFrom>
-        requires RuleConverter<TConvertTo, TToRet, TToArgs...> &&
-             RuleConverter<TConvertFrom, TFromRet, TFromArgs...>
+            requires RuleConverter<TConvertTo, TToRet, TToArgs...> && RuleConverter<TConvertFrom, TFromRet, TFromArgs...>
         [[nodiscard]] static std::unique_ptr<const ConversionRule> make(int priority, std::pair<TConvertTo, TConvertFrom> converters) {
             return ConversionRule::make(priority, ALWAYS_TRUE_PREDICATE_PAIR, std::move(converters));
         }

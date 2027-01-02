@@ -24,7 +24,7 @@
 
 namespace lodestone::tests::test {
     Infdev624Tests::Infdev624Tests() : tfw::test::suite::TestSuite("Infdev624Tests") {
-        addTest<READ_INFDEV_624_WORLD4, tests::ConversionTests::readWorldTest<minecraft::java::identifiers::INF_624_WORLD_IO, minecraft::java::infdev::world::InfdevWorldIo>>(
+        addTest<READ_INFDEV_624_WORLD4, tests::ConversionTests::readWorldTest<minecraft::java::identifiers::INF_624_WORLD_IO, minecraft::java::support::infdev::io::InfdevWorldIo>>(
             "Read Infdev 624 World4 (Zero)", minecraft::java::versions::infdev::inf20100624, "worlds/World4.zip");
         addTest<WRITE_INFDEV_624_SUPERFLAT_WORLD_ZERO, writeSuperflatWorldZero>("Write Infdev 624 Superflat World (Zero)");
     }
@@ -52,7 +52,7 @@ namespace lodestone::tests::test {
         wld->addLevel(level::world::World::LevelIdentifiers::PRIMARY, std::move(defaultLvl));
 
         const auto *outputIo =
-            conversion::registry::WorldIORegistry::getInstance().getAs<const minecraft::java::infdev::world::InfdevWorldIo>(minecraft::java::identifiers::INF_624_WORLD_IO);
+            conversion::registry::WorldIORegistry::getInstance().getAs<const minecraft::java::support::infdev::io::InfdevWorldIo>(minecraft::java::identifiers::INF_624_WORLD_IO);
         outputIo->write(wld.get(), CommonFilesystemOptions{conversion::io::options::fs::FilesystemPathOptions{outputFolder},
                                                            conversion::io::options::versioned::VersionedOptions{minecraft::java::versions::infdev::inf20100624}});
 

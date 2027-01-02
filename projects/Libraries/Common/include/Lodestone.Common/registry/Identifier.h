@@ -21,10 +21,10 @@ namespace lodestone::common::registry {
 
         constexpr Identifier(const char *_namespace, const char *path) noexcept : m_namespace(_namespace), m_path(path) {}
 
-        constexpr Identifier(const Identifier&) = default;
-        constexpr Identifier(Identifier&&) = default;
-        constexpr Identifier& operator=(const Identifier&) = default;
-        constexpr Identifier& operator=(Identifier&&) = default;
+        constexpr Identifier(const Identifier &) = default;
+        constexpr Identifier(Identifier &&) = default;
+        constexpr Identifier &operator=(const Identifier &) = default;
+        constexpr Identifier &operator=(Identifier &&) = default;
 
         constexpr std::string_view getPath() const noexcept { return m_path; }
 
@@ -43,9 +43,7 @@ namespace lodestone::common::registry {
             return res;
         }
 
-        constexpr size_t hash() const {
-            return util::math::combineHashes(util::math::fnv1a64(m_namespace), util::math::fnv1a64(m_path));
-        }
+        constexpr size_t hash() const { return util::math::combineHashes(util::math::fnv1a64(m_namespace), util::math::fnv1a64(m_path)); }
 
         constexpr std::string toString() const override { return getString(); };
 
@@ -63,25 +61,20 @@ namespace lodestone::common::registry {
         std::string_view m_path;
     };
 
-    inline constexpr Identifier Identifier::DEFAULT { "lodestone", "default_identifier" };
+    inline constexpr Identifier Identifier::DEFAULT{"lodestone", "default_identifier"};
 } // namespace lodestone::common::registry
 
-template<>
-struct std::formatter<lodestone::common::registry::Identifier, char> : std::formatter<std::string_view> {
-    template <typename FormatContext>
-    auto format(const lodestone::common::registry::Identifier& r, FormatContext& ctx) const {
+template <> struct std::formatter<lodestone::common::registry::Identifier, char> : std::formatter<std::string_view> {
+    template <typename FormatContext> auto format(const lodestone::common::registry::Identifier &r, FormatContext &ctx) const {
         return std::format_to(ctx.out(), "{}:{}", r.getNamespace(), r.getPath());
     }
 };
 
-template<>
-struct fmt::formatter<lodestone::common::registry::Identifier, char> : formatter<std::string_view> {
-    template <typename FormatContext>
-    auto format(const lodestone::common::registry::Identifier& r, FormatContext& ctx) const {
+template <> struct fmt::formatter<lodestone::common::registry::Identifier, char> : formatter<std::string_view> {
+    template <typename FormatContext> auto format(const lodestone::common::registry::Identifier &r, FormatContext &ctx) const {
         return fmt::format_to(ctx.out(), "{}:{}", r.getNamespace(), r.getPath());
     }
 };
-
 
 template <> struct std::hash<lodestone::common::registry::Identifier> {
     size_t operator()(const lodestone::common::registry::Identifier &s) const noexcept {

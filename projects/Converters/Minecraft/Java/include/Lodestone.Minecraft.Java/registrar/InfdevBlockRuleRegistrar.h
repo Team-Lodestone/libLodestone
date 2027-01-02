@@ -12,7 +12,7 @@
 
 namespace lodestone::minecraft::java::registrar {
     class InfdevBlockRuleRegistrar : public common::registrar::IBlockRuleRegistrar<block::data::NumericBlockData, JavaBlockConversionPipeline> {
-    public:
+      public:
         static void doRegisterAll(java::JavaBlockConversionPipeline &pipeline) {
             using Blocks = common::block::Blocks;
             namespace infdev = java::versions::infdev;

@@ -7,12 +7,11 @@
 
 #include <Lodestone.Level/types/Vec2.h>
 
-namespace lodestone::minecraft::java::anvil::jungle::region {
-    class JungleAnvilRegion final
-        : public lodestone::minecraft::java::mcregion::region::McRegionRegion {
+namespace lodestone::minecraft::java::support::anvil::jungle {
+    class JungleAnvilRegion final : public lodestone::minecraft::java::support::mcregion::McRegionRegion {
       public:
         explicit JungleAnvilRegion(const level::coords::ChunkCoordinates &coords);
     };
-} // namespace lodestone::minecraft::java::anvil::jungle::region
+} // namespace lodestone::minecraft::java::support::anvil::jungle
 
 #endif // LODESTONE_JUNGLEANVILREGION_H

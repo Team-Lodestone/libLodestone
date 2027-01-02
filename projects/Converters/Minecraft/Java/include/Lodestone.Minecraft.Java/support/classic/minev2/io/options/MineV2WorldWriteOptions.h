@@ -9,12 +9,12 @@
 
 #include <Lodestone.Conversion/io/options/OptionsBuilder.h>
 
-namespace lodestone::minecraft::java::classic::minev2::options {
+namespace lodestone::minecraft::java::support::classic::minev2::io::options {
     struct MineV2WorldWriteOptions : virtual conversion::io::options::IOptions {
         lodestone::common::registry::Identifier level = lodestone::level::world::World::LevelIdentifiers::PRIMARY;
 
         explicit MineV2WorldWriteOptions(const lodestone::common::registry::Identifier &level);
     };
-} // namespace lodestone::minecraft::java::classic::minev2::options
+} // namespace lodestone::minecraft::java::support::classic::minev2::io::options
 
 #endif // LODESTONE_MINEV2WORLDWRITEOPTIONS_H

@@ -16,7 +16,7 @@ namespace lodestone::minecraft::java {
 
     struct Version {
         uint32_t ordinal;
-        const Stage* stage;
+        const Stage *stage;
         std::string_view id;
         std::string_view displayName = id;
         /** -1 for versions that dont have it */
@@ -28,19 +28,16 @@ namespace lodestone::minecraft::java {
 
         std::span<const std::string_view> aliases = {};
 
-        //due to include order we actually implement this in History.h
-        //sorry
-        constexpr bool isIn(const Stage& s) const noexcept;
+        // due to include order we actually implement this in History.h
+        // sorry
+        constexpr bool isIn(const Stage &s) const noexcept;
 
-        template <const Stage& S>
-        constexpr bool isIn() const noexcept;
+        template <const Stage &S> constexpr bool isIn() const noexcept;
 
-        constexpr std::strong_ordering operator<=>(const Version& o) const noexcept;
-        constexpr bool operator==(const Version& o) const noexcept;
+        constexpr std::strong_ordering operator<=>(const Version &o) const noexcept;
+        constexpr bool operator==(const Version &o) const noexcept;
 
-        std::string toString() const {
-            return std::string(id);
-        }
+        std::string toString() const { return std::string(id); }
     };
 } // namespace lodestone::minecraft::java
 

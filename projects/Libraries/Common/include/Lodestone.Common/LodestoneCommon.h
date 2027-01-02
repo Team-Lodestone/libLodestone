@@ -11,20 +11,10 @@
 #define LODESTONE_STRINGIFY(x) _LODESTONE_STRINGIFY(x)
 
 namespace lodestone::common {
-    constexpr semver::version VERSION {
-        LODESTONE_MAJOR_VERSION,
-        LODESTONE_MINOR_VERSION,
-        LODESTONE_PATCH_VERSION,
-        LODESTONE_DEV_VERSION_STR,
-        LODESTONE_GIT_HASH
-    };
+    constexpr semver::version VERSION{LODESTONE_MAJOR_VERSION, LODESTONE_MINOR_VERSION, LODESTONE_PATCH_VERSION, LODESTONE_DEV_VERSION_STR, LODESTONE_GIT_HASH};
 
-
-    constexpr const char *const LIBRARY_STRING =
-        "libLodestone v" LODESTONE_VERSION " (" LODESTONE_COMPILER_NAME
-        " / " LODESTONE_BUILD_TYPE " | " LODESTONE_PLATFORM_NAME
-        " " LODESTONE_PLATFORM_ARCH
-        ") | https://github.com/Team-Lodestone/libLodestone";
+    constexpr const char *const LIBRARY_STRING = "libLodestone v" LODESTONE_VERSION " (" LODESTONE_COMPILER_NAME " / " LODESTONE_BUILD_TYPE " | " LODESTONE_PLATFORM_NAME
+                                                 " " LODESTONE_PLATFORM_ARCH ") | https://github.com/Team-Lodestone/libLodestone";
 
     // clang-format off
     extern "C" {

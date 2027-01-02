@@ -22,8 +22,8 @@ namespace lodestone::minecraft::java {
         std::string_view name;
         std::span<const Version> versions = {};
 
-        constexpr std::strong_ordering operator<=>(const Stage& o) const noexcept { return ordinal <=> o.ordinal; }
-        constexpr bool operator==(const Stage& o) const noexcept { return ordinal == o.ordinal; }
+        constexpr std::strong_ordering operator<=>(const Stage &o) const noexcept { return ordinal <=> o.ordinal; }
+        constexpr bool operator==(const Stage &o) const noexcept { return ordinal == o.ordinal; }
     };
 } // namespace lodestone::minecraft::java
 

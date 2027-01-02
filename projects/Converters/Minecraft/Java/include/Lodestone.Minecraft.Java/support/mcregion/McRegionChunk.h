@@ -5,20 +5,17 @@
 #define LODESTONE_MCREGIONCHUNK_H
 #include <Lodestone.Level/chunk/LevelChunk.h>
 
-namespace lodestone::minecraft::java::mcregion::chunk {
+namespace lodestone::minecraft::java::support::mcregion {
     class McRegionChunk final : public level::chunk::LevelChunk {
       public:
-        explicit McRegionChunk(const int64_t lastUpdate = 0)
-            : LevelChunk(128), m_lastUpdate(lastUpdate) {}
+        explicit McRegionChunk(const int64_t lastUpdate = 0) : LevelChunk(128), m_lastUpdate(lastUpdate) {}
 
-        explicit McRegionChunk(const level::coords::ChunkCoordinates &coords,
-                               const int64_t lastUpdate = 0, level::chunk::ChunkContainer *container = nullptr)
+        explicit McRegionChunk(const level::coords::ChunkCoordinates &coords, const int64_t lastUpdate = 0, level::chunk::ChunkContainer *container = nullptr)
             : LevelChunk(128, coords, container), m_lastUpdate(lastUpdate) {}
 
         std::string toString() const override {
             if (this->m_coords.has_value())
-                return std::format("McRegionChunk[coords={},lastUpdate={}]",
-                                   m_coords->toString(), m_lastUpdate);
+                return std::format("McRegionChunk[coords={},lastUpdate={}]", m_coords->toString(), m_lastUpdate);
 
             return std::format("McRegionChunk");
         };
@@ -26,6 +23,6 @@ namespace lodestone::minecraft::java::mcregion::chunk {
       private:
         int64_t m_lastUpdate = 0;
     };
-} // namespace lodestone::minecraft::java::mcregion::chunk
+} // namespace lodestone::minecraft::java::support::mcregion
 
 #endif // LODESTONE_MCREGIONCHUNK_H

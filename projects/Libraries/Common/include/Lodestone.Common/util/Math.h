@@ -3,8 +3,8 @@
 //
 #ifndef LODESTONE_MATH_H
 #define LODESTONE_MATH_H
-#include "Lodestone.Common/util/Concepts.h"
 #include "Lodestone.Common/Defines.h"
+#include "Lodestone.Common/util/Concepts.h"
 #include "Lodestone.Common/util/Util.h"
 
 #include <numbers>
@@ -17,10 +17,9 @@ namespace lodestone::common::util {
         template <std::size_t Bits>
             requires(Bits >= 1 && Bits <= 128)
         constexpr auto goldenRatio() {
-            using TRet = std::conditional_t<(Bits <= 8),  uint8_t,
-                         std::conditional_t<(Bits <= 16), uint16_t,
-                         std::conditional_t<(Bits <= 32), uint32_t,
-                         std::conditional_t<(Bits <= 64), uint64_t, __uint128_t>>>>;
+            using TRet =
+                std::conditional_t<(Bits <= 8), uint8_t,
+                                   std::conditional_t<(Bits <= 16), uint16_t, std::conditional_t<(Bits <= 32), uint32_t, std::conditional_t<(Bits <= 64), uint64_t, __uint128_t>>>>;
 
             constexpr __uint128_t res = GOLDEN_RATIO_128 >> (128 - Bits);
             return static_cast<TRet>(res | 1);
@@ -134,15 +133,13 @@ namespace lodestone::common::util {
 #define INDEX_YX(x, y, w) (::lodestone::common::util::math::indexing::indexYX((x), (y), (w)))
 #define INDEX_XY(x, y, h) (::lodestone::common::util::math::indexing::indexXY((x), (y), (h)))
 
-            template <concepts::indexed TArray>
-            [[nodiscard]] constexpr uint8_t getNibble(const TArray &arr, const std::size_t idx) noexcept {
+            template <concepts::indexed TArray> [[nodiscard]] constexpr uint8_t getNibble(const TArray &arr, const std::size_t idx) noexcept {
                 const uint8_t b = static_cast<uint8_t>(arr[idx >> 1]);
 
                 return static_cast<uint8_t>((idx & 1) ? (b >> 4) : (b & 0x0f));
             }
 
-            template <concepts::indexed TArray, typename T>
-            constexpr void setNibble(TArray &arr, const std::size_t idx, const T val) noexcept {
+            template <concepts::indexed TArray, typename T> constexpr void setNibble(TArray &arr, const std::size_t idx, const T val) noexcept {
                 const std::size_t i = idx >> 1;
 
                 const uint8_t b = static_cast<uint8_t>(arr[i]);

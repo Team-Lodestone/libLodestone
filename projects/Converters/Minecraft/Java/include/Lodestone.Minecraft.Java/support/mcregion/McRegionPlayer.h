@@ -8,7 +8,7 @@
 
 #include <Lodestone.Minecraft.Common/player/MinecraftPlayer.h>
 
-namespace lodestone::minecraft::java::mcregion::player {
+namespace lodestone::minecraft::java::support::mcregion {
     // TODO make minecraft project that has common player data
     class McRegionPlayer final : public common::player::MinecraftPlayer {
       public:
@@ -22,20 +22,17 @@ namespace lodestone::minecraft::java::mcregion::player {
 
         void setSleeping(const bool isSleeping);
 
-        static const lodestone::common::registry::Identifier &
-        dimensionIdToIdentifier(int id);
-        static int identifierToDimensionId(
-            const lodestone::common::registry::Identifier &str);
+        static const lodestone::common::registry::Identifier &dimensionIdToIdentifier(int id);
+        static int identifierToDimensionId(const lodestone::common::registry::Identifier &str);
 
         const lodestone::common::registry::Identifier *getType() const override;
 
-        std::unique_ptr<level::properties::AbstractProperty>
-        getProperty(const std::string &name) override;
+        std::unique_ptr<level::properties::AbstractProperty> getProperty(const std::string &name) override;
 
       private:
         bool m_isSleeping;
         short m_sleepTimer;
     };
-} // namespace lodestone::minecraft::java::mcregion::player
+} // namespace lodestone::minecraft::java::support::mcregion
 
 #endif // LODESTONE_MCREGIONPLAYER_H

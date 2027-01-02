@@ -71,17 +71,13 @@ namespace lodestone::common::safety {
         [[nodiscard]] const std::vector<std::shared_ptr<const std::exception>> &innerExceptions() const noexcept { return m_innerExceptions; }
     };
 
-    struct NotImplementedException final : std::exception {
+    struct [[deprecated("This function is not implemented.")]] NotImplementedException final : std::exception {
         std::string name;
         std::string msg;
 
-        [[deprecated("This function is not implemented.")]]
-        explicit NotImplementedException(const std::string &name)
-            : name(name), msg("Not implemented: " + this->name) {}
+        explicit NotImplementedException(std::string_view name) : name(name), msg("Not implemented: " + this->name) {}
 
-        [[deprecated("This function is not implemented.")]]
-        constexpr explicit NotImplementedException(const std::source_location location = std::source_location::current())
-            : NotImplementedException(location.function_name()) {}
+        explicit NotImplementedException(const std::source_location location = std::source_location::current()) : NotImplementedException(location.function_name()) {}
 
         const char *what() const noexcept override { return msg.c_str(); }
     };

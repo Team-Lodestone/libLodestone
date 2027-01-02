@@ -8,15 +8,13 @@
 
 namespace lodestone::core::loader {
     class StaticExtensionLoader : public ExtensionLoader {
-    public:
-        explicit StaticExtensionLoader(core::Lodestone *core)
-            : ExtensionLoader(core) {
-        }
+      public:
+        explicit StaticExtensionLoader(core::Lodestone *core) : ExtensionLoader(core) {}
 
         void load() override {}
 
         void loadExtension(core::LodestoneExtension *ext);
     };
-}
+} // namespace lodestone::core::loader
 
-#endif //LODESTONE_STATIC_EXTENSION_LOADER_H
+#endif // LODESTONE_STATIC_EXTENSION_LOADER_H

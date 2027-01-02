@@ -19,7 +19,8 @@
 
 namespace lodestone::tests::test {
     BetaTests::BetaTests() : TestSuite("BetaTests") {
-        addTest<READ_BETA_SERVER_WORLD, tests::ConversionTests::readWorldTest<minecraft::java::identifiers::MCREGION_WORLD_IO, minecraft::java::mcregion::world::McRegionWorldIo>>(
+        addTest<READ_BETA_SERVER_WORLD,
+                tests::ConversionTests::readWorldTest<minecraft::java::identifiers::MCREGION_WORLD_IO, minecraft::java::support::mcregion::io::McRegionWorldIo>>(
             "Read Beta Server World (Zero)", minecraft::java::versions::beta::b1_7_3, "worlds/BetaServerWorld.zip");
 
         addTest<WRITE_BETA_SUPERFLAT_WORLD, writeSuperflatWorld>("Write Beta Superflat World");
@@ -52,8 +53,8 @@ namespace lodestone::tests::test {
 
         const conversion::registry::WorldIORegistry &r = conversion::registry::WorldIORegistry::getInstance();
 
-        const auto io = r.getAs<const minecraft::java::mcregion::world::McRegionWorldIo>(minecraft::java::identifiers::MCREGION_WORLD_IO);
-        const auto res = io->write(wld.get(), minecraft::java::mcregion::world::McRegionWorldIo::WriteOptions{outputFolder, minecraft::java::versions::beta::b1_3});
+        const auto io = r.getAs<const minecraft::java::support::mcregion::io::McRegionWorldIo>(minecraft::java::identifiers::MCREGION_WORLD_IO);
+        const auto res = io->write(wld.get(), minecraft::java::support::mcregion::io::McRegionWorldIo::WriteOptions{outputFolder, minecraft::java::versions::beta::b1_3});
 
         return util::constructResult(res);
     }

@@ -10,55 +10,36 @@
 
 namespace lodestone::minecraft::common::player {
     MinecraftPlayer::MinecraftPlayer(const std::string &name)
-        : m_name(name), m_deathTime(0), m_hurtTime(0), m_attackTime(0),
-          m_fireTime(0), m_breathingTime(0),
-          m_dimension(level::world::World::LevelIdentifiers::PRIMARY),
+        : m_name(name), m_deathTime(0), m_hurtTime(0), m_attackTime(0), m_fireTime(0), m_breathingTime(0), m_dimension(level::world::World::LevelIdentifiers::PRIMARY),
           m_fallDistance(0) {}
 
     const std::string &MinecraftPlayer::getId() const { return m_name; }
 
-    const level::types::Vec3i &MinecraftPlayer::getSpawnPos() const {
-        return m_spawnPos;
-    }
+    const level::types::Vec3i &MinecraftPlayer::getSpawnPos() const { return m_spawnPos; }
 
-    void MinecraftPlayer::setSpawnPos(const level::types::Vec3i &spawnPos) {
-        m_spawnPos = spawnPos;
-    }
+    void MinecraftPlayer::setSpawnPos(const level::types::Vec3i &spawnPos) { m_spawnPos = spawnPos; }
 
     short MinecraftPlayer::getDeathTime() const { return m_deathTime; }
 
-    void MinecraftPlayer::setDeathTime(const short deathTime) {
-        m_deathTime = deathTime;
-    }
+    void MinecraftPlayer::setDeathTime(const short deathTime) { m_deathTime = deathTime; }
 
     short MinecraftPlayer::getHurtTime() const { return m_hurtTime; }
 
-    void MinecraftPlayer::setHurtTime(const short hurtTime) {
-        m_hurtTime = hurtTime;
-    }
+    void MinecraftPlayer::setHurtTime(const short hurtTime) { m_hurtTime = hurtTime; }
 
     short MinecraftPlayer::getAttackTime() const { return m_attackTime; }
 
-    void MinecraftPlayer::setAttackTime(const short attackTime) {
-        m_attackTime = attackTime;
-    }
+    void MinecraftPlayer::setAttackTime(const short attackTime) { m_attackTime = attackTime; }
 
     short MinecraftPlayer::getFireTime() const { return m_fireTime; }
 
-    void MinecraftPlayer::setFireTime(const short fireTime) {
-        m_fireTime = fireTime;
-    }
+    void MinecraftPlayer::setFireTime(const short fireTime) { m_fireTime = fireTime; }
 
     short MinecraftPlayer::getBreathingTime() const { return m_breathingTime; }
 
-    void MinecraftPlayer::setBreathingTime(const short breathingTime) {
-        m_breathingTime = breathingTime;
-    }
+    void MinecraftPlayer::setBreathingTime(const short breathingTime) { m_breathingTime = breathingTime; }
 
-    const lodestone::common::registry::Identifier &
-    MinecraftPlayer::getDimension() const {
-        return m_dimension;
-    }
+    const lodestone::common::registry::Identifier &MinecraftPlayer::getDimension() const { return m_dimension; }
 
     std::string MinecraftPlayer::getWorldName() const {
         const level::world::World *wld = getWorld();
@@ -68,43 +49,24 @@ namespace lodestone::minecraft::common::player {
         return wld->getName();
     }
 
-    void MinecraftPlayer::setDimension(
-        const lodestone::common::registry::Identifier &dimension) {
-        this->m_dimension = dimension;
-    }
+    void MinecraftPlayer::setDimension(const lodestone::common::registry::Identifier &dimension) { this->m_dimension = dimension; }
 
     float MinecraftPlayer::getFallDistance() const { return m_fallDistance; }
 
-    void MinecraftPlayer::setFallDistance(const float fallDistance) {
-        this->m_fallDistance = fallDistance;
-    }
+    void MinecraftPlayer::setFallDistance(const float fallDistance) { this->m_fallDistance = fallDistance; }
 
-    const level::container::ItemContainer &
-    MinecraftPlayer::getInventory() const {
-        return m_inventory;
-    }
+    const level::container::ItemContainer &MinecraftPlayer::getInventory() const { return m_inventory; }
 
-    const level::container::ItemContainer &MinecraftPlayer::getArmor() const {
-        return m_armor;
-    }
+    const level::container::ItemContainer &MinecraftPlayer::getArmor() const { return m_armor; }
 
-    const lodestone::common::registry::Identifier *
-    MinecraftPlayer::getType() const {
-        return &identifiers::entity::MINECRAFT_PLAYER;
-    }
+    const lodestone::common::registry::Identifier *MinecraftPlayer::getType() const { return &identifiers::entity::MINECRAFT_PLAYER; }
 
-    const Abilities &MinecraftPlayer::getAbilities() const {
-        return m_abilities;
-    }
+    const Abilities &MinecraftPlayer::getAbilities() const { return m_abilities; }
 
-    void MinecraftPlayer::setAbilities(const Abilities &abilities) {
-        m_abilities = abilities;
-    }
+    void MinecraftPlayer::setAbilities(const Abilities &abilities) { m_abilities = abilities; }
 
-    std::unique_ptr<level::properties::AbstractProperty>
-    MinecraftPlayer::getProperty(const std::string &name) {
-        switch (lodestone::common::util::math::fnv1a64(name.data(),
-                                                       name.length())) {
+    std::unique_ptr<level::properties::AbstractProperty> MinecraftPlayer::getProperty(const std::string &name) {
+        switch (lodestone::common::util::math::fnv1a64(name.data(), name.length())) {
             ADD_FIELD_PROPERTY("name", m_name);
             ADD_FIELD_PROPERTY("spawnPos", m_spawnPos);
             ADD_FIELD_PROPERTY("deathTime", m_deathTime);

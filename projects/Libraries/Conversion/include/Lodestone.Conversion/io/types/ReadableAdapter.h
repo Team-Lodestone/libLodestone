@@ -6,22 +6,20 @@
 #include <any>
 #include <expected>
 
-#include <proxy/proxy.h>
 #include <memory>
+#include <proxy/proxy.h>
 
 #include <Lodestone.Common/safety/Safety.h>
 
 namespace lodestone::conversion::io::types {
     class ReadableAdapter {
-    public:
+      public:
         constexpr virtual ~ReadableAdapter() = default;
 
-        struct ReallyAny : pro::facade_builder
-        ::support_relocation<pro::constraint_level::nontrivial>
-        ::build {};
+        struct ReallyAny : pro::facade_builder::support_relocation<pro::constraint_level::nontrivial>::build {};
 
         virtual common::safety::Result<pro::proxy<ReallyAny>> baseRead(void *options) const = 0;
     };
-}
+} // namespace lodestone::conversion::io::types
 
 #endif // LODESTONE_READABLEADAPTER_H

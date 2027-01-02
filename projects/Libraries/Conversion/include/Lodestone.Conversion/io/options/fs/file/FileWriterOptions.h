@@ -13,6 +13,6 @@ namespace lodestone::conversion::io::options::fs::file {
 
         explicit(false) FileWriterOptions(std::ostream &output) : output(output) {}
     };
-}
+} // namespace lodestone::conversion::io::options::fs::file
 
 #endif // LODESTONE_FILEWRITEROPTIONS_H

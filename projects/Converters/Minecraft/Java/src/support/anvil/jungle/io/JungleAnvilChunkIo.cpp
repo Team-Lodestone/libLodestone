@@ -5,51 +5,33 @@
 #include <libnbt++/nbt_tags.h>
 
 #include "Lodestone.Minecraft.Java/LodestoneJava.h"
+#include "Lodestone.Minecraft.Java/block/data/ExtendedNumericBlockData.h"
 #include "Lodestone.Minecraft.Java/support/anvil/jungle/JungleAnvilChunk.h"
 #include "Lodestone.Minecraft.Java/support/mcregion/McRegionChunk.h"
-#include "Lodestone.Minecraft.Java/block/data/ExtendedNumericBlockData.h"
 
-
-namespace lodestone::minecraft::java::anvil::jungle::chunk {
-    lodestone::common::safety::Result<std::unique_ptr<level::chunk::Chunk>>
-    JungleAnvilNbtChunkIO::read(const ReadOptions &options) const {
+namespace lodestone::minecraft::java::support::anvil::jungle::io {
+    lodestone::common::safety::Result<std::unique_ptr<level::chunk::Chunk>> JungleAnvilNbtChunkIO::read(const ReadOptions &options) const {
         const int32_t x = options.input["xPos"].get().as<nbt::tag_int>().get();
         const int32_t z = options.input["zPos"].get().as<nbt::tag_int>().get();
-        const int64_t lastUpdate =
-            options.input["LastUpdate"].get().as<nbt::tag_long>().get();
-        const nbt::tag_list sections =
-            options.input["Sections"].get().as<nbt::tag_list>();
+        const int64_t lastUpdate = options.input["LastUpdate"].get().as<nbt::tag_long>().get();
+        const nbt::tag_list sections = options.input["Sections"].get().as<nbt::tag_list>();
 
-        std::unique_ptr<JungleAnvilChunk> c =
-            std::make_unique<JungleAnvilChunk>(level::types::Vec2i(x, z),
-                                               lastUpdate);
+        std::unique_ptr<JungleAnvilChunk> c = std::make_unique<JungleAnvilChunk>(level::types::Vec2i(x, z), lastUpdate);
 
-        const auto
-            io = LodestoneJava::getInstance()->getBlockPipeline().createScoped(options.version);
+        const auto io = LodestoneJava::getInstance()->getBlockPipeline().createScoped(options.version);
 
         for (auto &s : sections) {
             nbt::tag_compound section = s.as<nbt::tag_compound>();
-            const int8_t *blocks =
-                section["Blocks"].get().as<nbt::tag_byte_array>().get().data();
-            const int8_t *data =
-                section["Data"].get().as<nbt::tag_byte_array>().get().data();
+            const int8_t *blocks = section["Blocks"].get().as<nbt::tag_byte_array>().get().data();
+            const int8_t *data = section["Data"].get().as<nbt::tag_byte_array>().get().data();
             const int8_t *add = nullptr;
 
             // todo handle when lighting doesn't exist
-            const int8_t *skyLight = section["SkyLight"]
-                                         .get()
-                                         .as<nbt::tag_byte_array>()
-                                         .get()
-                                         .data();
-            const int8_t *blockLight = section["BlockLight"]
-                                           .get()
-                                           .as<nbt::tag_byte_array>()
-                                           .get()
-                                           .data();
+            const int8_t *skyLight = section["SkyLight"].get().as<nbt::tag_byte_array>().get().data();
+            const int8_t *blockLight = section["BlockLight"].get().as<nbt::tag_byte_array>().get().data();
 
             if (section.has_key("Add"))
-                add =
-                    section["Add"].get().as<nbt::tag_byte_array>().get().data();
+                add = section["Add"].get().as<nbt::tag_byte_array>().get().data();
 
             const int8_t sy = section["Y"].get().as<nbt::tag_byte>();
             const int lsy = sy * JungleAnvilChunkIO::SECTION_HEIGHT;
@@ -58,8 +40,7 @@ namespace lodestone::minecraft::java::anvil::jungle::chunk {
             for (int cy = 0; cy < JungleAnvilChunkIO::SECTION_HEIGHT; cy++) {
                 for (int cz = 0; cz < JungleAnvilChunkIO::CHUNK_DEPTH; cz++) {
                     for (int cx = 0; cx < JungleAnvilChunkIO::CHUNK_WIDTH; cx++) {
-                        const size_t idx =
-                            INDEX_YZX(cx, cy, cz, JungleAnvilChunkIO::CHUNK_WIDTH, JungleAnvilChunkIO::CHUNK_DEPTH);
+                        const size_t idx = INDEX_YZX(cx, cy, cz, JungleAnvilChunkIO::CHUNK_WIDTH, JungleAnvilChunkIO::CHUNK_DEPTH);
 
                         uint16_t bb = blocks[idx];
 
@@ -74,25 +55,15 @@ namespace lodestone::minecraft::java::anvil::jungle::chunk {
 
                         const uint8_t d = GET_NIBBLE(data, idx);
 
-                        level::block::instance::BlockInstance b =
-                            io->convertTo(
-                                lodestone::minecraft::java::block::data::
-                                    ExtendedNumericBlockData(
-                                        bb,
-                                        d));
+                        level::block::instance::BlockInstance b = io->convertTo(lodestone::minecraft::java::block::data::ExtendedNumericBlockData(bb, d));
 
-                        if (b.getBlock() !=
-                            level::block::BlockRegistry::s_defaultBlock) {
-                            c->JungleAnvilChunk::setBlock(std::move(b), cx,
-                                                          lsy + cy, cz);
+                        if (b.getBlock() != level::block::BlockRegistry::s_defaultBlock) {
+                            c->JungleAnvilChunk::setBlock(std::move(b), cx, lsy + cy, cz);
                         }
 
-                        if (level::chunk::section::Section *sec =
-                                c->getSection(cy >> 4)) {
-                            sec->getBlockLightStorage()->setNibble(
-                                cx, cy, cz, GET_NIBBLE(skyLight, idx));
-                            sec->getSkyLightStorage()->setNibble(
-                                cx, cy, cz, GET_NIBBLE(blockLight, idx));
+                        if (level::chunk::section::Section *sec = c->getSection(cy >> 4)) {
+                            sec->getBlockLightStorage()->setNibble(cx, cy, cz, GET_NIBBLE(skyLight, idx));
+                            sec->getSkyLightStorage()->setNibble(cx, cy, cz, GET_NIBBLE(blockLight, idx));
                         }
                     }
                 }
@@ -102,12 +73,10 @@ namespace lodestone::minecraft::java::anvil::jungle::chunk {
         return c;
     }
 
-    lodestone::common::safety::Status<>
-    JungleAnvilNbtChunkIO::write(level::chunk::Chunk *chunk,const WriteOptions &options) const {
+    lodestone::common::safety::Status<> JungleAnvilNbtChunkIO::write(level::chunk::Chunk *chunk, const WriteOptions &options) const {
         nbt::tag_compound root, level;
 
-        const auto
-            bio = LodestoneJava::getInstance()->getBlockPipeline().createScoped(options.version);
+        const auto bio = LodestoneJava::getInstance()->getBlockPipeline().createScoped(options.version);
 
         constexpr int sectionSize3D = JungleAnvilChunkIO::CHUNK_WIDTH * JungleAnvilChunkIO::SECTION_HEIGHT * JungleAnvilChunkIO::CHUNK_DEPTH;
         constexpr int sectionSize2D = JungleAnvilChunkIO::CHUNK_WIDTH * JungleAnvilChunkIO::CHUNK_DEPTH;
@@ -128,7 +97,7 @@ namespace lodestone::minecraft::java::anvil::jungle::chunk {
         nbt::tag_list sections;
         sections.reserve(chunk->getSectionCount());
 
-        //TODO block cache
+        // TODO block cache
 
         for (int sy = 0; sy < chunk->getSectionCount(); sy++) {
             nbt::tag_compound section;
@@ -146,15 +115,12 @@ namespace lodestone::minecraft::java::anvil::jungle::chunk {
                 for (int cy = 0; cy < JungleAnvilChunkIO::SECTION_HEIGHT; cy++) {
                     for (int cz = 0; cz < JungleAnvilChunkIO::CHUNK_DEPTH; cz++) {
                         for (int cx = 0; cx < JungleAnvilChunkIO::CHUNK_WIDTH; cx++) {
-                            const size_t idx =
-                                INDEX_YZX(cx, cy, cz, JungleAnvilChunkIO::CHUNK_WIDTH, JungleAnvilChunkIO::CHUNK_DEPTH);
-                            const level::block::instance::BlockInstance &b =
-                                s->getBlock(cx, cy, cz);
+                            const size_t idx = INDEX_YZX(cx, cy, cz, JungleAnvilChunkIO::CHUNK_WIDTH, JungleAnvilChunkIO::CHUNK_DEPTH);
+                            const level::block::instance::BlockInstance &b = s->getBlock(cx, cy, cz);
 
-#                           ifdef USE_RISKY_OPTIMIZATIONS
-                            if (b.getBlock() !=
-                                level::block::BlockRegistry::s_defaultBlock) {
-#                           endif
+#ifdef USE_RISKY_OPTIMIZATIONS
+                            if (b.getBlock() != level::block::BlockRegistry::s_defaultBlock) {
+#endif
                                 uint8_t id = 0;
                                 uint16_t dat = 0;
 
@@ -169,16 +135,11 @@ namespace lodestone::minecraft::java::anvil::jungle::chunk {
 
                                 SET_NIBBLE(data, idx, dat);
 #ifdef USE_RISKY_OPTIMIZATIONS
-                                }
+                            }
 #endif
 
-                            SET_NIBBLE(skyLight, idx,
-                                       s ? s->getSkyLightStorage()->getNibble(cx, cy, cz)
-                                         : 15);
-                            SET_NIBBLE(
-                                blockLight, idx,
-                                s ? s->getBlockLightStorage()->getNibble(cx, cy, cz)
-                                  : 15);
+                            SET_NIBBLE(skyLight, idx, s ? s->getSkyLightStorage()->getNibble(cx, cy, cz) : 15);
+                            SET_NIBBLE(blockLight, idx, s ? s->getBlockLightStorage()->getNibble(cx, cy, cz) : 15);
                         }
                     }
                 }
@@ -214,35 +175,24 @@ namespace lodestone::minecraft::java::anvil::jungle::chunk {
         return {};
     }
 
-    lodestone::common::safety::Result<std::unique_ptr<level::chunk::Chunk>>
-    JungleAnvilChunkIO::read(const ReadOptions &options) const {
+    lodestone::common::safety::Result<std::unique_ptr<level::chunk::Chunk>> JungleAnvilChunkIO::read(const ReadOptions &options) const {
         auto streamReader = nbt::io::stream_reader(options.input, endian::big);
 
         auto [name, root] = streamReader.read_compound();
-        nbt::tag_compound &level =
-            root.get()->at("Level").as<nbt::tag_compound>();
+        nbt::tag_compound &level = root.get()->at("Level").as<nbt::tag_compound>();
 
         const JungleAnvilNbtChunkIO *io = this->getByRelation<&identifiers::NBT_CHUNK_IO>();
-        return io->read(CommonNbtReadOptions {common::conversion::io::options::NbtReaderOptions {
-                level,
-            },
-            conversion::io::options::versioned::VersionedOptions {
-                options.version
-            }
-        });
+        return io->read(CommonNbtReadOptions{common::conversion::io::options::NbtReaderOptions{
+                                                 level,
+                                             },
+                                             conversion::io::options::versioned::VersionedOptions{options.version}});
     }
 
     lodestone::common::safety::Status<> JungleAnvilChunkIO::write(level::chunk::Chunk *chunk, const WriteOptions &options) const {
         nbt::io::stream_writer w = nbt::io::stream_writer(options.output, endian::big);
 
         const JungleAnvilNbtChunkIO *io = this->getByRelation<&identifiers::NBT_CHUNK_IO>();
-        return io->writeToNbtStreamWriter(chunk, "", w, CommonChunkOptions {
-            common::conversion::io::options::ChunkOptions {
-                options.coords
-            },
-            conversion::io::options::versioned::VersionedOptions {
-                options.version
-            }
-        });
+        return io->writeToNbtStreamWriter(
+            chunk, "", w, CommonChunkOptions{common::conversion::io::options::ChunkOptions{options.coords}, conversion::io::options::versioned::VersionedOptions{options.version}});
     }
-} // namespace lodestone::minecraft::java::anvil::jungle::chunk
+} // namespace lodestone::minecraft::java::support::anvil::jungle::io

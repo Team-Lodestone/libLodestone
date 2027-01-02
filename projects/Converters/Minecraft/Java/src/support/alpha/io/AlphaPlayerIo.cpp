@@ -10,21 +10,17 @@
 #include "Lodestone.Minecraft.Java/support/alpha/AlphaPlayer.h"
 #include <libnbt++/nbt_tags.h>
 
-#include <Lodestone.Conversion/registry/Registries.h>
 #include "Lodestone.Minecraft.Java/support/mcregion/McRegionPlayer.h"
+#include <Lodestone.Conversion/registry/Registries.h>
 
-namespace lodestone::minecraft::java::alpha::player {
-    lodestone::common::safety::Result<std::unique_ptr<level::entity::Player>>
-    AlphaNbtPlayerIO::read(const ReadOptions &options) const {
-        std::unique_ptr<AlphaPlayer> p =
-            std::make_unique<AlphaPlayer>(options.path.stem().string());
+namespace lodestone::minecraft::java::support::alpha::io {
+    lodestone::common::safety::Result<std::unique_ptr<level::entity::Player>> AlphaNbtPlayerIO::read(const ReadOptions &options) const {
+        std::unique_ptr<AlphaPlayer> p = std::make_unique<AlphaPlayer>(options.path.stem().string());
 
         nbt::tag_compound &player = options.input;
 
         const nbt::tag_list pos = player["Pos"].as<nbt::tag_list>();
-        p->position = level::types::Vec3d{static_cast<double>(pos[0]),
-                                           static_cast<double>(pos[1]),
-                                           static_cast<double>(pos[2])};
+        p->position = level::types::Vec3d{static_cast<double>(pos[0]), static_cast<double>(pos[1]), static_cast<double>(pos[2])};
 
         const nbt::tag_list rot = player["Rotation"].as<nbt::tag_list>();
         p->rotation = level::types::Vec2f{
@@ -33,9 +29,7 @@ namespace lodestone::minecraft::java::alpha::player {
         };
 
         const nbt::tag_list motion = player["Motion"].as<nbt::tag_list>();
-        p->setMotion(level::types::Vec3d{static_cast<double>(motion[0]),
-                                         static_cast<double>(motion[1]),
-                                         static_cast<double>(motion[2])});
+        p->setMotion(level::types::Vec3d{static_cast<double>(motion[0]), static_cast<double>(motion[1]), static_cast<double>(motion[2])});
 
         p->setHealth(player["Health"].as<nbt::tag_short>());
         p->setBreathingTime(player["Air"].as<nbt::tag_short>());
@@ -43,9 +37,7 @@ namespace lodestone::minecraft::java::alpha::player {
         p->setFireTime(player["Fire"].as<nbt::tag_short>());
         p->setHurtTime(player["HurtTime"].as<nbt::tag_short>());
         p->setAttackTime(player["AttackTime"].as<nbt::tag_short>());
-        p->setDimension(
-            mcregion::player::McRegionPlayer::dimensionIdToIdentifier(
-                player["Dimension"].as<nbt::tag_int>()));
+        p->setDimension(mcregion::McRegionPlayer::dimensionIdToIdentifier(player["Dimension"].as<nbt::tag_int>()));
         p->setFallDistance(player["FallDistance"].as<nbt::tag_int>());
 
         // TODO inventory
@@ -53,9 +45,8 @@ namespace lodestone::minecraft::java::alpha::player {
         return std::move(p);
     }
 
-    lodestone::common::safety::Status<> AlphaNbtPlayerIO::write(level::entity::Player *plr,const WriteOptions &options) const {
-        const level::types::Vec3d &pos =
-            plr->position;
+    lodestone::common::safety::Status<> AlphaNbtPlayerIO::write(level::entity::Player *plr, const WriteOptions &options) const {
+        const level::types::Vec3d &pos = plr->position;
         options.output["Pos"] = nbt::tag_list({pos.x, pos.y, pos.z});
 
         const level::types::Vec2f &rot = plr->rotation;
@@ -67,89 +58,50 @@ namespace lodestone::minecraft::java::alpha::player {
         options.output["Health"] = plr->getHealth();
 
         auto air = plr->getProperty("breathingTime");
-        options.output["Air"] =
-            air ? air->as<level::properties::TemplatedProperty<short>>()
-                      ->getValue()
-                : static_cast<short>(300);
+        options.output["Air"] = air ? air->as<level::properties::TemplatedProperty<short>>()->getValue() : static_cast<short>(300);
 
         auto deathTime = plr->getProperty("deathTime");
-        options.output["DeathTime"] =
-            deathTime
-                ? deathTime->as<level::properties::TemplatedProperty<short>>()
-                      ->getValue()
-                : static_cast<short>(0);
+        options.output["DeathTime"] = deathTime ? deathTime->as<level::properties::TemplatedProperty<short>>()->getValue() : static_cast<short>(0);
 
         auto fire = plr->getProperty("fireTime");
-        options.output["Fire"] =
-            fire ? fire->as<level::properties::TemplatedProperty<short>>()
-                       ->getValue()
-                 : static_cast<short>(-20);
+        options.output["Fire"] = fire ? fire->as<level::properties::TemplatedProperty<short>>()->getValue() : static_cast<short>(-20);
 
         auto hurtTime = plr->getProperty("hurtTime");
-        options.output["HurtTime"] =
-            hurtTime
-                ? hurtTime->as<level::properties::TemplatedProperty<short>>()
-                      ->getValue()
-                : static_cast<short>(0);
+        options.output["HurtTime"] = hurtTime ? hurtTime->as<level::properties::TemplatedProperty<short>>()->getValue() : static_cast<short>(0);
 
         auto attackTime = plr->getProperty("attackTime");
-        options.output["AttackTime"] =
-            attackTime
-                ? attackTime
-                      ->as<level::properties::TemplatedProperty<short>>()
-                      ->getValue()
-                : static_cast<short>(0);
+        options.output["AttackTime"] = attackTime ? attackTime->as<level::properties::TemplatedProperty<short>>()->getValue() : static_cast<short>(0);
 
         auto dimension = plr->getProperty("dimension");
         options.output["Dimension"] =
-            mcregion::player::McRegionPlayer::identifierToDimensionId(
-                dimension
-                    ? dimension
-                          ->as<level::properties::TemplatedProperty<
-                              lodestone::common::registry::Identifier>>()
-                          ->getValue()
-                    : level::world::World::LevelIdentifiers::PRIMARY);
+            mcregion::McRegionPlayer::identifierToDimensionId(dimension ? dimension->as<level::properties::TemplatedProperty<lodestone::common::registry::Identifier>>()->getValue()
+                                                                        : level::world::World::LevelIdentifiers::PRIMARY);
 
         const auto fallDistance = plr->getProperty("fallDistance");
-        options.output["FallDistance"] =
-            fallDistance
-                ? fallDistance
-                      ->as<level::properties::TemplatedProperty<short>>()
-                      ->getValue()
-                : static_cast<short>(0);
+        options.output["FallDistance"] = fallDistance ? fallDistance->as<level::properties::TemplatedProperty<short>>()->getValue() : static_cast<short>(0);
 
         options.output["OnGround"] = plr->isOnGround();
 
         return {};
     }
 
-    lodestone::common::safety::Result<std::unique_ptr<level::entity::Player>>
-    AlphaPlayerIO::read(const CommonPlayerReadOptions<Version> &options) const {
+    lodestone::common::safety::Result<std::unique_ptr<level::entity::Player>> AlphaPlayerIO::read(const CommonPlayerReadOptions<Version> &options) const {
         auto streamReader = nbt::io::stream_reader(options.input, endian::big);
 
         auto [key, value] = streamReader.read_compound();
 
         const AlphaNbtPlayerIO *io = this->getByRelation<&identifiers::NBT_PLAYER_IO>();
-        return io->read(CommonNbtFilesystemReadOptions<Version> {
-            CommonNbtReadOptions {common::conversion::io::options::NbtReaderOptions {
-                    *value
-                },
-                conversion::io::options::versioned::VersionedOptions {
-                    options.version,
-                }
-            },
-            conversion::io::options::fs::FilesystemPathOptions {
-                options.path
-            }
-        });
+        return io->read(CommonNbtFilesystemReadOptions<Version>{CommonNbtReadOptions{common::conversion::io::options::NbtReaderOptions{*value},
+                                                                                     conversion::io::options::versioned::VersionedOptions{
+                                                                                         options.version,
+                                                                                     }},
+                                                                conversion::io::options::fs::FilesystemPathOptions{options.path}});
     }
 
     lodestone::common::safety::Status<> AlphaPlayerIO::write(level::entity::Player *p, const WriteOptions &options) const {
         nbt::io::stream_writer w = nbt::io::stream_writer(options.output, endian::big);
 
         const AlphaNbtPlayerIO *io = this->getByRelation<&identifiers::NBT_PLAYER_IO>();
-        return io->writeToNbtStreamWriter(p, "", w, conversion::io::options::versioned::VersionedOptions {
-            options.version
-        });
+        return io->writeToNbtStreamWriter(p, "", w, conversion::io::options::versioned::VersionedOptions{options.version});
     }
-} // namespace lodestone::minecraft::java::alpha::player
+} // namespace lodestone::minecraft::java::support::alpha::io

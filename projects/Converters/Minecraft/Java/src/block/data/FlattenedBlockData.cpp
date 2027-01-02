@@ -10,4 +10,4 @@ namespace lodestone::minecraft::java::block::data {
 
         return false;
     }
-} // namespace lodestone::minecraft::common::block::data
+} // namespace lodestone::minecraft::java::block::data

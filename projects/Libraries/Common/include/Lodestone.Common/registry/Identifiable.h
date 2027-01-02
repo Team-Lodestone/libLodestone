@@ -8,13 +8,10 @@
 namespace lodestone::common::registry {
     struct IIdentifiable {};
 
-    template <const Identifier *I>
-    class Identifiable : public IIdentifiable {
-    public:
-        static constexpr const Identifier *getIdentifier() {
-            return I;
-        }
+    template <const Identifier *I> class Identifiable : public IIdentifiable {
+      public:
+        static constexpr const Identifier *getIdentifier() { return I; }
     };
-}
+} // namespace lodestone::common::registry
 
 #endif // LODESTONE_IDENTIFIABLE_H

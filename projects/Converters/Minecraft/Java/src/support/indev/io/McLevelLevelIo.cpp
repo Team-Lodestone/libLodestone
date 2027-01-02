@@ -6,18 +6,14 @@
 
 #include "Lodestone.Minecraft.Java/block/data/NumericBlockData.h"
 
-
 #include "Lodestone.Level/world/World.h"
 #include "Lodestone.Minecraft.Java/LodestoneJava.h"
 #include <libnbt++/io/stream_reader.h>
 #include <libnbt++/nbt_tags.h>
 
-namespace lodestone::minecraft::java::indev {
+namespace lodestone::minecraft::java::support::indev::io {
 
-    lodestone::common::safety::Result<std::unique_ptr<level::Level>>
-    McLevelLevelIo::read(
-        const CommonReadOptions<Version>
-        &options) const {
+    lodestone::common::safety::Result<std::unique_ptr<level::Level>> McLevelLevelIo::read(const CommonReadOptions<Version> &options) const {
         auto streamReader = nbt::io::stream_reader(options.input, endian::big);
 
         auto [name, root] = streamReader.read_compound();
@@ -25,56 +21,33 @@ namespace lodestone::minecraft::java::indev {
         const McLevelNbtLevelIO *io = this->getByRelation<&identifiers::NBT_LEVEL_IO>();
 
         return io->read(
-            CommonNbtReadOptions
-            {common::conversion::io::options::NbtReaderOptions{
-                    *root.get()
-                },
-                conversion::io::options::versioned::VersionedOptions{
-                    options.version
-                }
-            });
+            CommonNbtReadOptions{common::conversion::io::options::NbtReaderOptions{*root.get()}, conversion::io::options::versioned::VersionedOptions{options.version}});
     }
 
-    lodestone::common::safety::Status<> McLevelLevelIo::write(level::Level *l,
-                               const
-                               CommonWriteOptions<Version>
-                               &options) const {
+    lodestone::common::safety::Status<> McLevelLevelIo::write(level::Level *l, const CommonWriteOptions<Version> &options) const {
         nbt::io::stream_writer w = nbt::io::stream_writer(options.output, endian::big);
 
-        const auto* io = this->getByRelation<&identifiers::NBT_LEVEL_IO>();
-        return io->writeToNbtStreamWriter(l, "MinecraftLevel", w, conversion::io::options::versioned::VersionedOptions {
-            options.version
-        });
+        const auto *io = this->getByRelation<&identifiers::NBT_LEVEL_IO>();
+        return io->writeToNbtStreamWriter(l, "MinecraftLevel", w, conversion::io::options::versioned::VersionedOptions{options.version});
     }
 
-    lodestone::common::safety::Result<std::unique_ptr<level::Level>> McLevelNbtLevelIO::read(
-        const ReadOptions &options) const {
+    lodestone::common::safety::Result<std::unique_ptr<level::Level>> McLevelNbtLevelIO::read(const ReadOptions &options) const {
 
         auto lvl = std::make_unique<level::Level>();
         auto root = options.input;
 
         // Environment tag
         auto environment = root["Environment"].get_as<nbt::tag_compound>();
-        const int16_t surroundingGroundHeight = environment[
-            "SurroundingGroundHeight"].get_as<nbt::tag_short>().get();
-        const int16_t timeOfDay = environment["TimeOfDay"].get_as<
-            nbt::tag_short>().get();
-        const int16_t cloudHeight = environment["CloudHeight"].get_as<
-            nbt::tag_short>().get();
-        const int32_t cloudColor = environment["CloudColor"].get_as<
-            nbt::tag_int>().get();
-        const int8_t skyBrightness = environment["SkyBrightness"].get_as<
-            nbt::tag_byte>().get();
-        const int32_t skyColor = environment["SkyColor"].get_as<nbt::tag_int>().
-            get();
-        const int32_t fogColor = environment["FogColor"].get_as<nbt::tag_int>().
-            get();
-        const int16_t surroundingWaterHeight = environment[
-            "SurroundingWaterHeight"].get_as<nbt::tag_short>().get();
-        const int8_t surroundingGroundType = environment["SurroundingGroundType"].
-            get_as<nbt::tag_byte>().get();
-        const int8_t surroundingWaterType = environment["SurroundingWaterType"].
-            get_as<nbt::tag_byte>().get();
+        const int16_t surroundingGroundHeight = environment["SurroundingGroundHeight"].get_as<nbt::tag_short>().get();
+        const int16_t timeOfDay = environment["TimeOfDay"].get_as<nbt::tag_short>().get();
+        const int16_t cloudHeight = environment["CloudHeight"].get_as<nbt::tag_short>().get();
+        const int32_t cloudColor = environment["CloudColor"].get_as<nbt::tag_int>().get();
+        const int8_t skyBrightness = environment["SkyBrightness"].get_as<nbt::tag_byte>().get();
+        const int32_t skyColor = environment["SkyColor"].get_as<nbt::tag_int>().get();
+        const int32_t fogColor = environment["FogColor"].get_as<nbt::tag_int>().get();
+        const int16_t surroundingWaterHeight = environment["SurroundingWaterHeight"].get_as<nbt::tag_short>().get();
+        const int8_t surroundingGroundType = environment["SurroundingGroundType"].get_as<nbt::tag_byte>().get();
+        const int8_t surroundingWaterType = environment["SurroundingWaterType"].get_as<nbt::tag_byte>().get();
 
         // Map tag
         auto map = root["Map"].get_as<nbt::tag_compound>();
@@ -82,13 +55,10 @@ namespace lodestone::minecraft::java::indev {
         const int16_t width = map["Width"].get_as<nbt::tag_short>().get();
         const int16_t height = map["Height"].get_as<nbt::tag_short>().get();
 
-        const std::vector<int8_t> blocks = map["Blocks"].get_as<
-            nbt::tag_byte_array>().get();
-        const std::vector<int8_t> data = map["Data"].get_as<
-            nbt::tag_byte_array>().get();
+        const std::vector<int8_t> blocks = map["Blocks"].get_as<nbt::tag_byte_array>().get();
+        const std::vector<int8_t> data = map["Data"].get_as<nbt::tag_byte_array>().get();
 
-        const auto io =
-            LodestoneJava::getInstance()->getBlockPipeline().createScoped(options.version);
+        const auto io = LodestoneJava::getInstance()->getBlockPipeline().createScoped(options.version);
 
         for (int y = 0; y < height; y++) {
             for (int z = 0; z < length; z++) {
@@ -98,19 +68,14 @@ namespace lodestone::minecraft::java::indev {
                     const uint8_t bb = blocks[idx];
 
 #ifdef USE_RISKY_OPTIMIZATIONS
-                    if (bb == 0) // since air is id 0
+                    if (bb == 0)  // since air is id 0
                         continue; // this skips us having to convert the block
 #endif
 
                     const int8_t metadata = data[idx] & 0x0F;
                     const int8_t lighting = data[idx] & 0xF0;
 
-                    level::block::instance::BlockInstance b =
-                        io->convertTo(
-                            lodestone::minecraft::java::block::data::
-                            NumericBlockData(
-                                bb,
-                                0));
+                    level::block::instance::BlockInstance b = io->convertTo(lodestone::minecraft::java::block::data::NumericBlockData(bb, 0));
                     // leave as zero until block states are implemented
 
                     if (b.getBlock() != level::block::BlockRegistry::s_defaultBlock) {
@@ -119,7 +84,8 @@ namespace lodestone::minecraft::java::indev {
 
                     if (level::chunk::Chunk *ch = lvl->getChunk(level::coords::ChunkCoordinates::fromBlockCoordinates(x, z))) {
                         if (level::chunk::section::Section *s = ch->getSectionFromBlockY(y)) {
-                            s->setBlockLight(level::coords::ChunkCoordinates::blockToLocalChunkX(x), level::coords::SectionCoordinates::blockToLocalSectionY(y), level::coords::ChunkCoordinates::blockToLocalChunkZ(z), lighting);
+                            s->setBlockLight(level::coords::ChunkCoordinates::blockToLocalChunkX(x), level::coords::SectionCoordinates::blockToLocalSectionY(y),
+                                             level::coords::ChunkCoordinates::blockToLocalChunkZ(z), lighting);
 
                             // TODO its late so don't want to bother with this yet
                             // uint8_t brightness = (skyBrightness * 15);
@@ -142,10 +108,8 @@ namespace lodestone::minecraft::java::indev {
 
         // About tag
         auto about = root["About"].get_as<nbt::tag_compound>();
-        const std::string author = about["Author"].get_as<nbt::tag_string>().
-            get();
-        const int64_t createdOn = about["CreatedOn"].get_as<nbt::tag_long>().
-            get();
+        const std::string author = about["Author"].get_as<nbt::tag_string>().get();
+        const int64_t createdOn = about["CreatedOn"].get_as<nbt::tag_long>().get();
         lvl->setCreationTime(createdOn);
         const std::string name = about["Name"].get_as<nbt::tag_string>().get();
 
@@ -155,11 +119,10 @@ namespace lodestone::minecraft::java::indev {
     }
 
     lodestone::common::safety::Status<> McLevelNbtLevelIO::write(level::Level *l,
-                                  const NbtOutputWriteOptions<const conversion::io::options::versioned::VersionedOptions<Version>>
-                                  &options) const {
+                                                                 const NbtOutputWriteOptions<const conversion::io::options::versioned::VersionedOptions<Version>> &options) const {
         auto &root = options.output;
 
-        //region Environment
+        // region Environment
         auto environment = nbt::tag_compound();
 
         const auto cloudColor = l->getPropertyOr("CloudColor", 0xFFFFFF);
@@ -183,15 +146,11 @@ namespace lodestone::minecraft::java::indev {
         environment["SurroundingWaterType"] = surroundingWaterType->getValue();
         environment["TimeOfDay"] = timeOfDay->getValue();
 
-        //region Map
+        // region Map
         auto map = nbt::tag_compound();
 
         const auto spawnPos = l->getSpawnPos();
-        const auto spawn = nbt::tag_list({
-            static_cast<int16_t>(spawnPos.x),
-            static_cast<int16_t>(spawnPos.y),
-            static_cast<int16_t>(spawnPos.z)
-        });
+        const auto spawn = nbt::tag_list({static_cast<int16_t>(spawnPos.x), static_cast<int16_t>(spawnPos.y), static_cast<int16_t>(spawnPos.z)});
         map.emplace<nbt::tag_list>("Spawn", spawn);
 
         const auto levelBounds = l->getBlockBounds();
@@ -205,8 +164,7 @@ namespace lodestone::minecraft::java::indev {
         auto blocks = std::vector<int8_t>(height * width * length);
         auto metadata = std::vector<int8_t>(height * width * length);
 
-        const auto bio =
-            LodestoneJava::getInstance()->getBlockPipeline().createScoped(options.version);
+        const auto bio = LodestoneJava::getInstance()->getBlockPipeline().createScoped(options.version);
 
         for (int y = 0; y < height; y++) {
             for (int z = 0; z < length; z++) {
@@ -236,7 +194,7 @@ namespace lodestone::minecraft::java::indev {
         map["Blocks"] = nbt::tag_byte_array(std::move(blocks));
         map["Data"] = nbt::tag_byte_array(std::move(metadata));
 
-        //region About
+        // region About
         auto about = nbt::tag_compound();
 
         const auto author = l->getPropertyOr("Author", "Player");
@@ -261,4 +219,4 @@ namespace lodestone::minecraft::java::indev {
         return {};
     }
 
-} // namespace lodestone::minecraft::java::indev
+} // namespace lodestone::minecraft::java::support::indev::io

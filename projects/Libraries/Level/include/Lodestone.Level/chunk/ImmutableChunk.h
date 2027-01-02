@@ -12,8 +12,7 @@ namespace lodestone::level::chunk {
 
         ImmutableChunk() = default;
 
-        explicit ImmutableChunk(const coords::ChunkCoordinates &coords, ChunkContainer *container = nullptr)
-            : Chunk(coords, container) {}
+        explicit ImmutableChunk(const coords::ChunkCoordinates &coords, ChunkContainer *container = nullptr) : Chunk(coords, container) {}
 
         ChunkType type() override;
 
@@ -21,16 +20,13 @@ namespace lodestone::level::chunk {
 
         section::Section *getSection(const coords::SectionCoordinates &sectionY) const override;
 
-        const block::instance::BlockInstance &getBlock(int localX, int sectionY,
-                                                     int localZ) const override;
+        const block::instance::BlockInstance &getBlock(int localX, int sectionY, int localZ) const override;
 
         section::Section *getSectionCreate(const coords::SectionCoordinates &sectionY) override;
 
-        void setBlock(block::instance::BlockInstance &&block, int localX, int y,
-                      int localZ) override;
+        void setBlock(block::instance::BlockInstance &&block, int localX, int y, int localZ) override;
 
-        void setBlockRaw(block::instance::BlockInstance &&block, int localX, int y,
-                         int localZ) override;
+        void setBlockRaw(block::instance::BlockInstance &&block, int localX, int y, int localZ) override;
 
         void setHeightAt(int16_t height, int localX, int localZ) override;
 
@@ -42,7 +38,7 @@ namespace lodestone::level::chunk {
 
         int16_t getHeightAt(int localX, int localZ) const override;
 
-        const block::instance::BlockInstance & getBlockAtHeight(int localX, int localZ) const override;
+        const block::instance::BlockInstance &getBlockAtHeight(int localX, int localZ) const override;
 
         void setBlockAtHeight(block::instance::BlockInstance &&block, int localX, int localZ) override;
     };

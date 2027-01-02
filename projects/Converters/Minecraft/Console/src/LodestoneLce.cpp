@@ -2,7 +2,7 @@
  *
  * @author DexrnZacAttack
  * @date 3/12/26
- * 
+ *
  * @device zPc-i2
  *
  * @copyright Copyright (c) 2026 Team Lodestone
@@ -11,28 +11,20 @@
 #include "Lodestone.Minecraft.Console/LodestoneLce.h"
 
 namespace lodestone::minecraft::console {
-    LodestoneLCE::LodestoneLCE() {
-    }
+    LodestoneLCE::LodestoneLCE() {}
 
-    LodestoneLCE * LodestoneLCE::getInstance() {
+    LodestoneLCE *LodestoneLCE::getInstance() {
         static LodestoneLCE s_instance;
         return &s_instance;
     }
 
     void LodestoneLCE::initialize() {}
 
-    lodestone::common::registry::Identifier LodestoneLCE::
-    getIdentifier() const {
-        return IDENTIFIER;
-    }
+    lodestone::common::registry::Identifier LodestoneLCE::getIdentifier() const { return IDENTIFIER; }
 
-    semver::version<> LodestoneLCE::getVersion() const {
-        return VERSION;
-    }
+    semver::version<> LodestoneLCE::getVersion() const { return VERSION; }
 
 #ifdef LODESTONE_BUILD_SHARED_LIBS
-    core::LodestoneExtension *lodestoneInit() {
-        return LodestoneLCE::getInstance();
-    }
+    core::LodestoneExtension *lodestoneInit() { return LodestoneLCE::getInstance(); }
 #endif
-}
+} // namespace lodestone::minecraft::console

@@ -36,7 +36,7 @@ namespace lodestone::tests::test {
         zlib::izlibstream zstrm(strm);
 
         const auto *inputIo =
-            conversion::registry::LevelIORegistry::getInstance().getAs<const minecraft::java::indev::McLevelLevelIo>(minecraft::java::identifiers::MCLEVEL_LEVEL_IO);
+            conversion::registry::LevelIORegistry::getInstance().getAs<const minecraft::java::support::indev::io::McLevelLevelIo>(minecraft::java::identifiers::MCLEVEL_LEVEL_IO);
 
         auto lvl = inputIo->read(minecraft::common::conversion::io::options::presets::CommonReadOptions{
             conversion::io::options::fs::file::FileReaderOptions{zstrm}, conversion::io::options::versioned::VersionedOptions{minecraft::java::versions::indev::in20100223}});
@@ -49,14 +49,14 @@ namespace lodestone::tests::test {
 
         const conversion::registry::WorldIORegistry &r = conversion::registry::WorldIORegistry::getInstance();
 
-        const auto io = r.getAs<const minecraft::java::mcregion::world::McRegionWorldIo>(minecraft::java::identifiers::MCREGION_WORLD_IO);
+        const auto io = r.getAs<const minecraft::java::support::mcregion::io::McRegionWorldIo>(minecraft::java::identifiers::MCREGION_WORLD_IO);
         const std::filesystem::path outputFolder = util::pathForVersion(OUTPUT_FOLDER, minecraft::java::versions::indev::in20100219, "worlds/" + name);
 
         std::filesystem::create_directories(outputFolder);
 
-        auto res = io->write(
-            wld, minecraft::java::mcregion::world::McRegionWorldIo::WriteOptions{conversion::io::options::fs::FilesystemPathOptions{outputFolder},
-                                                                                 conversion::io::options::versioned::VersionedOptions{minecraft::java::versions::beta::b1_3}});
+        auto res = io->write(wld, minecraft::java::support::mcregion::io::McRegionWorldIo::WriteOptions{
+                                      conversion::io::options::fs::FilesystemPathOptions{outputFolder},
+                                      conversion::io::options::versioned::VersionedOptions{minecraft::java::versions::beta::b1_3}});
         if (!res)
             return util::constructResult(res);
 
@@ -86,11 +86,11 @@ namespace lodestone::tests::test {
         logger << "Opening decompressor" << std::endl;
         zlib::izlibstream zstrm(strm);
 
-        const auto *inputIo =
-            conversion::registry::LevelIORegistry::getInstance().getAs<const minecraft::java::classic::minev1::MineV1LevelIo>(minecraft::java::identifiers::MINEV1_LEVEL_IO);
+        const auto *inputIo = conversion::registry::LevelIORegistry::getInstance().getAs<const minecraft::java::support::classic::minev1::io::MineV1LevelIo>(
+            minecraft::java::identifiers::MINEV1_LEVEL_IO);
 
         logger << "Reading..." << std::endl;
-        auto lvl = inputIo->read(minecraft::java::classic::minev1::MineV1LevelIo::ReadOptions{
+        auto lvl = inputIo->read(minecraft::java::support::classic::minev1::io::MineV1LevelIo::ReadOptions{
             conversion::io::options::fs::file::FileReaderOptions{zstrm}, conversion::io::options::versioned::VersionedOptions{minecraft::java::versions::classic::c0_0_11a}});
 
         if (!lvl)
@@ -98,7 +98,7 @@ namespace lodestone::tests::test {
 
         const conversion::registry::LevelIORegistry &r = conversion::registry::LevelIORegistry::getInstance();
 
-        const auto io = r.getAs<const minecraft::java::indev::McLevelLevelIo>(minecraft::java::identifiers::MCLEVEL_LEVEL_IO);
+        const auto io = r.getAs<const minecraft::java::support::indev::io::McLevelLevelIo>(minecraft::java::identifiers::MCLEVEL_LEVEL_IO);
         const std::filesystem::path outputFolder = util::pathForVersion(OUTPUT_FOLDER, minecraft::java::versions::indev::in20100223, "worlds");
 
         std::filesystem::create_directories(outputFolder);
@@ -107,9 +107,9 @@ namespace lodestone::tests::test {
         std::ofstream ofstrm(outputFolder / name, std::ios::binary);
 
         logger << "Writing..." << std::endl;
-        auto res = io->write(
-            lvl->get(), minecraft::java::indev::McLevelLevelIo::WriteOptions{conversion::io::options::fs::file::FileWriterOptions{ofstrm},
-                                                                             conversion::io::options::versioned::VersionedOptions{minecraft::java::versions::indev::in20100223}});
+        auto res = io->write(lvl->get(), minecraft::java::support::indev::io::McLevelLevelIo::WriteOptions{
+                                             conversion::io::options::fs::file::FileWriterOptions{ofstrm},
+                                             conversion::io::options::versioned::VersionedOptions{minecraft::java::versions::indev::in20100223}});
 
         logger << "Done!" << std::endl;
 

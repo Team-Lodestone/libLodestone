@@ -2,7 +2,7 @@
  *
  * @author DexrnZacAttack
  * @date 3/12/26
- * 
+ *
  * @device zPc-i2
  *
  * @copyright Copyright (c) 2026 Team Lodestone
@@ -11,7 +11,7 @@
 #include "Lodestone.Core/loader/ExtensionLoader.h"
 
 namespace lodestone::core::loader {
-    ExtensionLoader::ExtensionLoader(core::Lodestone* core) : m_core(core) {}
+    ExtensionLoader::ExtensionLoader(core::Lodestone *core) : m_core(core) {}
 
     void ExtensionLoader::loadExtension(const LodestoneInit entrypoint) {
         core::LodestoneExtension *ext = entrypoint();
@@ -19,4 +19,4 @@ namespace lodestone::core::loader {
         this->extensionLoadedEvent.notify(ext);
         this->m_core->registerExtension(ext);
     }
-}
+} // namespace lodestone::core::loader

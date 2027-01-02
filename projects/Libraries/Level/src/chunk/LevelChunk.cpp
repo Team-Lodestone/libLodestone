@@ -9,22 +9,14 @@
 
 namespace lodestone::level::chunk {
     LevelChunk::LevelChunk(const int height) {
-        this->m_sections = std::vector<std::unique_ptr<section::Section>>(
-            common::util::math::ceilDiv(height,
-                                        common::constants::SECTION_HEIGHT));
+        this->m_sections = std::vector<std::unique_ptr<section::Section>>(common::util::math::ceilDiv(height, common::constants::SECTION_HEIGHT));
     }
 
-    LevelChunk::LevelChunk(const int height,
-                           const coords::ChunkCoordinates &coords, ChunkContainer *container)
-        : Chunk(coords, container) {
-        this->m_sections = std::vector<std::unique_ptr<section::Section>>(
-            common::util::math::ceilDiv(height,
-                                        common::constants::SECTION_HEIGHT));
+    LevelChunk::LevelChunk(const int height, const coords::ChunkCoordinates &coords, ChunkContainer *container) : Chunk(coords, container) {
+        this->m_sections = std::vector<std::unique_ptr<section::Section>>(common::util::math::ceilDiv(height, common::constants::SECTION_HEIGHT));
     }
 
-    ChunkType LevelChunk::type() {
-        return ChunkType::LevelChunk;
-    }
+    ChunkType LevelChunk::type() { return ChunkType::LevelChunk; }
 
     int LevelChunk::getChunkHeight() const { return m_sections.size(); }
 
@@ -59,13 +51,12 @@ namespace lodestone::level::chunk {
 
         for (int z = 0; z < common::constants::CHUNK_DEPTH; z++) {
             for (int x = 0; x < common::constants::CHUNK_WIDTH; x++) {
-               this->calculateHeightmapAtColumn(x, z, height);
+                this->calculateHeightmapAtColumn(x, z, height);
             }
         }
     }
 
-    void LevelChunk::calculateHeightmapAtColumn(const int localX, const int localZ,
-                                               const int startHeight) {
+    void LevelChunk::calculateHeightmapAtColumn(const int localX, const int localZ, const int startHeight) {
         for (int y = startHeight - 1; y >= 0; y--) {
             const block::instance::BlockInstance &s = getBlock(localX, y, localZ);
             if (!s.getBlock()->heightmapShouldIgnore()) {
@@ -75,8 +66,7 @@ namespace lodestone::level::chunk {
         }
     }
 
-    void LevelChunk::setBlock(block::instance::BlockInstance &&block,
-                              const int localX, const int y, const int localZ) {
+    void LevelChunk::setBlock(block::instance::BlockInstance &&block, const int localX, const int y, const int localZ) {
         setBlockRaw(std::move(block), localX, y, localZ);
 
         const int height = getChunkBlockHeight();
@@ -106,12 +96,9 @@ namespace lodestone::level::chunk {
         }
     }
 
-    void LevelChunk::setBlockRaw(block::instance::BlockInstance &&block,
-                                 const int localX, const int y, const int localZ) {
+    void LevelChunk::setBlockRaw(block::instance::BlockInstance &&block, const int localX, const int y, const int localZ) {
         getSectionCreate(y >> 4)->setBlock(std::move(block), localX, y & 15, localZ);
     }
 
-    int LevelChunk::getSectionCount() const {
-        return this->m_sections.size();
-    }
+    int LevelChunk::getSectionCount() const { return this->m_sections.size(); }
 } // namespace lodestone::level::chunk

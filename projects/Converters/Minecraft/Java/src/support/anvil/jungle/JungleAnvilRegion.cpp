@@ -3,7 +3,6 @@
 //
 #include "Lodestone.Minecraft.Java/support/anvil/jungle/JungleAnvilRegion.h"
 
-namespace lodestone::minecraft::java::anvil::jungle::region {
-    JungleAnvilRegion::JungleAnvilRegion(const level::coords::ChunkCoordinates &coords)
-        : McRegionRegion(coords) {}
-} // namespace lodestone::minecraft::java::anvil::jungle::region
+namespace lodestone::minecraft::java::support::anvil::jungle {
+    JungleAnvilRegion::JungleAnvilRegion(const level::coords::ChunkCoordinates &coords) : McRegionRegion(coords) {}
+} // namespace lodestone::minecraft::java::support::anvil::jungle

@@ -2,7 +2,7 @@
  *
  * @author DexrnZacAttack
  * @date 3/12/26
- * 
+ *
  * @device zPc-i2
  *
  * @copyright Copyright (c) 2026 Team Lodestone
@@ -22,7 +22,7 @@ namespace lodestone::core::loader {
 
 #ifdef _WIN32
         return GetProcAddress(this->m_handle, name);
-#elif defined(__unix__) || defined (__APPLE__)
+#elif defined(__unix__) || defined(__APPLE__)
         return dlsym(this->m_handle, name);
 #endif
     }
@@ -43,7 +43,7 @@ namespace lodestone::core::loader {
 
             throw exception::LoadLibraryException(this->m_path, std::error_code(GetLastError(), std::system_category()));
         }
-#elif defined(__unix__) || defined (__APPLE__)
+#elif defined(__unix__) || defined(__APPLE__)
         this->m_handle = dlopen(this->m_path.c_str(), RTLD_NOW);
         if (!this->m_handle) {
             const char *err = dlerror();
@@ -51,15 +51,14 @@ namespace lodestone::core::loader {
                 err = "dlopen failed!";
             }
 
-            throw exception::LoadLibraryException(
-                this->m_path, std::make_error_code(std::errc::invalid_argument), err);
+            throw exception::LoadLibraryException(this->m_path, std::make_error_code(std::errc::invalid_argument), err);
         }
 #endif
     }
 
     void LibraryHandle::unload() {
         if (!this->valid())
-            return; //already assumed to be either not loaded or already unloaded
+            return; // already assumed to be either not loaded or already unloaded
 
 #ifdef _WIN32
         SetLastError(0);
@@ -71,7 +70,7 @@ namespace lodestone::core::loader {
                 throw exception::UnloadLibraryException(this->m_path, std::make_error_code(std::errc::invalid_argument), "FreeLibrary failed!");
             }
         }
-#elif defined(__unix__) || defined (__APPLE__)
+#elif defined(__unix__) || defined(__APPLE__)
         if (dlclose(this->m_handle)) {
             const char *err = dlerror();
             if (!err) {
@@ -86,7 +85,5 @@ namespace lodestone::core::loader {
         this->m_handle = NULL_HANDLE;
     }
 
-    bool LibraryHandle::valid() const noexcept {
-        return this->m_handle != NULL_HANDLE;
-    }
-}
+    bool LibraryHandle::valid() const noexcept { return this->m_handle != NULL_HANDLE; }
+} // namespace lodestone::core::loader

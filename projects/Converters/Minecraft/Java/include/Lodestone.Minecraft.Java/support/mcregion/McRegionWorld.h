@@ -9,16 +9,13 @@
 
 #include <Lodestone.Minecraft.Common/world/MinecraftWorld.h>
 
-namespace lodestone::minecraft::java::mcregion::world {
-    class McRegionWorld : public common::world::MinecraftWorld<data::McRegionLevelData> {
+namespace lodestone::minecraft::java::support::mcregion {
+    class McRegionWorld : public common::world::MinecraftWorld<McRegionLevelData> {
       public:
         explicit McRegionWorld(const std::string &name);
 
-        std::string toString() const override {
-            return std::format("McRegionWorld[name={}]",
-                               m_name);
-        }
+        std::string toString() const override { return std::format("McRegionWorld[name={}]", m_name); }
     };
-} // namespace lodestone::minecraft::java::mcregion::world
+} // namespace lodestone::minecraft::java::support::mcregion
 
 #endif // LODESTONE_MCREGIONWORLD_H

@@ -23,15 +23,13 @@
 #include "Lodestone.Minecraft.Java/support/mcregion/io/McRegionRegionIo.h"
 #include "Lodestone.Minecraft.Java/support/mcregion/io/McRegionWorldIo.h"
 
-
 #include <Lodestone.Conversion/registry/Registries.h>
 #include <Lodestone.Minecraft.Common/conversion/registry/Registries.h>
 
-#include "Lodestone.Minecraft.Java/support/infdev/io/InfdevWorldIo.h"
 #include "Lodestone.Minecraft.Java/io/JavaIODelegate.h"
+#include "Lodestone.Minecraft.Java/support/infdev/io/InfdevWorldIo.h"
 
 // ReSharper disable once CppUnusedIncludeDirective
-#include <Lodestone.Minecraft.Common/registrar/BlockRuleRegistrar.h>
 #include "Lodestone.Minecraft.Java/registrar/AlphaBlockRuleRegistrar.h"
 #include "Lodestone.Minecraft.Java/registrar/BetaBlockRuleRegistrar.h"
 #include "Lodestone.Minecraft.Java/registrar/ClassicBlockRuleRegistrar.h"
@@ -39,14 +37,15 @@
 #include "Lodestone.Minecraft.Java/registrar/InfdevBlockRuleRegistrar.h"
 #include "Lodestone.Minecraft.Java/registrar/PreClassicBlockRuleRegistrar.h"
 #include "Lodestone.Minecraft.Java/registrar/ReleaseBlockRuleRegistrar.h"
+#include <Lodestone.Minecraft.Common/registrar/BlockRuleRegistrar.h>
 
 namespace lodestone::minecraft::java {
 #define REG_PUT(r, n) lodestone::conversion::registry::r::getInstance().put(*n::getIdentifier(), std::make_unique<n>())
 
     LodestoneJava::LodestoneJava() {
         // Initialize supported versions
-        core::Lodestone* lodestone = core::Lodestone::getInstance();
-        core::version::VersionRegistry* versionRegistry = &lodestone->getVersionRegistry();
+        core::Lodestone *lodestone = core::Lodestone::getInstance();
+        core::version::VersionRegistry *versionRegistry = &lodestone->getVersionRegistry();
 
         std::vector<std::string> allVersions;
         for (const auto stage : stages::all) {
@@ -67,42 +66,50 @@ namespace lodestone::minecraft::java {
         initBlocks();
         initItems();
 
+        using namespace support::classic::minev1::io;
+        using namespace support::classic::minev2::io;
+        using namespace support::indev::io;
+        using namespace support::infdev::io;
+        using namespace support::alpha::io;
+        using namespace support::mcregion::io;
+        using namespace support::anvil::jungle::io;
+
         // classic
         // minev1
-        REG_PUT(LevelIORegistry, classic::minev1::MineV1LevelIo);
+        REG_PUT(LevelIORegistry, MineV1LevelIo);
 
         // minev2
-        REG_PUT(LevelIORegistry, classic::minev2::MineV2LevelIo);
-        REG_PUT(WorldIORegistry, classic::minev2::MineV2WorldIo);
+        REG_PUT(LevelIORegistry, MineV2LevelIo);
+        REG_PUT(WorldIORegistry, MineV2WorldIo);
 
         // indev
-        REG_PUT(LevelIORegistry, indev::McLevelLevelIo);
-        REG_PUT(LevelIORegistry, indev::McLevelNbtLevelIO);
+        REG_PUT(LevelIORegistry, McLevelLevelIo);
+        REG_PUT(LevelIORegistry, McLevelNbtLevelIO);
 
         // infdev 20100624
-        REG_PUT(ChunkIORegistry, infdev::chunk::InfdevChunkIO);
-        REG_PUT(LevelIORegistry, infdev::zone::InfdevZoneIo);
-        REG_PUT(WorldIORegistry, infdev::world::InfdevWorldIo);
+        REG_PUT(ChunkIORegistry, InfdevChunkIO);
+        REG_PUT(LevelIORegistry, InfdevZoneIo);
+        REG_PUT(WorldIORegistry, InfdevWorldIo);
 
         // alpha
-        REG_PUT(WorldIORegistry, alpha::world::AlphaWorldIo);
-        REG_PUT(PlayerIORegistry, alpha::player::AlphaPlayerIO);
-        REG_PUT(PlayerIORegistry, alpha::player::AlphaNbtPlayerIO);
+        REG_PUT(WorldIORegistry, AlphaWorldIo);
+        REG_PUT(PlayerIORegistry, AlphaPlayerIO);
+        REG_PUT(PlayerIORegistry, AlphaNbtPlayerIO);
 
         // mcr
-        REG_PUT(PlayerIORegistry, mcregion::player::McRegionNbtPlayerIO);
-        REG_PUT(PlayerIORegistry, mcregion::player::McRegionPlayerIO);
-        REG_PUT(ChunkIORegistry, mcregion::chunk::McRegionChunkIO);
-        REG_PUT(ChunkIORegistry, mcregion::chunk::McRegionNbtChunkIO);
-        REG_PUT(RegionIORegistry, mcregion::region::McRegionRegionIO);
-        REG_PUT(WorldIORegistry, mcregion::world::McRegionWorldIo);
+        REG_PUT(PlayerIORegistry, McRegionNbtPlayerIO);
+        REG_PUT(PlayerIORegistry, McRegionPlayerIO);
+        REG_PUT(ChunkIORegistry, McRegionChunkIO);
+        REG_PUT(ChunkIORegistry, McRegionNbtChunkIO);
+        REG_PUT(RegionIORegistry, McRegionRegionIO);
+        REG_PUT(WorldIORegistry, McRegionWorldIo);
 
         // anvil
         // jungle (1.2.1-1.12.2)
-        REG_PUT(ChunkIORegistry, anvil::jungle::chunk::JungleAnvilChunkIO);
-        REG_PUT(ChunkIORegistry, anvil::jungle::chunk::JungleAnvilNbtChunkIO);
-        REG_PUT(RegionIORegistry, anvil::jungle::region::JungleAnvilRegionIO);
-        REG_PUT(WorldIORegistry, anvil::jungle::world::JungleAnvilWorldIo);
+        REG_PUT(ChunkIORegistry, JungleAnvilChunkIO);
+        REG_PUT(ChunkIORegistry, JungleAnvilNbtChunkIO);
+        REG_PUT(RegionIORegistry, JungleAnvilRegionIO);
+        REG_PUT(WorldIORegistry, JungleAnvilWorldIo);
         REG_PUT(IODelegateRegistry, io::JavaIODelegate);
     }
 

@@ -11,94 +11,66 @@
 #include "Lodestone.Level/chunk/ImmutableChunk.h"
 #include "Lodestone.Level/chunk/LevelChunk.h"
 
-
 namespace lodestone::level {
 #pragma region Blocks
     bool Level::isChunkInBounds(const coords::ChunkCoordinates &chunkCoordinates) { return true; }
 
-    const block::instance::BlockInstance &Level::getBlock(const signed_size_t blockX,
-                                                          const signed_size_t blockY,
-                                                          const signed_size_t blockZ) const {
+    const block::instance::BlockInstance &Level::getBlock(const signed_size_t blockX, const signed_size_t blockY, const signed_size_t blockZ) const {
         if (const chunk::Chunk *c = getChunkFromBlockCoords(blockX, blockZ))
             return c->getBlock(coords::ChunkCoordinates::blockToLocalChunkX(blockX), blockY, coords::ChunkCoordinates::blockToLocalChunkZ(blockZ));
 
         return *block::instance::ImmutableBlockInstance::getInstance();
     }
 
-    void Level::setBlock(block::instance::BlockInstance &&block,
-                         const signed_size_t blockX, const signed_size_t blockY,
-                         const signed_size_t blockZ) {
+    void Level::setBlock(block::instance::BlockInstance &&block, const signed_size_t blockX, const signed_size_t blockY, const signed_size_t blockZ) {
         if (chunk::Chunk *c = getChunkFromBlockCoords(blockX, blockZ))
-            c->setBlock(std::move(block),
-                        coords::ChunkCoordinates::blockToLocalChunkX(blockX), blockY,
-                        coords::ChunkCoordinates::blockToLocalChunkZ(blockZ));
+            c->setBlock(std::move(block), coords::ChunkCoordinates::blockToLocalChunkX(blockX), blockY, coords::ChunkCoordinates::blockToLocalChunkZ(blockZ));
     }
 
-    void Level::setBlockCreate(block::instance::BlockInstance &&block,
-                               const signed_size_t blockX, const signed_size_t blockY,
-                               const signed_size_t blockZ, const int height) {
+    void Level::setBlockCreate(block::instance::BlockInstance &&block, const signed_size_t blockX, const signed_size_t blockY, const signed_size_t blockZ, const int height) {
         chunk::Chunk *c = getChunkFromBlockCoords(blockX, blockZ);
 
         if (!c)
             c = createChunk(coords::ChunkCoordinates::fromBlockCoordinates(blockX, blockZ), height);
 
-        c->setBlock(std::move(block),
-                    coords::ChunkCoordinates::blockToLocalChunkX(blockX), blockY,
-                    coords::ChunkCoordinates::blockToLocalChunkZ(blockZ));
+        c->setBlock(std::move(block), coords::ChunkCoordinates::blockToLocalChunkX(blockX), blockY, coords::ChunkCoordinates::blockToLocalChunkZ(blockZ));
     }
 
-    void Level::setBlockRaw(block::instance::BlockInstance &&block,
-                            const signed_size_t blockX, const signed_size_t blockY,
-                            const signed_size_t blockZ) {
+    void Level::setBlockRaw(block::instance::BlockInstance &&block, const signed_size_t blockX, const signed_size_t blockY, const signed_size_t blockZ) {
         if (chunk::Chunk *c = getChunkFromBlockCoords(blockX, blockZ))
-            c->setBlockRaw(std::move(block),
-                           coords::ChunkCoordinates::blockToLocalChunkX(blockX),
-                           blockY,
-                           coords::ChunkCoordinates::blockToLocalChunkZ(blockZ));
+            c->setBlockRaw(std::move(block), coords::ChunkCoordinates::blockToLocalChunkX(blockX), blockY, coords::ChunkCoordinates::blockToLocalChunkZ(blockZ));
     }
 
-    void Level::setBlockCreateRaw(block::instance::BlockInstance &&block,
-                                  const signed_size_t blockX, const signed_size_t blockY,
-                                  const signed_size_t blockZ, const int height) {
+    void Level::setBlockCreateRaw(block::instance::BlockInstance &&block, const signed_size_t blockX, const signed_size_t blockY, const signed_size_t blockZ, const int height) {
         chunk::Chunk *c = getChunkFromBlockCoords(blockX, blockZ);
 
         if (!c)
             c = createChunk(coords::ChunkCoordinates::fromBlockCoordinates(blockX, blockZ), height);
 
-        c->setBlockRaw(std::move(block),
-                       coords::ChunkCoordinates::blockToLocalChunkX(blockX), blockY,
-                       coords::ChunkCoordinates::blockToLocalChunkZ(blockZ));
+        c->setBlockRaw(std::move(block), coords::ChunkCoordinates::blockToLocalChunkX(blockX), blockY, coords::ChunkCoordinates::blockToLocalChunkZ(blockZ));
     }
 #pragma endregion
 
 #pragma region Heightmap
-    int16_t Level::getHeightAt(const signed_size_t blockX,
-                               const signed_size_t blockZ) const {
+    int16_t Level::getHeightAt(const signed_size_t blockX, const signed_size_t blockZ) const {
         if (const chunk::Chunk *c = getChunkFromBlockCoords(blockX, blockZ))
-            return c->getHeightAt(
-                coords::ChunkCoordinates::blockToLocalChunkX(blockX),
-                coords::ChunkCoordinates::blockToLocalChunkZ(blockZ));
+            return c->getHeightAt(coords::ChunkCoordinates::blockToLocalChunkX(blockX), coords::ChunkCoordinates::blockToLocalChunkZ(blockZ));
 
         return 0;
     }
 
-    void Level::setHeightAt(const int16_t height, const signed_size_t blockX,
-                            const signed_size_t blockZ) {
+    void Level::setHeightAt(const int16_t height, const signed_size_t blockX, const signed_size_t blockZ) {
         if (chunk::Chunk *c = getChunkFromBlockCoords(blockX, blockZ))
-            c->setHeightAt(height,
-                           coords::ChunkCoordinates::blockToLocalChunkX(blockX),
-                           coords::ChunkCoordinates::blockToLocalChunkZ(blockZ));
+            c->setHeightAt(height, coords::ChunkCoordinates::blockToLocalChunkX(blockX), coords::ChunkCoordinates::blockToLocalChunkZ(blockZ));
     }
 
-    void Level::setHeightAtCreate(const int16_t height, const signed_size_t blockX,
-                                  const signed_size_t blockZ, const int newChunkHeight) {
+    void Level::setHeightAtCreate(const int16_t height, const signed_size_t blockX, const signed_size_t blockZ, const int newChunkHeight) {
         chunk::Chunk *c = getChunkFromBlockCoords(blockX, blockZ);
 
         if (!c)
             c = createChunk(coords::ChunkCoordinates::fromBlockCoordinates(blockX, blockZ), newChunkHeight);
 
-        c->setHeightAt(height, coords::ChunkCoordinates::blockToLocalChunkX(blockX),
-                       coords::ChunkCoordinates::blockToLocalChunkZ(blockZ));
+        c->setHeightAt(height, coords::ChunkCoordinates::blockToLocalChunkX(blockX), coords::ChunkCoordinates::blockToLocalChunkZ(blockZ));
     }
 #pragma endregion
 
@@ -109,8 +81,7 @@ namespace lodestone::level {
             c = chunk::ImmutableChunk::getInstance();
         }
 
-        return c->getBlockAtHeight(coords::ChunkCoordinates::blockToLocalChunkX(blockX),
-                                   coords::ChunkCoordinates::blockToLocalChunkZ(blockZ));
+        return c->getBlockAtHeight(coords::ChunkCoordinates::blockToLocalChunkX(blockX), coords::ChunkCoordinates::blockToLocalChunkZ(blockZ));
     }
 
     void Level::setBlockAtHeight(block::instance::BlockInstance &&block, const signed_size_t blockX, const signed_size_t blockZ) {
@@ -119,8 +90,7 @@ namespace lodestone::level {
             c = chunk::ImmutableChunk::getInstance();
         }
 
-        c->setBlockAtHeight(std::move(block), coords::ChunkCoordinates::blockToLocalChunkX(blockX),
-                            coords::ChunkCoordinates::blockToLocalChunkZ(blockZ));
+        c->setBlockAtHeight(std::move(block), coords::ChunkCoordinates::blockToLocalChunkX(blockX), coords::ChunkCoordinates::blockToLocalChunkZ(blockZ));
     }
 #pragma endregion
 
@@ -188,23 +158,13 @@ namespace lodestone::level {
         return pos;
     }
 
-    const level::types::Vec3i &Level::getSpawnPos() const {
-        return this->m_spawnPos;
-    }
+    const level::types::Vec3i &Level::getSpawnPos() const { return this->m_spawnPos; }
 
-    void Level::setSpawnPos(const level::types::Vec3i &spawnPos) {
-        this->m_spawnPos = spawnPos;
-    }
+    void Level::setSpawnPos(const level::types::Vec3i &spawnPos) { this->m_spawnPos = spawnPos; }
 
-    std::uint64_t Level::getCreationTime() const {
-        return m_creationTime;
-    }
+    std::uint64_t Level::getCreationTime() const { return m_creationTime; }
 
-    void Level::setCreationTime(const std::uint64_t creationTime) {
-        m_creationTime = creationTime;
-    }
+    void Level::setCreationTime(const std::uint64_t creationTime) { m_creationTime = creationTime; }
 
-    std::unique_ptr<level::properties::AbstractProperty> Level::getProperty(const std::string &name) {
-        return nullptr;
-    }
+    std::unique_ptr<level::properties::AbstractProperty> Level::getProperty(const std::string &name) { return nullptr; }
 } // namespace lodestone::level

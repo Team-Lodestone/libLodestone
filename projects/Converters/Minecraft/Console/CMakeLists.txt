@@ -16,9 +16,9 @@ set(FILES
 
 if (BUILD_SHARED_LIBS)
     add_library(Lodestone.Minecraft.Console SHARED ${FILES})
-else()
+else ()
     add_library(Lodestone.Minecraft.Console STATIC ${FILES})
-endif()
+endif ()
 target_include_directories(Lodestone.Minecraft.Console
         PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 )

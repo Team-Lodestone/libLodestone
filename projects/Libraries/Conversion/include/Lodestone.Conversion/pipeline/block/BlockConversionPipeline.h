@@ -12,8 +12,8 @@
 #include "Lodestone.Conversion/pipeline/ConversionPipeline.h"
 #include "Lodestone.Conversion/pipeline/ConversionRule.Rules.h"
 #include "Lodestone.Conversion/pipeline/ConversionRule.h"
-#include <Lodestone.Level/block/instance/BlockInstance.h>
 #include <Lodestone.Common/util/Logging.h>
+#include <Lodestone.Level/block/instance/BlockInstance.h>
 
 namespace lodestone::conversion::pipeline::block {
 
@@ -88,9 +88,7 @@ namespace lodestone::conversion::pipeline::block {
                 return;
 
             LODESTONE_TRACE("Registered block type rule with scope '{}'", rule.scope);
-            this->lockedInvoke([&] {
-                insertRuleSort(m_typeRules, std::move(rule));
-            });
+            this->lockedInvoke([&] { insertRuleSort(m_typeRules, std::move(rule)); });
         }
 
         /** Registers an instance rule */
@@ -99,9 +97,7 @@ namespace lodestone::conversion::pipeline::block {
                 return;
 
             LODESTONE_TRACE("Registered block instance rule with scope '{}'", rule.scope);
-            this->lockedInvoke([&] {
-                insertRuleSort(m_instanceRules, std::move(rule));
-            });
+            this->lockedInvoke([&] { insertRuleSort(m_instanceRules, std::move(rule)); });
         }
 
       protected:
@@ -111,11 +107,7 @@ namespace lodestone::conversion::pipeline::block {
             auto activeTypeRules = this->filterRules(m_typeRules, scope);
             auto activeInstanceRules = this->filterRules(m_instanceRules, scope);
 
-            return std::make_shared<ScopedBlockConversionPipeline<TScope>>(
-                std::move(scope),
-                std::move(activeTypeRules),
-                std::move(activeInstanceRules)
-            );
+            return std::make_shared<ScopedBlockConversionPipeline<TScope>>(std::move(scope), std::move(activeTypeRules), std::move(activeInstanceRules));
         }
 
       private:

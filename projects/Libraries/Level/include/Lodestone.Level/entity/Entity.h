@@ -43,11 +43,7 @@ namespace lodestone::level::entity {
 
         virtual const common::registry::Identifier *getType() const;
 
-        std::string toString() const override {
-            return std::format(
-                "Entity[type={}, health={}, pos={}]", getType()->getString(),
-                m_health, position.toString());
-        };
+        std::string toString() const override { return std::format("Entity[type={}, health={}, pos={}]", getType()->getString(), m_health, position.toString()); };
 
       protected:
         /** The motion that the entity has */

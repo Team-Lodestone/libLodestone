@@ -7,20 +7,14 @@
 
 namespace lodestone::level::block::blocks {
     class AirBlock : public TranslucentBlock {
-    public:
-        constexpr AirBlock(const common::registry::Identifier *id,
-            const material::Material &material, const properties::definition::ObjectDefinition *definition)
-: TranslucentBlock(id, material, definition) {
-        };
+      public:
+        constexpr AirBlock(const common::registry::Identifier *id, const material::Material &material, const properties::definition::ObjectDefinition *definition)
+            : TranslucentBlock(id, material, definition) {};
 
-        constexpr bool heightmapShouldIgnore() const override {
-            return true;
-        };
+        constexpr bool heightmapShouldIgnore() const override { return true; };
 
-        bool hasCollision() const override {
-            return false;
-        }
+        bool hasCollision() const override { return false; }
     };
-}
+} // namespace lodestone::level::block::blocks
 
 #endif // LODESTONE_AIRBLOCK_H

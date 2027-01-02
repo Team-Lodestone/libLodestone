@@ -17,17 +17,15 @@
 
 #include <iostream>
 
-namespace lodestone::minecraft::java::anvil::jungle::region {
+namespace lodestone::minecraft::java::support::anvil::jungle::io {
     // The format is the same as the McRegion one since they never actually
     // changed the container format
-    lodestone::common::safety::Result<std::unique_ptr<common::region::Region>>
-    JungleAnvilRegionIO::read(const ReadOptions &options) const {
+    lodestone::common::safety::Result<std::unique_ptr<common::region::Region>> JungleAnvilRegionIO::read(const ReadOptions &options) const {
         bio::stream::BinaryInputStream bis(options.input);
 
         auto chunkIo = this->getByRelation<&lodestone::conversion::identifiers::CHUNK_IO>();
 
-        std::unique_ptr<common::region::Region> region =
-            std::make_unique<JungleAnvilRegion>(options.coords);
+        std::unique_ptr<common::region::Region> region = std::make_unique<JungleAnvilRegion>(options.coords);
 
         std::vector<common::region::RegionChunkIndice> locations;
         locations.reserve(CHUNK_COUNT);
@@ -41,8 +39,7 @@ namespace lodestone::minecraft::java::anvil::jungle::region {
         bio::buffer::BinaryBuffer locBuf(locs);
         bio::buffer::BinaryBuffer timeBuf(timestamps);
         for (int i = 0; i < CHUNK_COUNT; i++) {
-            const uint32_t offset =
-                locBuf.readUint24(bio::util::ByteOrder::BIG);
+            const uint32_t offset = locBuf.readUint24(bio::util::ByteOrder::BIG);
             const uint8_t sz = locBuf.readByte();
 
             const int32_t timestamp = timeBuf.readBE<int32_t>();
@@ -55,8 +52,7 @@ namespace lodestone::minecraft::java::anvil::jungle::region {
             bis.seek(loc.offset * SECTOR_SIZE);
 
             uint32_t len = bis.readBE<uint32_t>();
-            auto compression =
-                static_cast<common::region::RegionCompression>(bis.readByte());
+            auto compression = static_cast<common::region::RegionCompression>(bis.readByte());
 
             if (compression == 0)
                 continue;
@@ -66,26 +62,20 @@ namespace lodestone::minecraft::java::anvil::jungle::region {
             case common::region::ZLIB: {
                 zlib::izlibstream strm(bis.getStream());
 
-                auto res = chunkIo->read(CommonReadOptions {
-                        lodestone::conversion::io::options::fs::file::FileReaderOptions {
-                            strm
-                        },
-                        conversion::io::options::versioned::VersionedOptions {
-                            options.version
-                        }
-                    });
+                auto res = chunkIo->read(CommonReadOptions{lodestone::conversion::io::options::fs::file::FileReaderOptions{strm},
+                                                           conversion::io::options::versioned::VersionedOptions{options.version}});
                 if (!res)
                     continue;
 
-                std::unique_ptr<chunk::JungleAnvilChunk> c = lodestone::common::util::casts::static_unique_pointer_cast<
-                    chunk::JungleAnvilChunk>(std::move(*res));
+                std::unique_ptr<JungleAnvilChunk> c = lodestone::common::util::casts::static_unique_pointer_cast<JungleAnvilChunk>(std::move(*res));
 
                 region->addChunk(std::move(c));
 
                 break;
             }
             case common::region::CUSTOM: {
-                std::string name = bis.readStringWithLength<char>(bio::util::ByteOrder::BIG, bio::util::string::StringLengthEncoding::LENGTH_PREFIX); // who cares about mutf8 :trolley:
+                std::string name =
+                    bis.readStringWithLength<char>(bio::util::ByteOrder::BIG, bio::util::string::StringLengthEncoding::LENGTH_PREFIX); // who cares about mutf8 :trolley:
                 // who cares about mutf8 :trolley:
 
                 LODESTONE_WARN("Unsupported compression type '{}'", name);
@@ -130,19 +120,10 @@ namespace lodestone::minecraft::java::anvil::jungle::region {
 
                 // create z stream
                 zlib::ozlibstream zs(bos.getStream());
-                chunkIo->write(ch, CommonChunkWriteOptions<Version> {
-                                   common::conversion::io::options::ChunkOptions {
-                                           {cx, cz}
-                                   },
-                                    CommonWriteOptions {
-                                        conversion::io::options::fs::file::FileWriterOptions {
-                                            zs
-                                        },
-                                        conversion::io::options::versioned::VersionedOptions<Version> {
-                                            options.version
-                                        }
-                                    }
-                }); // write w/ zlib
+                chunkIo->write(
+                    ch, CommonChunkWriteOptions<Version>{common::conversion::io::options::ChunkOptions{{cx, cz}},
+                                                         CommonWriteOptions{conversion::io::options::fs::file::FileWriterOptions{zs},
+                                                                            conversion::io::options::versioned::VersionedOptions<Version>{options.version}}}); // write w/ zlib
                 zs.close();
 
                 // get it after, and get total bytes written
@@ -180,4 +161,4 @@ namespace lodestone::minecraft::java::anvil::jungle::region {
 
         return {};
     }
-} // namespace lodestone::minecraft::java::anvil::jungle::region
+} // namespace lodestone::minecraft::java::support::anvil::jungle::io

@@ -167,8 +167,8 @@ namespace lodestone::tests::tests {
         static tfw::test::result::TestResult convertWorldFileTest(tfw::test::logging::loggers::ITestLogger &logger, const minecraft::java::Version &inputVersion,
                                                                   const minecraft::java::Version &outputVersion, const std::filesystem::path &inputPath,
                                                                   const std::filesystem::path &outputPath, const bool compressed = false) {
-            logger << "Input: " << util::pathForVersion(INPUT_FOLDER, inputVersion, inputPath)
-                   << " -> Output: " << util::pathForVersion(OUTPUT_FOLDER, outputVersion, outputPath) << std::endl;
+            logger << "Input: " << util::pathForVersion(INPUT_FOLDER, inputVersion, inputPath) << " -> Output: " << util::pathForVersion(OUTPUT_FOLDER, outputVersion, outputPath)
+                   << std::endl;
 
             const auto wld = readWorldFile<InputIdentifier, TInputIo>(inputVersion, inputPath, compressed);
             if (!wld)
@@ -201,8 +201,8 @@ namespace lodestone::tests::tests {
         static tfw::test::result::TestResult convertWorldTest(tfw::test::logging::loggers::ITestLogger &logger, const minecraft::java::Version &inputVersion,
                                                               const minecraft::java::Version &outputVersion, const std::filesystem::path &inputPath,
                                                               const std::filesystem::path &outputPath) {
-            logger << "Input: " << util::pathForVersion(INPUT_FOLDER, inputVersion, inputPath)
-                   << " -> Output: " << util::pathForVersion(OUTPUT_FOLDER, outputVersion, outputPath) << std::endl;
+            logger << "Input: " << util::pathForVersion(INPUT_FOLDER, inputVersion, inputPath) << " -> Output: " << util::pathForVersion(OUTPUT_FOLDER, outputVersion, outputPath)
+                   << std::endl;
 
             const auto wld = readWorld<InputIdentifier, TInputIo>(inputVersion, inputPath);
             if (!wld)
@@ -218,8 +218,8 @@ namespace lodestone::tests::tests {
         static tfw::test::result::TestResult convertLevelTest(tfw::test::logging::loggers::ITestLogger &logger, const minecraft::java::Version &inputVersion,
                                                               const minecraft::java::Version &outputVersion, const std::filesystem::path &inputPath,
                                                               const std::filesystem::path &outputPath, const bool compressed = true) {
-            logger << "Input: " << util::pathForVersion(INPUT_FOLDER, inputVersion, inputPath)
-                   << " -> Output: " << util::pathForVersion(OUTPUT_FOLDER, outputVersion, outputPath) << std::endl;
+            logger << "Input: " << util::pathForVersion(INPUT_FOLDER, inputVersion, inputPath) << " -> Output: " << util::pathForVersion(OUTPUT_FOLDER, outputVersion, outputPath)
+                   << std::endl;
 
             const auto lvl = readLevel<InputIdentifier, TInputIo>(inputVersion, inputPath, compressed);
             if (!lvl)
@@ -235,8 +235,8 @@ namespace lodestone::tests::tests {
         static tfw::test::result::TestResult convertLevelToWorldTest(tfw::test::logging::loggers::ITestLogger &logger, const minecraft::java::Version &inputVersion,
                                                                      const minecraft::java::Version &outputVersion, const std::filesystem::path &inputPath,
                                                                      const std::filesystem::path &outputPath, const bool compressed = true) {
-            logger << "Input: " << util::pathForVersion(INPUT_FOLDER, inputVersion, inputPath)
-                   << " -> Output: " << util::pathForVersion(OUTPUT_FOLDER, outputVersion, outputPath) << std::endl;
+            logger << "Input: " << util::pathForVersion(INPUT_FOLDER, inputVersion, inputPath) << " -> Output: " << util::pathForVersion(OUTPUT_FOLDER, outputVersion, outputPath)
+                   << std::endl;
 
             auto lvl = readLevel<InputIdentifier, TInputIo>(inputVersion, inputPath, compressed);
             if (!lvl)

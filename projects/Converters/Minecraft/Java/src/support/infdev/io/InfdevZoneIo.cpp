@@ -1,36 +1,34 @@
 /** @file InfdevZoneIo.cpp
-*
-* @author Zero_DSRS_VX
-* @date 3/29/26
-*
-* @device mac-8
-*
-* @copyright Copyright (c) 2026 Team Lodestone
-* @license This project is licensed under the LGPL 3.0 license, see the LICENSE file for details.
-*/
+ *
+ * @author Zero_DSRS_VX
+ * @date 3/29/26
+ *
+ * @device mac-8
+ *
+ * @copyright Copyright (c) 2026 Team Lodestone
+ * @license This project is licensed under the LGPL 3.0 license, see the LICENSE file for details.
+ */
 #include "Lodestone.Minecraft.Java/support/infdev/io/InfdevZoneIo.h"
 
 #include <Lodestone.Level/chunk/ImmutableChunk.h>
 
+#include "Lodestone.Minecraft.Java/support/infdev/InfdevZone.h"
+#include "Lodestone.Minecraft.Java/support/infdev/io/InfdevChunkIo.h"
 #include <BinaryIO/container/FixedArray.h>
 #include <BinaryIO/stream/BinaryInputStream.h>
 #include <Lodestone.Conversion/Identifiers.h>
-#include "Lodestone.Minecraft.Java/support/infdev/io/InfdevChunkIo.h"
-#include "Lodestone.Minecraft.Java/support/infdev/InfdevZone.h"
 
 #include <Lodestone.Conversion/registry/RegistryRelations.h>
 
-#include <BinaryIO/stream/BinaryOutputStream.h>
 #include "Lodestone.Minecraft.Java/support/infdev/InfdevChunk.h"
+#include <BinaryIO/stream/BinaryOutputStream.h>
 
-namespace lodestone::minecraft::java::infdev::zone {
-    lodestone::common::safety::Result<std::unique_ptr<level::Level>> InfdevZoneIo::read(
-        const ReadOptions &options) const {
+namespace lodestone::minecraft::java::support::infdev::io {
+    lodestone::common::safety::Result<std::unique_ptr<level::Level>> InfdevZoneIo::read(const ReadOptions &options) const {
         auto bis = bio::stream::BinaryInputStream(options.input);
 
         auto zone = std::make_unique<InfdevZone>(options.coords);
-        const InfdevChunkIO *chunkIo = this->getByRelation<&
-                                                                    conversion::identifiers::CHUNK_IO>();
+        const InfdevChunkIO *chunkIo = this->getByRelation<&conversion::identifiers::CHUNK_IO>();
 
         if (const uint32_t magic = bis.readBE<uint32_t>(); magic != EXPECTED_MAGIC) {
             throw std::runtime_error{std::format("Invalid magic value! Expected: {}, read: {}", EXPECTED_MAGIC, magic)};
@@ -55,19 +53,15 @@ namespace lodestone::minecraft::java::infdev::zone {
             const uint64_t readPos = InfdevZone::getSlotOffset(slot);
             bis.seek(readPos);
 
-            auto res = chunkIo->read(CommonReadOptions<Version> {
-                                                                                                        conversion::io::options::fs::file::FileReaderOptions {
-                                                                                                            options.input,
-                                                                                                        },
-                                                                                                        conversion::io::options::versioned::VersionedOptions {
-                                                                                                            options.version
-                                                                                                        }
-                                                                                                    });
+            auto res = chunkIo->read(CommonReadOptions<Version>{conversion::io::options::fs::file::FileReaderOptions{
+                                                                    options.input,
+                                                                },
+                                                                conversion::io::options::versioned::VersionedOptions{options.version}});
             if (!res) {
-                continue;//TODO we need to glob up errors
+                continue; // TODO we need to glob up errors
             }
 
-            auto c = lodestone::common::util::casts::static_unique_pointer_cast<chunk::InfdevChunk>(std::move(*res));
+            auto c = lodestone::common::util::casts::static_unique_pointer_cast<InfdevChunk>(std::move(*res));
             if (c != nullptr) {
                 zone->addChunk(std::move(c));
             } else {
@@ -78,9 +72,7 @@ namespace lodestone::minecraft::java::infdev::zone {
         return zone;
     }
 
-    lodestone::common::safety::Status<> InfdevZoneIo::write(level::Level *c,
-                             const WriteOptions &options)
-    const {
+    lodestone::common::safety::Status<> InfdevZoneIo::write(level::Level *c, const WriteOptions &options) const {
         bio::stream::BinaryOutputStream bos(options.output);
         const level::types::Vec2i zoneCoordinates = options.coords;
 
@@ -110,19 +102,11 @@ namespace lodestone::minecraft::java::infdev::zone {
 
                     const uint64_t writePos = InfdevZone::getSlotOffset(slots[slotIdx]);
                     bos.seek(writePos);
-                    chunkIo->write(ch, CommonChunkWriteOptions<Version>{
-                                       common::conversion::io::options::ChunkOptions{
-                                           {cx, cz}
-                                       },
-                                       CommonWriteOptions{
-                                           conversion::io::options::fs::file::FileWriterOptions{
-                                               bos.getStream(),
-                                           },
-                                           conversion::io::options::versioned::VersionedOptions{
-                                               options.version
-                                           }
-                                       }
-                                   });
+                    chunkIo->write(ch, InfdevChunkIO::WriteOptions{common::conversion::io::options::ChunkOptions{{cx, cz}},
+                                                                   CommonWriteOptions{conversion::io::options::fs::file::FileWriterOptions{
+                                                                                          bos.getStream(),
+                                                                                      },
+                                                                                      conversion::io::options::versioned::VersionedOptions{options.version}}});
                 }
             }
         }
@@ -137,4 +121,4 @@ namespace lodestone::minecraft::java::infdev::zone {
 
         return {};
     }
-}
+} // namespace lodestone::minecraft::java::support::infdev::io

@@ -2,7 +2,7 @@
  *
  * @author DexrnZacAttack
  * @date 3/12/26
- * 
+ *
  * @device zPc-i2
  *
  * @copyright Copyright (c) 2026 Team Lodestone
@@ -15,7 +15,7 @@
 
 #ifdef _WIN32
 #include <windows.h>
-#elif defined(__unix__) || defined (__APPLE__)
+#elif defined(__unix__) || defined(__APPLE__)
 #include <dlfcn.h>
 #endif
 
@@ -53,14 +53,14 @@ namespace lodestone::core::loader {
      * @endcode
      */
     class LibraryHandle {
-    public:
+      public:
 #ifdef _WIN32
         using handle_t = HMODULE;
         using function_t = FARPROC;
 
         static constexpr const handle_t NULL_HANDLE = NULL;
         static constexpr const function_t NULL_FUNCTION = nullptr;
-#elif defined(__unix__) || defined (__APPLE__)
+#elif defined(__unix__) || defined(__APPLE__)
         using handle_t = void *;
         using function_t = void *;
 
@@ -91,7 +91,7 @@ namespace lodestone::core::loader {
 
         /** Returns the address of an exported function by name, casts to the given function type */
         template <typename Func>
-        requires std::is_function_v<std::remove_pointer_t<std::remove_reference_t<Func>>>
+            requires std::is_function_v<std::remove_pointer_t<std::remove_reference_t<Func>>>
         Func getFunction(const char *name) {
             return reinterpret_cast<Func>(this->getFunction(name));
         }
@@ -99,12 +99,12 @@ namespace lodestone::core::loader {
         /** Returns the address of an exported function by name, nullptr if it doesn't exist. */
         function_t getFunction(const char *name);
 
-    private:
+      private:
         std::filesystem::path m_path; /**< The path of the library file */
 
         handle_t m_handle; /**< The library handle */
         // TODO for emscripten and other platforms we will impl custom, internal loader which initializes libs added at compile time
     };
-}
+} // namespace lodestone::core::loader
 
 #endif // LODESTONE_LIBRARYHANDLE_H

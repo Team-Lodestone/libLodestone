@@ -1,13 +1,13 @@
 /** @file InfdevWorldIo.cpp
-*
-* @author Zero_DSRS_VX
-* @date 3/29/26
-*
-* @device mac-8
-*
-* @copyright Copyright (c) 2026 Team Lodestone
-* @license This project is licensed under the LGPL 3.0 license, see the LICENSE file for details.
-*/
+ *
+ * @author Zero_DSRS_VX
+ * @date 3/29/26
+ *
+ * @device mac-8
+ *
+ * @copyright Copyright (c) 2026 Team Lodestone
+ * @license This project is licensed under the LGPL 3.0 license, see the LICENSE file for details.
+ */
 #include "Lodestone.Minecraft.Java/support/infdev/io/InfdevWorldIo.h"
 
 #include <fstream>
@@ -20,15 +20,14 @@
 
 #include <libnbt++/io/ozlibstream.h>
 
-#include "Lodestone.Minecraft.Java/support/infdev/io/InfdevZoneIo.h"
 #include "Lodestone.Minecraft.Java/support/anvil/jungle/io/JungleAnvilChunkIo.h"
 #include "Lodestone.Minecraft.Java/support/infdev/InfdevChunk.h"
 #include "Lodestone.Minecraft.Java/support/infdev/InfdevWorld.h"
 #include "Lodestone.Minecraft.Java/support/infdev/InfdevZone.h"
+#include "Lodestone.Minecraft.Java/support/infdev/io/InfdevZoneIo.h"
 
-namespace lodestone::minecraft::java::infdev::world {
-    lodestone::common::safety::Result<std::unique_ptr<level::world::World>> InfdevWorldIo::read(
-        const CommonFilesystemOptions<Version> &options) const {
+namespace lodestone::minecraft::java::support::infdev::io {
+    lodestone::common::safety::Result<std::unique_ptr<level::world::World>> InfdevWorldIo::read(const CommonFilesystemOptions<Version> &options) const {
 
         if (!std::filesystem::exists(options.path))
             throw std::system_error(std::make_error_code(std::errc::no_such_file_or_directory), options.path.string());
@@ -42,8 +41,7 @@ namespace lodestone::minecraft::java::infdev::world {
             nbt::io::stream_reader nbt(strm);
             auto [nm, tag] = nbt.read_compound();
 
-            nbt::tag_compound &data =
-                (tag.get()->at("Data").as<nbt::tag_compound>());
+            nbt::tag_compound &data = (tag.get()->at("Data").as<nbt::tag_compound>());
 
             std::string name = options.path.filename().string();
             auto w = std::make_unique<InfdevWorld>(name);
@@ -70,30 +68,23 @@ namespace lodestone::minecraft::java::infdev::world {
             dat.close();
         }
 
-        const zone::InfdevZoneIo *io = this->getByRelation<&conversion::identifiers::LEVEL_IO>();
+        const InfdevZoneIo *io = this->getByRelation<&conversion::identifiers::LEVEL_IO>();
 
         auto pth = options.path / "data";
-        for (std::filesystem::recursive_directory_iterator it{pth}, end{};
-             it != end; ++it) {
+        for (std::filesystem::recursive_directory_iterator it{pth}, end{}; it != end; ++it) {
             const std::filesystem::path file = it->path();
 
             // TODO: Read entities_x_z.dat
             if (file.filename().string().starts_with("entities_")) {
-
             }
 
             // Read zones_x_z.dat
             if (file.filename().string().starts_with("zone_") && file.extension() == ".dat") {
-                const level::coords::ChunkCoordinates coords = zone::InfdevZone::getCoordsFromFilename(file.filename().string());
+                const level::coords::ChunkCoordinates coords = InfdevZone::getCoordsFromFilename(file.filename().string());
 
                 std::ifstream ifs(file, std::ifstream::binary);
 
-                auto res =
-                    io->read(CommonChunkReadOptions<Version> {
-                            coords,
-                            ifs,
-                            options.version
-                    });
+                auto res = io->read(CommonChunkReadOptions<Version>{coords, ifs, options.version});
 
                 auto level = std::move(*res);
 
@@ -109,8 +100,7 @@ namespace lodestone::minecraft::java::infdev::world {
         return world;
     }
 
-    lodestone::common::safety::Status<> InfdevWorldIo::write(level::world::World *w,
-                              const CommonFilesystemOptions<Version> &options) const {
+    lodestone::common::safety::Status<> InfdevWorldIo::write(level::world::World *w, const CommonFilesystemOptions<Version> &options) const {
         if (!std::filesystem::exists(options.path)) {
             std::filesystem::create_directories(options.path);
         }
@@ -126,21 +116,10 @@ namespace lodestone::minecraft::java::infdev::world {
 
             // Not the cleanest solution, but it definitely works.
             auto lastPlayed = w->getProperty("lastPlayed");
-            data["LastPlayed"] =
-                lastPlayed
-                    ? lastPlayed
-                    ->as<
-                        level::properties::TemplatedProperty<int64_t> >()
-                    ->getValue()
-                    : static_cast<int64_t>(0);
+            data["LastPlayed"] = lastPlayed ? lastPlayed->as<level::properties::TemplatedProperty<int64_t>>()->getValue() : static_cast<int64_t>(0);
 
             auto seed = w->getProperty("seed");
-            data["RandomSeed"] =
-                seed
-                    ? seed->as<
-                        level::properties::TemplatedProperty<int64_t> >()
-                    ->getValue()
-                    : static_cast<int64_t>(0);
+            data["RandomSeed"] = seed ? seed->as<level::properties::TemplatedProperty<int64_t>>()->getValue() : static_cast<int64_t>(0);
 
             // TODO: Write default player tag here
 
@@ -150,12 +129,7 @@ namespace lodestone::minecraft::java::infdev::world {
             data["SpawnZ"] = sp.z;
 
             auto time = w->getProperty("time");
-            data["Time"] =
-                time
-                    ? time->as<
-                        level::properties::TemplatedProperty<int64_t> >()
-                    ->getValue()
-                    : static_cast<int64_t>(0);
+            data["Time"] = time ? time->as<level::properties::TemplatedProperty<int64_t>>()->getValue() : static_cast<int64_t>(0);
 
             data["SizeOnDisk"] = static_cast<int64_t>(0);
 
@@ -164,7 +138,7 @@ namespace lodestone::minecraft::java::infdev::world {
         }
 
         // Write zones out
-        const zone::InfdevZoneIo *io = this->getByRelation<&conversion::identifiers::LEVEL_IO>();
+        const InfdevZoneIo *io = this->getByRelation<&conversion::identifiers::LEVEL_IO>();
 
         std::filesystem::path p = options.path;
 
@@ -174,16 +148,16 @@ namespace lodestone::minecraft::java::infdev::world {
 
         auto lvl = w->getDefaultLevel();
         level::types::Bounds3i bounds = lvl->getChunkBounds();
-        for (int zoneX = bounds.min.x >> zone::InfdevZone::CHUNKS_PER_ZONE_BITS; zoneX <= bounds.max.x >> zone::InfdevZone::CHUNKS_PER_ZONE_BITS; ++zoneX) {
-            for (int zoneZ = bounds.min.z >> zone::InfdevZone::CHUNKS_PER_ZONE_BITS; zoneZ <= bounds.max.z >> zone::InfdevZone::CHUNKS_PER_ZONE_BITS; ++zoneZ) {
-                int cx = zoneX << zone::InfdevZone::CHUNKS_PER_ZONE_BITS;
-                int cz = zoneZ << zone::InfdevZone::CHUNKS_PER_ZONE_BITS;
+        for (int zoneX = bounds.min.x >> InfdevZone::CHUNKS_PER_ZONE_BITS; zoneX <= bounds.max.x >> InfdevZone::CHUNKS_PER_ZONE_BITS; ++zoneX) {
+            for (int zoneZ = bounds.min.z >> InfdevZone::CHUNKS_PER_ZONE_BITS; zoneZ <= bounds.max.z >> InfdevZone::CHUNKS_PER_ZONE_BITS; ++zoneZ) {
+                int cx = zoneX << InfdevZone::CHUNKS_PER_ZONE_BITS;
+                int cz = zoneZ << InfdevZone::CHUNKS_PER_ZONE_BITS;
 
                 // wtf is this steaming hot pile of garbage...
                 bool found = false;
 
-                for (int x = 0; x < zone::InfdevZone::CHUNKS_PER_ZONE_AXIS && !found; ++x) {
-                    for (int z = 0; z < zone::InfdevZone::CHUNKS_PER_ZONE_AXIS && !found; ++z) {
+                for (int x = 0; x < InfdevZone::CHUNKS_PER_ZONE_AXIS && !found; ++x) {
+                    for (int z = 0; z < InfdevZone::CHUNKS_PER_ZONE_AXIS && !found; ++z) {
                         level::chunk::Chunk *ch = lvl->getChunk(cx + x, cz + z);
                         if (ch != nullptr && !ch->instanceOf(level::chunk::ChunkType::ImmutableChunk)) {
                             found = true;
@@ -202,24 +176,13 @@ namespace lodestone::minecraft::java::infdev::world {
                 auto zoneX36 = lodestone::common::util::math::encodeBase36(cx);
                 auto zoneZ36 = lodestone::common::util::math::encodeBase36(cz);
 
-                std::ofstream o(dataDir / ("zone_" + zoneX36 + "_" +
-                                           zoneZ36 + ".dat"));
+                std::ofstream o(dataDir / ("zone_" + zoneX36 + "_" + zoneZ36 + ".dat"));
 
-                auto res = io->write(lvl, CommonChunkWriteOptions<Version> {
-                              common::conversion::io::options::ChunkOptions{
-                                  {zoneX, zoneZ}
-                              },
-                              CommonWriteOptions{
-                                  conversion::io::options::fs::file::FileWriterOptions{
-                                      o
-                                  },
-                                  conversion::io::options::versioned::VersionedOptions{
-                                      options.version
-                                  }
-                              }
-                          });
+                auto res = io->write(lvl, CommonChunkWriteOptions<Version>{common::conversion::io::options::ChunkOptions{{zoneX, zoneZ}},
+                                                                           CommonWriteOptions{conversion::io::options::fs::file::FileWriterOptions{o},
+                                                                                              conversion::io::options::versioned::VersionedOptions{options.version}}});
 
-                //TODO for bulk actions we need Outcome...
+                // TODO for bulk actions we need Outcome...
 
                 o.close();
             }
@@ -227,4 +190,4 @@ namespace lodestone::minecraft::java::infdev::world {
 
         return {};
     }
-}
+} // namespace lodestone::minecraft::java::support::infdev::io

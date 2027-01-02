@@ -8,8 +8,8 @@
 
 #include "Lodestone.Level/types/Vec2.h"
 
-#include <generator>
 #include <fmt/format.h>
+#include <generator>
 
 namespace lodestone::level::types {
     template <typename T> struct RangeLimits {
@@ -45,7 +45,7 @@ namespace lodestone::level::types {
     };
 
     template <typename T>
-    concept RangeSteppable = requires(T v) {//I think this has right name meaning?
+    concept RangeSteppable = requires(T v) { // I think this has right name meaning?
         { RangeLimits<T>::next(v) } -> std::convertible_to<T>;
         { RangeLimits<T>::prev(v) } -> std::convertible_to<T>;
     };
@@ -104,7 +104,7 @@ namespace lodestone::level::types {
 
         constexpr ~Range() = default;
 
-        [[nodiscard]] constexpr bool operator==(const Range &rhs) const = default;//allegedly compiler generates it for you in cpp23???
+        [[nodiscard]] constexpr bool operator==(const Range &rhs) const = default; // allegedly compiler generates it for you in cpp23???
 
         constexpr Range operator+(const T v) const { return {m_start + v, m_end + v}; }
 
@@ -183,12 +183,13 @@ namespace lodestone::level::types {
 
       private:
         [[nodiscard]] static constexpr T applyStartInclusivity(T start, const RangeInclusivity inclusivity)
-        requires RangeSteppable<T>
+            requires RangeSteppable<T>
         {
             switch (inclusivity) {
             case RangeInclusivity::StartExclusive:
             case RangeInclusivity::Exclusive:
-                if (start == RangeLimits<T>::max()) throw std::invalid_argument("Exclusive start can't be max()");
+                if (start == RangeLimits<T>::max())
+                    throw std::invalid_argument("Exclusive start can't be max()");
 
                 return RangeLimits<T>::next(start);
             default:
@@ -197,11 +198,13 @@ namespace lodestone::level::types {
         }
 
         [[nodiscard]] static constexpr T applyEndInclusivity(T end, const RangeInclusivity inclusivity)
-        requires RangeSteppable<T> {
+            requires RangeSteppable<T>
+        {
             switch (inclusivity) {
             case RangeInclusivity::EndExclusive:
             case RangeInclusivity::Exclusive:
-                if (end == RangeLimits<T>::min()) throw std::invalid_argument("Exclusive end can't be min()");
+                if (end == RangeLimits<T>::min())
+                    throw std::invalid_argument("Exclusive end can't be min()");
 
                 return RangeLimits<T>::prev(end);
             default:
@@ -258,10 +261,8 @@ namespace lodestone::level::types {
     using EnumRange = EnumRangeOfUnderlying<std::underlying_type_t<TEnum>>;
 } // namespace lodestone::level::types
 
-template <typename T>
-struct std::formatter<lodestone::level::types::Range<T>, char> : std::formatter<std::string_view> {
-    template <typename FormatContext>
-    auto format(const lodestone::level::types::Range<T>& r, FormatContext& ctx) const {
+template <typename T> struct std::formatter<lodestone::level::types::Range<T>, char> : std::formatter<std::string_view> {
+    template <typename FormatContext> auto format(const lodestone::level::types::Range<T> &r, FormatContext &ctx) const {
         if (!r.hasEnd()) {
             return std::formatter<std::string_view>::format(std::format("[{}...]", r.start), ctx);
         }
@@ -270,10 +271,8 @@ struct std::formatter<lodestone::level::types::Range<T>, char> : std::formatter<
     }
 };
 
-template <typename T>
-struct fmt::formatter<lodestone::level::types::Range<T>, char> : formatter<std::string_view> {
-    template <typename FormatContext>
-    auto format(const lodestone::level::types::Range<T>& r, FormatContext& ctx) const {
+template <typename T> struct fmt::formatter<lodestone::level::types::Range<T>, char> : formatter<std::string_view> {
+    template <typename FormatContext> auto format(const lodestone::level::types::Range<T> &r, FormatContext &ctx) const {
         if (!r.hasEnd()) {
             return formatter<std::string_view>::format(fmt::format("[{}...]", r.start()), ctx);
         }

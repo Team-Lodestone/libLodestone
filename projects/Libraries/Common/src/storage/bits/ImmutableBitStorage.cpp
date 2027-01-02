@@ -13,6 +13,5 @@ namespace lodestone::common::storage::bits {
 
     int ImmutableBitStorage::getNibble(unsigned int x, unsigned int y, unsigned int z) const { return 0; }
 
-    void ImmutableBitStorage::setNibble(const unsigned int x, const unsigned int y, const unsigned int z,
-                                     const unsigned int value) {}
-} // namespace lodestone::level::types
+    void ImmutableBitStorage::setNibble(const unsigned int x, const unsigned int y, const unsigned int z, const unsigned int value) {}
+} // namespace lodestone::common::storage::bits

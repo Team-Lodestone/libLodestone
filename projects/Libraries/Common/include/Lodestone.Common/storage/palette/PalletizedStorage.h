@@ -5,26 +5,25 @@
 #define LODESTONE_PALLETIZEDSTORAGE_H
 
 #include <cstdint>
-#include <vector>
 #include <stdexcept>
-
-#include <algorithm>
 #include <vector>
-#include "Lodestone.Common/exception/PaletteIndexTooLargeException.h"
+
 #include "Lodestone.Common/exception/InvalidPaletteReferenceCountException.h"
+#include "Lodestone.Common/exception/PaletteIndexTooLargeException.h"
 #include "Lodestone.Common/string/StringSerializable.h"
-#include <cstring>
-#include <array>
 #include <Lodestone.Threading/Threading.h>
+#include <algorithm>
+#include <array>
+#include <cstring>
+#include <vector>
 #include THREADING_HEADER
 
 namespace lodestone::common::storage::palette {
     // thanks danil for allowing us to port your code
     // modified slightly to allow for any arbitrary object to be stored
     // also based off of https://www.longor.net/articles/voxel-palette-compression-reddit
-    template <typename T>
-    class PalletizedStorage : public string::StringSerializable {
-    public:
+    template <typename T> class PalletizedStorage : public string::StringSerializable {
+      public:
         struct PaletteEntry {
             T value;
             int references;
@@ -46,18 +45,18 @@ namespace lodestone::common::storage::palette {
         const T &operator[](int index) const;
 
         std::string toString() const override {
-            return std::string("PalletizedStorage{")
-            + "capacity=" + std::to_string(m_capacity)
-            + ", paletteSize=" + std::to_string(m_paletteSize)
-            + ", indiceCount=" + std::to_string(m_indices.size());
+            return std::string("PalletizedStorage{") + "capacity=" + std::to_string(m_capacity) + ", paletteSize=" + std::to_string(m_paletteSize) +
+                   ", indiceCount=" + std::to_string(m_indices.size());
         };
-    protected:
+
+      protected:
         int getPaletteIndex(int index) const;
         void setPaletteIndex(int index, int value);
 
         int obtainPaletteEntry();
         void resize();
-    private:
+
+      private:
         // todo do we want array pool?
         std::vector<uint8_t> m_indices;
         std::vector<PaletteEntry> m_palette;
@@ -68,6 +67,6 @@ namespace lodestone::common::storage::palette {
     };
 
 #include "Lodestone.Common/storage/palette/PalletizedStorage.tpp"
-}
+} // namespace lodestone::common::storage::palette
 
 #endif // LODESTONE_PALLETIZEDSTORAGE_H

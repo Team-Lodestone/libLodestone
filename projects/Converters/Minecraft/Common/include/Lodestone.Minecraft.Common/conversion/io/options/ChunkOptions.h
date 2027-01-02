@@ -12,6 +12,6 @@ namespace lodestone::minecraft::common::conversion::io::options {
 
         explicit(false) ChunkOptions(const level::coords::ChunkCoordinates &coords) : coords(coords) {}
     };
-}
+} // namespace lodestone::minecraft::common::conversion::io::options
 
 #endif // LODESTONE_CHUNKOPTIONS_H

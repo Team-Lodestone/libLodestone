@@ -13,8 +13,7 @@
 #include "Lodestone.Conversion/registry/RegistryRelations.h"
 
 namespace lodestone::conversion::registry {
-    template<typename... Relations>
-    using IORegistryRelations = RegistryRelations<io::IObjectIO, Relations...>;
+    template <typename... Relations> using IORegistryRelations = RegistryRelations<io::IObjectIO, Relations...>;
 }
 
 #endif // LODESTONE_REGISTRYRELATIONTYPES_H

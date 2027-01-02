@@ -83,7 +83,7 @@ namespace lodestone::tests::test {
 //         logger << "Input: " << inputDir << std::endl;
 //
 //         const auto *inputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const
-//         minecraft::java::infdev::world::InfdevWorldIo>(minecraft::java::identifiers::INF_624_WORLD_IO); const auto w =
+//         minecraft::java::support::infdev::io::InfdevWorldIo>(minecraft::java::identifiers::INF_624_WORLD_IO); const auto w =
 //         inputIo->read(minecraft::common::conversion::io::options::CommonFilesystemOptions {
 //             conversion::io::options::fs::FilesystemPathOptions {
 //                 inputDir
@@ -105,7 +105,7 @@ namespace lodestone::tests::test {
 //         logger << "Input: " << inputDir << std::endl;
 //
 //         const auto *inputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const
-//         minecraft::java::mcregion::world::McRegionWorldIo>(minecraft::java::identifiers::MCREGION_WORLD_IO); const auto w =
+//         minecraft::java::support::mcregion::io::McRegionWorldIo>(minecraft::java::identifiers::MCREGION_WORLD_IO); const auto w =
 //         inputIo->read(minecraft::common::conversion::io::options::CommonFilesystemOptions {
 //             conversion::io::options::fs::FilesystemPathOptions {
 //                 inputDir
@@ -127,7 +127,7 @@ namespace lodestone::tests::test {
 //         logger << "Input: " << inputDir << std::endl;
 //
 //         const auto *inputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const
-//         minecraft::java::alpha::world::AlphaWorldIo>(minecraft::java::identifiers::ALPHA_WORLD_IO); const auto w =
+//         minecraft::java::support::alpha::io::AlphaWorldIo>(minecraft::java::identifiers::ALPHA_WORLD_IO); const auto w =
 //         inputIo->read(minecraft::common::conversion::io::options::CommonFilesystemOptions {
 //             conversion::io::options::fs::FilesystemPathOptions {
 //                 inputDir
@@ -150,7 +150,7 @@ namespace lodestone::tests::test {
 //         logger << "Input: " << inputDir << std::endl;
 //
 //         const auto *inputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const
-//         minecraft::java::infdev::world::InfdevWorldIo>(minecraft::java::identifiers::INF_624_WORLD_IO); const auto w =
+//         minecraft::java::support::infdev::io::InfdevWorldIo>(minecraft::java::identifiers::INF_624_WORLD_IO); const auto w =
 //         inputIo->read(minecraft::common::conversion::io::options::CommonFilesystemOptions {
 //             conversion::io::options::fs::FilesystemPathOptions {
 //                 inputDir
@@ -161,7 +161,7 @@ namespace lodestone::tests::test {
 //         });
 //
 //         const auto *outputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const
-//         minecraft::java::mcregion::world::McRegionWorldIo>(minecraft::java::identifiers::MCREGION_WORLD_IO); outputIo->write(w.get(),
+//         minecraft::java::support::mcregion::io::McRegionWorldIo>(minecraft::java::identifiers::MCREGION_WORLD_IO); outputIo->write(w.get(),
 //         minecraft::common::conversion::io::options::CommonFilesystemOptions {
 //             conversion::io::options::fs::FilesystemPathOptions {
 //                 outputDir
@@ -182,7 +182,7 @@ namespace lodestone::tests::test {
 //         logger << "Input: " << inputDir << std::endl;
 //
 //         const auto *inputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const
-//         minecraft::java::mcregion::world::McRegionWorldIo>(minecraft::java::identifiers::MCREGION_WORLD_IO); const auto w =
+//         minecraft::java::support::mcregion::io::McRegionWorldIo>(minecraft::java::identifiers::MCREGION_WORLD_IO); const auto w =
 //         inputIo->read(minecraft::common::conversion::io::options::CommonFilesystemOptions {
 //             conversion::io::options::fs::FilesystemPathOptions {
 //                 inputDir
@@ -196,7 +196,7 @@ namespace lodestone::tests::test {
 //         logger << w->getDefaultLevel()->toString() << std::endl;
 //
 //         const auto *outputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const
-//         minecraft::java::infdev::world::InfdevWorldIo>(minecraft::java::identifiers::INF_624_WORLD_IO); outputIo->write(w.get(),
+//         minecraft::java::support::infdev::io::InfdevWorldIo>(minecraft::java::identifiers::INF_624_WORLD_IO); outputIo->write(w.get(),
 //         minecraft::common::conversion::io::options::CommonFilesystemOptions {
 //             conversion::io::options::fs::FilesystemPathOptions {
 //                 OUTPUT_FOLDER / name
@@ -218,7 +218,7 @@ namespace lodestone::tests::test {
 //         zlib::izlibstream zstrm(strm);
 //
 //         const auto *inputIo = conversion::registry::LevelIORegistry::getInstance().getAs<const
-//         minecraft::java::indev::McLevelLevelIO>(minecraft::java::identifiers::MCLEVEL_LEVEL_IO);
+//         minecraft::java::support::indev::io::McLevelLevelIO>(minecraft::java::identifiers::MCLEVEL_LEVEL_IO);
 //
 //         auto lvl = inputIo->read(minecraft::common::conversion::io::options::CommonReadOptions {
 //                             conversion::io::options::fs::file::FileReaderOptions {
@@ -233,7 +233,7 @@ namespace lodestone::tests::test {
 //
 //         const conversion::registry::WorldIORegistry &r = conversion::registry::WorldIORegistry::getInstance();
 //
-//         const auto io = r.getAs<const minecraft::java::mcregion::world::McRegionWorldIo>(
+//         const auto io = r.getAs<const minecraft::java::support::mcregion::io::McRegionWorldIo>(
 //                 minecraft::java::identifiers::MCREGION_WORLD_IO);
 //
 //         io->write(wld, lodestone::minecraft::CommonFilesystemOptions {
@@ -299,7 +299,7 @@ namespace lodestone::tests::test {
 //
 //         const conversion::registry::WorldIORegistry &r = conversion::registry::WorldIORegistry::getInstance();
 //
-//         const auto io = r.getAs<const minecraft::java::mcregion::world::McRegionWorldIo>(
+//         const auto io = r.getAs<const minecraft::java::support::mcregion::io::McRegionWorldIo>(
 //                 minecraft::java::identifiers::MCREGION_WORLD_IO);
 //
 //         io->write(wld, lodestone::minecraft::CommonFilesystemOptions {
@@ -319,8 +319,8 @@ namespace lodestone::tests::test {
 //         const std::filesystem::path dir(INPUT_FOLDER / name);
 //         logger << "Reading from " << dir << std::endl;
 //
-//         const minecraft::java::anvil::jungle::world::JungleAnvilWorldIo *inputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const
-//         minecraft::java::anvil::jungle::world::JungleAnvilWorldIo>(minecraft::java::identifiers::ANVIL_JUNGLE_WORLD_IO);
+//         const minecraft::java::support::anvil::jungle::io::JungleAnvilWorldIo *inputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const
+//         minecraft::java::support::anvil::jungle::io::JungleAnvilWorldIo>(minecraft::java::identifiers::ANVIL_JUNGLE_WORLD_IO);
 //
 //         const auto w = inputIo->read(lodestone::minecraft::CommonFilesystemOptions {
 //                                     conversion::io::options::fs::FilesystemPathOptions {
@@ -332,8 +332,8 @@ namespace lodestone::tests::test {
 //
 //         logger << "Writing to " << OUTPUT_FOLDER / name << std::endl;
 //
-//         const minecraft::java::mcregion::world::McRegionWorldIo *outputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const
-//         minecraft::java::mcregion::world::McRegionWorldIo>(minecraft::java::identifiers::MCREGION_WORLD_IO); outputIo->write(w.get(),
+//         const minecraft::java::support::mcregion::io::McRegionWorldIo *outputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const
+//         minecraft::java::support::mcregion::io::McRegionWorldIo>(minecraft::java::identifiers::MCREGION_WORLD_IO); outputIo->write(w.get(),
 //         lodestone::minecraft::common::conversion::io::options::CommonFilesystemOptions {
 //             conversion::io::options::fs::FilesystemPathOptions {
 //             OUTPUT_FOLDER / name
@@ -353,8 +353,8 @@ namespace lodestone::tests::test {
 //
 //         logger << "Input: " << inputDir << std::endl;
 //
-//         const minecraft::java::mcregion::world::McRegionWorldIo *inputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const
-//         minecraft::java::mcregion::world::McRegionWorldIo>(minecraft::java::identifiers::MCREGION_WORLD_IO); const auto w =
+//         const minecraft::java::support::mcregion::io::McRegionWorldIo *inputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const
+//         minecraft::java::support::mcregion::io::McRegionWorldIo>(minecraft::java::identifiers::MCREGION_WORLD_IO); const auto w =
 //         inputIo->read(lodestone::minecraft::common::conversion::io::options::CommonFilesystemOptions {
 //             conversion::io::options::fs::FilesystemPathOptions {
 //                 inputDir
@@ -368,8 +368,8 @@ namespace lodestone::tests::test {
 //
 //         logger << "Output: " << outputDir << std::endl;
 //
-//         const minecraft::java::anvil::jungle::world::JungleAnvilWorldIo *outputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const
-//         minecraft::java::anvil::jungle::world::JungleAnvilWorldIo>(minecraft::java::identifiers::ANVIL_JUNGLE_WORLD_IO); outputIo->write(w.get(),
+//         const minecraft::java::support::anvil::jungle::io::JungleAnvilWorldIo *outputIo = conversion::registry::WorldIORegistry::getInstance().getAs<const
+//         minecraft::java::support::anvil::jungle::io::JungleAnvilWorldIo>(minecraft::java::identifiers::ANVIL_JUNGLE_WORLD_IO); outputIo->write(w.get(),
 //         lodestone::minecraft::common::conversion::io::options::CommonFilesystemOptions {
 //             conversion::io::options::fs::FilesystemPathOptions {
 //                 outputDir
@@ -385,8 +385,8 @@ namespace lodestone::tests::test {
 //     // void MainTests::readMcrChunk(tfw::test::logging::loggers::ITestLogger &logger) {
 //     //     OPEN_FILE_STREAM("mcregion_chunk.dat", c);
 //     //
-//     //     minecraft::java::mcregion::chunk::McRegionChunkIO *io =
-//     //         static_cast<minecraft::java::mcregion::chunk::McRegionChunkIO
+//     //     minecraft::java::support::mcregion::io::McRegionChunkIO *io =
+//     //         static_cast<minecraft::java::support::mcregion::io::McRegionChunkIO
 //     *>(lodestone::conversion::registry::registries::ChunkIORegistry::getInstance().getChunkIO({"lodestone", "mcregion"}));
 //     //     std::unique_ptr<level::chunk::Chunk> ch =
 //     //         io->read(in, minecraft::java::Version::b1_3);
@@ -399,9 +399,9 @@ namespace lodestone::tests::test {
 //     //     //     lodestone::conversion::registry::registries::FileWorldIO *>(
 //     //     //     lodestone::conversion::registry::registries::WorldIORegistry::s_instance.getWorldIO({"lodestone",
 //     //     //     "minev2"}));
-//     //     // lodestone::minecraft::minecraft::java::classic::minev2::MineV2World
+//     //     // lodestone::minecraft::minecraft::java::support::classic::minev2::MineV2World
 //     //     // *w = new
-//     //     // lodestone::minecraft::minecraft::java::classic::minev2::MineV2World(
+//     //     // lodestone::minecraft::minecraft::java::support::classic::minev2::MineV2World(
 //     //     //     std::unique_ptr<lodestone::level::Level>(level), "New World",
 //     //     //     "h");
 //     //     // WRITE_FILE("minev2.mine.out", reinterpret_cast<const
@@ -415,13 +415,13 @@ namespace lodestone::tests::test {
 //     //     std::string name("r.0.0.omnibeta");
 //     //     OPEN_FILE_STREAM(std::format("{}.mcr", name), c);
 //     //
-//     //     minecraft::java::mcregion::region::McRegionRegionIO *io =
-//     //         (minecraft::java::mcregion::region::McRegionRegionIO *)
+//     //     minecraft::java::support::mcregion::io::McRegionRegionIO *io =
+//     //         (minecraft::java::support::mcregion::io::McRegionRegionIO *)
 //     //             lodestone::conversion::registry::registries::RegionIORegistry::getInstance()
 //     //                 .getRegionIO(minecraft::java::identifiers::MCREGION_CHUNK_IO);
 //     //     std::unique_ptr<lodestone::minecraft::common::region::Region> r =
 //     //         io->read(in, minecraft::java::Version::b1_3,
-//     //                  minecraft::java::mcregion::region::McRegionRegion::
+//     //                  minecraft::java::support::mcregion::McRegionRegion::
 //     //                      getCoordsFromFilename(name));
 //     //
 //     //     // const lodestone::conversion::registry::registries::FileWorldIO *l2 =
@@ -429,9 +429,9 @@ namespace lodestone::tests::test {
 //     //     //     lodestone::conversion::registry::registries::FileWorldIO *>(
 //     //     //     lodestone::conversion::registry::registries::WorldIORegistry::s_instance.getWorldIO({"lodestone",
 //     //     //     "minev2"}));
-//     //     // lodestone::minecraft::minecraft::java::classic::minev2::MineV2World
+//     //     // lodestone::minecraft::minecraft::java::support::classic::minev2::MineV2World
 //     //     // *w = new
-//     //     // lodestone::minecraft::minecraft::java::classic::minev2::MineV2World(
+//     //     // lodestone::minecraft::minecraft::java::support::classic::minev2::MineV2World(
 //     //     //     std::move(r), "New World", "h");
 //     //     //
 //     //     // OPEN_WRITE_FILE_STREAM(std::format("{}.dat", name))
@@ -443,8 +443,8 @@ namespace lodestone::tests::test {
 //     //     std::string name("McRegionWorld");
 //     //     std::filesystem::path dir(INPUT_FOLDER / name);
 //     //
-//     //     const minecraft::java::mcregion::world::McRegionWorldIo *io =
-//     //         (minecraft::java::mcregion::world::McRegionWorldIo *)
+//     //     const minecraft::java::support::mcregion::io::McRegionWorldIo *io =
+//     //         (minecraft::java::support::mcregion::io::McRegionWorldIo *)
 //     //             lodestone::conversion::registry::registries::WorldIORegistry::getInstance()
 //     //                 .getWorldIO(minecraft::java::identifiers::MCREGION_CHUNK_IO);
 //     //     std::shared_ptr<level::world::World> w =
@@ -460,9 +460,9 @@ namespace lodestone::tests::test {
 //     //     // OPEN_WRITE_FILE_STREAM(std::format("{}.dat", name))
 //     //     // l2->write(w.get(), lodestone::minecraft::minecraft::java::c0_28,
 //     //     // out); out.close();
-//     //     // const minecraft::java::mcregion::region::McRegionRegionIO *r =
+//     //     // const minecraft::java::support::mcregion::io::McRegionRegionIO *r =
 //     //     // dynamic_cast<
-//     //     //     const minecraft::java::mcregion::region::McRegionRegionIO *>(
+//     //     //     const minecraft::java::support::mcregion::io::McRegionRegionIO *>(
 //     //     //     lodestone::conversion::registry::registries::RegionIORegistry::getInstance()
 //     //     //         .getRegionIO({"lodestone", "mcregion"}));
 //     //     //
@@ -472,8 +472,8 @@ namespace lodestone::tests::test {
 //     //     //          {0, 0}, out);
 //     //     // out.close();
 //     //
-//     //     const minecraft::java::alpha::world::AlphaWorldIo *converter =
-//     //         (minecraft::java::alpha::world::AlphaWorldIo *)
+//     //     const minecraft::java::support::alpha::io::AlphaWorldIo *converter =
+//     //         (minecraft::java::support::alpha::io::AlphaWorldIo *)
 //     //             lodestone::conversion::registry::registries::WorldIORegistry::getInstance()
 //     //                 .getWorldIO(minecraft::java::identifiers::ALPHA_WORLD_IO);
 //     //
@@ -485,22 +485,22 @@ namespace lodestone::tests::test {
 //     //     std::string name("ProjectLodestoneTestWorld");
 //     //     OPEN_FILE_STREAM(std::format("{}.mine", name), c);
 //     //
-//     //     const minecraft::java::classic::minev2::MineV2WorldIO *mv2io =
-//     //         (minecraft::java::classic::minev2::MineV2WorldIO *)
+//     //     const minecraft::java::support::classic::minev2::MineV2WorldIO *mv2io =
+//     //         (minecraft::java::support::classic::minev2::MineV2WorldIO *)
 //     //             lodestone::conversion::registry::registries::WorldIORegistry::getInstance()
 //     //                 .getWorldIO(minecraft::java::identifiers::MINEV2_LEVEL_IO);
 //     //
 //     //     std::unique_ptr<level::world::World> wld =
 //     //         mv2io->read(in, lodestone::minecraft::java::c0_28, {});
 //     //
-//     //     const minecraft::java::mcregion::world::McRegionWorldIo *mcrio =
-//     //         (minecraft::java::mcregion::world::McRegionWorldIo *)
+//     //     const minecraft::java::support::mcregion::io::McRegionWorldIo *mcrio =
+//     //         (minecraft::java::support::mcregion::io::McRegionWorldIo *)
 //     //             lodestone::conversion::registry::registries::WorldIORegistry::getInstance()
 //     //                 .getWorldIO(minecraft::java::identifiers::MCREGION_CHUNK_IO);
 //     //
 //     //     mcrio->write(
 //     //         OUTPUT_FOLDER / name, wld.get(), minecraft::java::b1_3,
-//     //         minecraft::java::classic::minev2::options::MineV2WorldWriteOptions{
+//     //         minecraft::java::support::classic::minev2::options::MineV2WorldWriteOptions{
 //     //             level::world::World::Dimension::OVERWORLD});
 //     // }
 //     //
@@ -508,8 +508,8 @@ namespace lodestone::tests::test {
 //     //     std::string name("alphaworld");
 //     //     std::filesystem::path dir(INPUT_FOLDER / name);
 //     //
-//     //     const minecraft::java::alpha::world::AlphaWorldIo *io =
-//     //         static_cast<const minecraft::java::alpha::world::AlphaWorldIo *>(
+//     //     const minecraft::java::support::alpha::io::AlphaWorldIo *io =
+//     //         static_cast<const minecraft::java::support::alpha::io::AlphaWorldIo *>(
 //     //             lodestone::conversion::registry::registries::WorldIORegistry::getInstance()
 //     //                 .getWorldIO(minecraft::java::identifiers::ALPHA_WORLD_IO));
 //     //
@@ -525,7 +525,7 @@ namespace lodestone::tests::test {
 //     //     {
 //     //         OPEN_WRITE_FILE_STREAM(std::format("{}_overworld.dat", name))
 //     //         l2->write(w.get(), lodestone::minecraft::java::c0_28, out,
-//     //                   minecraft::java::classic::minev2::options::
+//     //                   minecraft::java::support::classic::minev2::options::
 //     //                       MineV2WorldWriteOptions{
 //     //                           level::world::World::Dimension::OVERWORLD});
 //     //         out.close();
@@ -534,7 +534,7 @@ namespace lodestone::tests::test {
 //     //     {
 //     //         OPEN_WRITE_FILE_STREAM(std::format("{}_nether.dat", name))
 //     //         l2->write(w.get(), lodestone::minecraft::java::c0_28, out,
-//     //                   minecraft::java::classic::minev2::options::
+//     //                   minecraft::java::support::classic::minev2::options::
 //     //                       MineV2WorldWriteOptions{
 //     //                           level::world::World::Dimension::NETHER});
 //     //         out.close();
@@ -545,16 +545,16 @@ namespace lodestone::tests::test {
 //     //     std::string name("13a_03-level_greffen");
 //     //     OPEN_FILE_STREAM(std::format("{}.mine", name), c);
 //     //
-//     //     const minecraft::java::classic::minev2::MineV2WorldIO *mv2io =
-//     //         (minecraft::java::classic::minev2::MineV2WorldIO *)
+//     //     const minecraft::java::support::classic::minev2::MineV2WorldIO *mv2io =
+//     //         (minecraft::java::support::classic::minev2::MineV2WorldIO *)
 //     //             lodestone::conversion::registry::registries::WorldIORegistry::getInstance()
 //     //                 .getWorldIO(minecraft::java::identifiers::MINEV2_LEVEL_IO);
 //     //
 //     //     std::unique_ptr<level::world::World> wld =
 //     //         mv2io->read(in, minecraft::java::c0_30_CPE, {});
 //     //
-//     //     const minecraft::java::alpha::world::AlphaWorldIo *converter =
-//     //         (minecraft::java::alpha::world::AlphaWorldIo *)
+//     //     const minecraft::java::support::alpha::io::AlphaWorldIo *converter =
+//     //         (minecraft::java::support::alpha::io::AlphaWorldIo *)
 //     //             lodestone::conversion::registry::registries::WorldIORegistry::getInstance()
 //     //                 .getWorldIO(minecraft::java::identifiers::ALPHA_WORLD_IO);
 //     //

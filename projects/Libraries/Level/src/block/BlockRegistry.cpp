@@ -12,23 +12,18 @@
 // Created by DexrnZacAttack on 10/14/25 using zPc-i2.
 //
 namespace lodestone::level::block {
-    const Block *BlockRegistry::s_defaultBlock =
-        getInstance().getBlock(&Blocks::NONE);
+    const Block *BlockRegistry::s_defaultBlock = getInstance().getBlock(&Blocks::NONE);
 
-    BlockRegistry::BlockRegistry() {
-        REGISTER_DERIVED_BLOCK_FUNC(&Blocks::NONE, material::Material({0, 0, 0, 0}), nullptr, blocks::AirBlock);
-    }
+    BlockRegistry::BlockRegistry() { REGISTER_DERIVED_BLOCK_FUNC(&Blocks::NONE, material::Material({0, 0, 0, 0}), nullptr, blocks::AirBlock); }
 
     BlockRegistry &BlockRegistry::getInstance() {
         static BlockRegistry s_instance;
         return s_instance;
     }
 
-    void BlockRegistry::registerBlock(
-        const lodestone::common::registry::Identifier *id, const Block *block) {
+    void BlockRegistry::registerBlock(const lodestone::common::registry::Identifier *id, const Block *block) {
         if (m_blocks.contains(id))
-            throw std::runtime_error(
-                std::format("Block '{}' is already registered", *id));
+            throw std::runtime_error(std::format("Block '{}' is already registered", *id));
 
         m_blocks[id] = block;
         LODESTONE_TRACE("Registered block '{}'", *id);
@@ -38,9 +33,7 @@ namespace lodestone::level::block {
         item::ItemRegistry::getInstance().registerItem(id, block->getItem());
     }
 
-    bool BlockRegistry::registerBlockIfNonExistent(
-        const lodestone::common::registry::Identifier *id,
-        const Block *block) noexcept {
+    bool BlockRegistry::registerBlockIfNonExistent(const lodestone::common::registry::Identifier *id, const Block *block) noexcept {
         if (m_blocks.contains(id))
             return false;
 
@@ -60,8 +53,5 @@ namespace lodestone::level::block {
         return nullptr;
     }
 
-    const Block *BlockRegistry::operator[](
-        const lodestone::common::registry::Identifier *id) const {
-        return getBlock(id);
-    }
+    const Block *BlockRegistry::operator[](const lodestone::common::registry::Identifier *id) const { return getBlock(id); }
 } // namespace lodestone::level::block

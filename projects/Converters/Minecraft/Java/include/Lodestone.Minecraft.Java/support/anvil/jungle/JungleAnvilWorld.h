@@ -6,11 +6,11 @@
 #define LODESTONE_JUNGLEANVILWORLD_H
 #include "Lodestone.Minecraft.Java/support/mcregion/McRegionWorld.h"
 
-namespace lodestone::minecraft::java::anvil::jungle::world {
-    class JungleAnvilWorld : public mcregion::world::McRegionWorld {
+namespace lodestone::minecraft::java::support::anvil::jungle {
+    class JungleAnvilWorld : public mcregion::McRegionWorld {
       public:
         explicit JungleAnvilWorld(const std::string &name);
     };
-} // namespace lodestone::minecraft::java::anvil::jungle::world
+} // namespace lodestone::minecraft::java::support::anvil::jungle
 
 #endif // LODESTONE_JUNGLEANVILWORLD_H

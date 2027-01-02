@@ -143,8 +143,8 @@ namespace lodestone::minecraft::common::block {
         ADD_BLOCK(PETRIFIED_OAK_SLAB, "petrified_oak_slab");
         ADD_BLOCK(SANDSTONE_SLAB, "sandstone_slab");
         ADD_BLOCK(SEAMLESS_STONE_SLAB,
-                  "seamless_stone_slab"); // apparently took like 50 metadata
-                                          // values, fun!
+                  "seamless_stone_slab");                  // apparently took like 50 metadata
+                                                           // values, fun!
         ADD_BLOCK(APRIL_FOOLS_CHEST, "april_fools_chest"); // locked chest
         ADD_BLOCK(BIRCH_SAPLING, "birch_sapling");
         ADD_BLOCK(COBWEB, "cobweb");

@@ -32,4 +32,4 @@ namespace lodestone::common::util::math {
         std::ranges::reverse(s);
         return s;
     }
-} // namespace lodestone::common::util
+} // namespace lodestone::common::util::math

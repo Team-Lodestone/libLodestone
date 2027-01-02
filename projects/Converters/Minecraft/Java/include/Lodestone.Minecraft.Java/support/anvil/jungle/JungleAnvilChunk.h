@@ -5,21 +5,17 @@
 #define LODESTONE_JUNGLEANVILCHUNK_H
 #include <Lodestone.Level/chunk/LevelChunk.h>
 
-namespace lodestone::minecraft::java::anvil::jungle::chunk {
+namespace lodestone::minecraft::java::support::anvil::jungle {
     class JungleAnvilChunk final : public level::chunk::LevelChunk {
       public:
-        explicit JungleAnvilChunk(const int64_t lastUpdate = 0)
-            : LevelChunk(256), m_lastUpdate(lastUpdate) {}
+        explicit JungleAnvilChunk(const int64_t lastUpdate = 0) : LevelChunk(256), m_lastUpdate(lastUpdate) {}
 
-
-        explicit JungleAnvilChunk(const level::coords::ChunkCoordinates &coords,
-                                  const int64_t lastUpdate = 0, level::chunk::ChunkContainer *container = nullptr)
+        explicit JungleAnvilChunk(const level::coords::ChunkCoordinates &coords, const int64_t lastUpdate = 0, level::chunk::ChunkContainer *container = nullptr)
             : LevelChunk(256, coords, container), m_lastUpdate(lastUpdate) {}
 
         std::string toString() const override {
             if (this->m_coords.has_value())
-                return std::format("JungleAnvilChunk[coords={},lastUpdate={}]",
-                                   m_coords->toString(), m_lastUpdate);
+                return std::format("JungleAnvilChunk[coords={},lastUpdate={}]", m_coords->toString(), m_lastUpdate);
 
             return std::format("JungleAnvilChunk");
         };
@@ -28,6 +24,6 @@ namespace lodestone::minecraft::java::anvil::jungle::chunk {
         // TODO tileticks
         int64_t m_lastUpdate = 0;
     };
-} // namespace lodestone::minecraft::java::anvil::jungle::chunk
+} // namespace lodestone::minecraft::java::support::anvil::jungle
 
 #endif // LODESTONE_JUNGLEANVILCHUNK_H

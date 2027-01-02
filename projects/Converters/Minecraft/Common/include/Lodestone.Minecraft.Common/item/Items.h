@@ -117,4 +117,4 @@ namespace lodestone::minecraft::common::item {
     };
 } // namespace lodestone::minecraft::common::item
 
-#endif //LODESTONE_MINECRAFT_COMMON_ITEMS_H
+#endif // LODESTONE_MINECRAFT_COMMON_ITEMS_H

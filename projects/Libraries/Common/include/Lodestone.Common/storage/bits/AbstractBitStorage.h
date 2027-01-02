@@ -14,6 +14,6 @@ namespace lodestone::common::storage::bits {
         virtual int getNibble(unsigned int x, unsigned int y, unsigned int z) const = 0;
         virtual void setNibble(unsigned int x, unsigned int y, unsigned int z, unsigned int value) = 0;
     };
-} // namespace lodestone::level::types
+} // namespace lodestone::common::storage::bits
 
 #endif // LODESTONE_ABSTRACTBITSTORAGE_H

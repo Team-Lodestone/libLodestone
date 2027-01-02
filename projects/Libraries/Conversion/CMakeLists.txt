@@ -41,9 +41,9 @@ set(FILES
 
 if (BUILD_SHARED_LIBS)
     add_library(Lodestone.Conversion SHARED ${FILES})
-else()
+else ()
     add_library(Lodestone.Conversion STATIC ${FILES})
-endif()
+endif ()
 target_include_directories(Lodestone.Conversion
         PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 )

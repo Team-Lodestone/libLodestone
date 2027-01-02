@@ -43,8 +43,7 @@ namespace lodestone::minecraft::common::player {
 
         std::string getWorldName() const;
 
-        void
-        setDimension(const lodestone::common::registry::Identifier &dimension);
+        void setDimension(const lodestone::common::registry::Identifier &dimension);
 
         float getFallDistance() const;
 
@@ -59,8 +58,7 @@ namespace lodestone::minecraft::common::player {
         const Abilities &getAbilities() const;
 
         void setAbilities(const Abilities &abilities);
-         std::unique_ptr<level::properties::AbstractProperty>
-        getProperty(const std::string &name) override;
+        std::unique_ptr<level::properties::AbstractProperty> getProperty(const std::string &name) override;
 
       private:
         /** The player's name
@@ -114,14 +112,12 @@ namespace lodestone::minecraft::common::player {
          *
          * @prop inventory
          */
-        level::container::ItemContainer m_inventory =
-            level::container::ItemContainer(35);
+        level::container::ItemContainer m_inventory = level::container::ItemContainer(35);
         /** The player's armor slots
          *
          * @prop armor
          */
-        level::container::ItemContainer m_armor =
-            level::container::ItemContainer(4);
+        level::container::ItemContainer m_armor = level::container::ItemContainer(4);
     };
 } // namespace lodestone::minecraft::common::player
 

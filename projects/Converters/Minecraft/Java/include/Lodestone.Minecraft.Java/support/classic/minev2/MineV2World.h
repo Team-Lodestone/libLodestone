@@ -5,7 +5,7 @@
 #define LODESTONE_MINEV2WORLD_H
 #include <Lodestone.Level/world/World.h>
 
-namespace lodestone::minecraft::java::classic::minev2 {
+namespace lodestone::minecraft::java::support::classic::minev2 {
     class MineV2World : public level::world::World {
       public:
         explicit(false) MineV2World(const std::string &name = "New World", const std::string &author = "Player");
@@ -23,6 +23,6 @@ namespace lodestone::minecraft::java::classic::minev2 {
       protected:
         std::string m_author;
     };
-} // namespace lodestone::minecraft::java::classic::minev2
+} // namespace lodestone::minecraft::java::support::classic::minev2
 
 #endif // LODESTONE_MINEV2WORLD_H

@@ -7,8 +7,7 @@
 template <const common::registry::Identifier *Identifier, typename Type, typename Stored>
 void SimpleRegistry<Identifier, Type, Stored>::put(const common::registry::Identifier &id, Stored io) {
     if (this->m_registry.contains(id))
-        throw std::runtime_error(
-            std::format("{} '{}' is already registered", Identifier->getString(), id));
+        throw std::runtime_error(std::format("{} '{}' is already registered", Identifier->getString(), id));
 
     this->m_registry[id] = std::move(io);
 
@@ -18,8 +17,7 @@ void SimpleRegistry<Identifier, Type, Stored>::put(const common::registry::Ident
 
 template <const common::registry::Identifier *Identifier, typename Type, typename Stored>
 const Type *SimpleRegistry<Identifier, Type, Stored>::get(common::registry::Identifier id) const {
-    if (const auto it = m_registry.find(id);
-    it != m_registry.end())
+    if (const auto it = m_registry.find(id); it != m_registry.end())
         return it->second.get();
 
     LODESTONE_DEBUG_WARN("Attempted to get value from nonexistent key '{}'", *Identifier);
@@ -27,16 +25,16 @@ const Type *SimpleRegistry<Identifier, Type, Stored>::get(common::registry::Iden
 }
 
 template <const common::registry::Identifier *Identifier, typename Type, typename Stored>
-template<typename R>
-requires std::is_base_of_v<Type, R>
+template <typename R>
+    requires std::is_base_of_v<Type, R>
 const R *SimpleRegistry<Identifier, Type, Stored>::getAs(const common::registry::Identifier id) const {
     return dynamic_cast<const R *>(this->get(id));
 }
 
 template <const common::registry::Identifier *Identifier, typename Type, typename Stored>
-template<typename R> requires std::is_base_of_v<Type, R>
-                           && std::is_base_of_v<common::registry::IIdentifiable, R>
-const R * SimpleRegistry<Identifier, Type, Stored>::getOfType() const {
+template <typename R>
+    requires std::is_base_of_v<Type, R> && std::is_base_of_v<common::registry::IIdentifiable, R>
+const R *SimpleRegistry<Identifier, Type, Stored>::getOfType() const {
     return this->getAs<R>(*R::getIdentifier());
 }
 

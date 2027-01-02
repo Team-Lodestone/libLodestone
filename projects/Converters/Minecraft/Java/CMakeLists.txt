@@ -164,7 +164,7 @@ set(FILES
         src/support/anvil/jungle/io/JungleAnvilWorldIo.cpp
         # Classes
         include/Lodestone.Minecraft.Java/support/anvil/jungle/JungleAnvilChunk.h
-#        src/support/anvil/jungle/JungleAnvilChunk.cpp
+        #        src/support/anvil/jungle/JungleAnvilChunk.cpp
         include/Lodestone.Minecraft.Java/support/anvil/jungle/JungleAnvilRegion.h
         src/support/anvil/jungle/JungleAnvilRegion.cpp
         include/Lodestone.Minecraft.Java/support/anvil/jungle/JungleAnvilWorld.h
@@ -175,19 +175,19 @@ if (NOT TARGET JavaObjectStreams)
     include(FetchContent)
     FetchContent_Declare(JavaObjectStreams
             GIT_REPOSITORY https://github.com/Team-Lodestone/JavaObjectStreams
-            GIT_TAG        main
-            GIT_PROGRESS   TRUE
-            GIT_SHALLOW    TRUE
+            GIT_TAG main
+            GIT_PROGRESS TRUE
+            GIT_SHALLOW TRUE
             EXCLUDE_FROM_ALL
     )
     FetchContent_MakeAvailable(JavaObjectStreams)
-endif()
+endif ()
 
 if (BUILD_SHARED_LIBS)
     add_library(Lodestone.Minecraft.Java SHARED ${FILES})
-else()
+else ()
     add_library(Lodestone.Minecraft.Java STATIC ${FILES})
-endif()
+endif ()
 target_include_directories(Lodestone.Minecraft.Java
         PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 )

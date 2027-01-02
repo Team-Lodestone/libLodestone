@@ -28,8 +28,7 @@ namespace lodestone::common::util {
         return l;
     }
 
-    template <std::size_t Len>
-    consteval size_t strlenCompileTime(const char (&)[Len]) { return Len - 1; }
+    template <std::size_t Len> consteval size_t strlenCompileTime(const char (&)[Len]) { return Len - 1; }
 
     unsigned long long getCurrentTimeMillis();
 } // namespace lodestone::common::util

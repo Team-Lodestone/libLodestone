@@ -49,9 +49,9 @@ if (NOT CMAKE_SYSTEM_NAME STREQUAL "Emscripten")
         elseif (THREADING_TYPE STREQUAL "NONE")
             set(APPLIED_THREADING_TYPE "NONE")
             set(APPLIED_THREADING_TYPE_ID 0)
-        endif()
+        endif ()
     endif ()
-endif()
+endif ()
 
 message(STATUS "Using threading type ${APPLIED_THREADING_TYPE}")
 target_compile_definitions(Lodestone.Threading INTERFACE

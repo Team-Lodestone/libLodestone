@@ -13,6 +13,6 @@ namespace lodestone::conversion::io::options::fs {
 
         explicit(false) FilesystemPathOptions(const std::filesystem::path &path) : path(path) {}
     };
-}
+} // namespace lodestone::conversion::io::options::fs
 
 #endif // LODESTONE_FILESYSTEMPATHOPTIONS_H

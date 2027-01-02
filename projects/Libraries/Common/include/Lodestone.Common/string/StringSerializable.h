@@ -20,8 +20,7 @@ namespace lodestone::common::string {
 
         virtual std::string toString() const = 0;
 
-        friend std::ostream &operator<<(std::ostream &os,
-                                                  const StringSerializable &s) {
+        friend std::ostream &operator<<(std::ostream &os, const StringSerializable &s) {
             os << s.toString();
             return os;
         };

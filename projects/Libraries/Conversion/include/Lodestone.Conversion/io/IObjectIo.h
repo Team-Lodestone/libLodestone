@@ -12,6 +12,6 @@ namespace lodestone::conversion::io {
 
         constexpr ~IObjectIO() override = default;
     };
-}
+} // namespace lodestone::conversion::io
 
 #endif // LODESTONE_IOBJECTIO_H

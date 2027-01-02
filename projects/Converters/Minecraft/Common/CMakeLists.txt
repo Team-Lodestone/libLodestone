@@ -38,9 +38,9 @@ set(FILES
 
 if (BUILD_SHARED_LIBS)
     add_library(Lodestone.Minecraft.Common SHARED ${FILES})
-else()
+else ()
     add_library(Lodestone.Minecraft.Common STATIC ${FILES})
-endif()
+endif ()
 target_include_directories(Lodestone.Minecraft.Common
         PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 )

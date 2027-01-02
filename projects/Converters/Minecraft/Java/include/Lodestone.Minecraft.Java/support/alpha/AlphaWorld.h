@@ -10,14 +10,14 @@
 
 #include <Lodestone.Minecraft.Common/world/MinecraftWorld.h>
 
-namespace lodestone::minecraft::java::alpha::world {
+namespace lodestone::minecraft::java::support::alpha {
 
-    class AlphaWorld final : public common::world::MinecraftWorld<data::AlphaLevelData> {
+    class AlphaWorld final : public common::world::MinecraftWorld<AlphaLevelData> {
       public:
-        explicit AlphaWorld(const std::string &name, const data::AlphaLevelData &levelData);
+        explicit AlphaWorld(const std::string &name, const AlphaLevelData &levelData);
         explicit AlphaWorld(const std::string &name);
     };
 
-} // namespace lodestone::minecraft::java::alpha::world
+} // namespace lodestone::minecraft::java::support::alpha
 
 #endif // LODESTONE_JAVA_ALPHAWORLD_H

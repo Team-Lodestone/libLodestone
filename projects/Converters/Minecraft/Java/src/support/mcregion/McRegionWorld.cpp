@@ -6,7 +6,6 @@
 #include "Lodestone.Minecraft.Java/Identifiers.h"
 #include <Lodestone.Common/util/Math.h>
 
-namespace lodestone::minecraft::java::mcregion::world {
-    McRegionWorld::McRegionWorld(const std::string &name)
-        : MinecraftWorld(name, data::McRegionLevelData(0, 0, 0, false, false, 24000, false, 36000)) {}
-} // namespace lodestone::minecraft::java::mcregion::world
+namespace lodestone::minecraft::java::support::mcregion {
+    McRegionWorld::McRegionWorld(const std::string &name) : MinecraftWorld(name, McRegionLevelData(0, 0, 0, false, false, 24000, false, 36000)) {}
+} // namespace lodestone::minecraft::java::support::mcregion

@@ -2,7 +2,7 @@
  *
  * @author DexrnZacAttack
  * @date 4/8/26
- * 
+ *
  * @device zPc-i2
  */
 #include "Lodestone.Visualizer/Visualizer.h"
@@ -12,9 +12,7 @@
 #include <Lodestone.Level/world/World.h>
 
 namespace lodestone::visualizer {
-    std::filesystem::path Visualizer::getDirectory(const std::filesystem::path &outputFolder,
-                                                   const level::world::World *world,
-                                                   const common::registry::Identifier &levelType) {
+    std::filesystem::path Visualizer::getDirectory(const std::filesystem::path &outputFolder, const level::world::World *world, const common::registry::Identifier &levelType) {
         std::filesystem::path worldPath = outputFolder / std::format("maps/{}", world->getName());
         worldPath.make_preferred();
 
@@ -87,26 +85,13 @@ namespace lodestone::visualizer {
     }
 
     void Visualizer::createMap(const std::filesystem::path &outputFolder, const level::world::World *world) {
-        for (const auto &[id, level]: world->getLevels()) {
+        for (const auto &[id, level] : world->getLevels()) {
             auto [min, max] = level->getBlockBounds();
 
             const int w = max.x - min.x + 1;
             const int d = max.z - min.z + 1;
 
-            TgaHeader h = {
-                0,
-                0,
-                2,
-                0,
-                0,
-                0,
-                0,
-                0,
-                static_cast<short>(w),
-                static_cast<short>(d),
-                24,
-                0
-            };
+            TgaHeader h = {0, 0, 2, 0, 0, 0, 0, 0, static_cast<short>(w), static_cast<short>(d), 24, 0};
 
             auto dir = getDirectory(outputFolder, world, id);
             std::filesystem::create_directories(dir);
@@ -115,10 +100,8 @@ namespace lodestone::visualizer {
 
             // Oxygen... *bwoomp bwoomp* Oxygen...
             std::ofstream o2(file, std::ios::binary);
-            o2.write(reinterpret_cast<const char *>(&h),
-                     sizeof(TgaHeader));
-            o2.write(reinterpret_cast<const char
-                         *>(generateMap(level.get())), (w * d) * 3);
+            o2.write(reinterpret_cast<const char *>(&h), sizeof(TgaHeader));
+            o2.write(reinterpret_cast<const char *>(generateMap(level.get())), (w * d) * 3);
             o2.close();
 
             LODESTONE_INFO("Wrote raw TGA: {}", file.string());
@@ -126,7 +109,7 @@ namespace lodestone::visualizer {
     }
 
     void Visualizer::createHeightmap(const std::filesystem::path &outputFolder, level::world::World *world) {
-        for (const auto &[id, level]: world->getLevels()) {
+        for (const auto &[id, level] : world->getLevels()) {
             auto [min, max] = level->getBlockBounds();
 
             const int w = max.x - min.x + 1;
@@ -149,4 +132,4 @@ namespace lodestone::visualizer {
         createHeightmap(outputFolder, world);
         createMap(outputFolder, world);
     }
-}
+} // namespace lodestone::visualizer

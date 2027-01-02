@@ -9,7 +9,7 @@
 
 namespace lodestone::minecraft::common::world {
     template <typename LD = data::LevelData>
-    requires std::is_base_of_v<data::LevelData, LD>
+        requires std::is_base_of_v<data::LevelData, LD>
     class MinecraftWorld : public level::world::World {
       public:
         explicit MinecraftWorld(const std::string &name, LD levelData) : World(name), m_levelData(levelData) {}

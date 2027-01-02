@@ -6,8 +6,7 @@
 #include "Lodestone.Conversion/io/IObjectIo.h"
 
 namespace lodestone::conversion::io::interfaces {
-    class ILevelIO : virtual public IObjectIO {
-    };
-}
+    class ILevelIO : virtual public IObjectIO {};
+} // namespace lodestone::conversion::io::interfaces
 
 #endif // LODESTONE_ILEVELIO_H

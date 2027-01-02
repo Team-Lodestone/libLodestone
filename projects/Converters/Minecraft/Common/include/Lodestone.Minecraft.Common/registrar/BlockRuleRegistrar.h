@@ -12,33 +12,26 @@
 
 namespace lodestone::minecraft::common::registrar {
     template <typename TData, typename TPipeline>
-    requires std::derived_from<TData, lodestone::conversion::block::data::AbstractBlockData>
+        requires std::derived_from<TData, lodestone::conversion::block::data::AbstractBlockData>
     class IBlockRuleRegistrar {
-    public:
+      public:
         using PipelineScope = TPipeline::Scope;
         using Range = level::types::Range<PipelineScope>;
 
-    protected:
+      protected:
         template <typename... Args>
-        requires std::constructible_from<TData, Args...>
-        static void doRegister(
-            TPipeline& p,
-            const Range& v,
-            const lodestone::common::registry::Identifier* id,
-            Args&&... args
-        ) {
+            requires std::constructible_from<TData, Args...>
+        static void doRegister(TPipeline &p, const Range &v, const lodestone::common::registry::Identifier *id, Args &&...args) {
 #if SPDLOG_ACTIVE_LEVEL <= SPDLOG_LEVEL_DEBUG
             if (!v.hasEnd())
-                LODESTONE_DEBUG_WARN("Block with ID '{}' was registered with an open-ended range ('{}').\nThis will allow this block rule to run in future versions (new.range >= range) that may not expect it.", *id, v);
+                LODESTONE_DEBUG_WARN("Block with ID '{}' was registered with an open-ended range ('{}').\nThis will allow this block rule to run in future versions (new.range >= "
+                                     "range) that may not expect it.",
+                                     *id, v);
 #endif
 
-            p.registerTypeRule(
-                pipeline::BlockPipelineRuleFactory::createDirectMappingRule<TData>(
-                    v, 0, id, std::forward<Args>(args)...
-                )
-            );
+            p.registerTypeRule(pipeline::BlockPipelineRuleFactory::createDirectMappingRule<TData>(v, 0, id, std::forward<Args>(args)...));
         }
     };
-}
+} // namespace lodestone::minecraft::common::registrar
 
 #endif // LODESTONE_BLOCKRULEREGISTRAR_H

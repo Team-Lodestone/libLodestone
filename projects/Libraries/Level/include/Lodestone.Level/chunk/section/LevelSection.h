@@ -15,7 +15,7 @@
 
 namespace lodestone::level::chunk::section {
     class LevelSection : public Section {
-    public:
+      public:
         LevelSection() = default;
 
         ~LevelSection() override;
@@ -38,10 +38,8 @@ namespace lodestone::level::chunk::section {
 
         uint64_t getModificationCount() override;
 
-    private:
-        common::storage::palette::PalletizedStorage<block::instance::BlockInstance> m_blockStorage {
-            TOTAL_SECTION_3D_SIZE, block::BlockRegistry::s_defaultBlock
-        };
+      private:
+        common::storage::palette::PalletizedStorage<block::instance::BlockInstance> m_blockStorage{TOTAL_SECTION_3D_SIZE, block::BlockRegistry::s_defaultBlock};
         // TODO: we could also calculate lighting for blocks, could have a map
         // of xyz -> Block specifically for light blocks
 
@@ -52,8 +50,8 @@ namespace lodestone::level::chunk::section {
         const char **m_biomes = new const char *[TOTAL_SECTION_2D_SIZE]();
 
         unsigned long m_modificationCount = 0;
-        //how many times the section was modified since it was added, I use this to rebuild the mesh when incremented
-        // TODO: should biomes be numeric?
+        // how many times the section was modified since it was added, I use this to rebuild the mesh when incremented
+        //  TODO: should biomes be numeric?
     };
 } // namespace lodestone::level::chunk::section
 

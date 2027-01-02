@@ -7,9 +7,9 @@
 #include <Lodestone.Common/util/Concepts.h>
 
 #include <concepts>
+#include <functional>
 #include <type_traits>
 #include <utility>
-#include <functional>
 
 namespace lodestone::conversion::io::options {
     struct IOptions {};
@@ -22,28 +22,24 @@ namespace lodestone::conversion::io::options {
     template <Option... TOptions> struct OptionsBuilder;
 
     namespace detail {
-        template <typename T>
-        inline constexpr bool is_options_builder_v = false;
+        template <typename T> inline constexpr bool is_options_builder_v = false;
 
-        template <Option... TOptions>
-        inline constexpr bool is_options_builder_v<OptionsBuilder<TOptions...>> = true;
+        template <Option... TOptions> inline constexpr bool is_options_builder_v<OptionsBuilder<TOptions...>> = true;
 
-        template <typename...>
-        struct HasOptions {};
+        template <typename...> struct HasOptions {};
     } // namespace detail
 
     template <typename T, typename... TOthers>
     concept OptionPart = Option<T> && !std::is_final_v<std::remove_cvref_t<T>> && common::util::concepts::brace_constructible<std::remove_cvref_t<T>, T &&> &&
                          common::util::concepts::derived_from_any<T, TOthers...>;
 
-
-    template <Option... TOptions>
-    struct OptionsBuilder : std::conditional_t<sizeof...(TOptions) == 0, IOptions, detail::HasOptions<TOptions...>>, TOptions... {
+    template <Option... TOptions> struct OptionsBuilder : std::conditional_t<sizeof...(TOptions) == 0, IOptions, detail::HasOptions<TOptions...>>, TOptions... {
         OptionsBuilder() = default;
 
         /** Constructs an OptionsBuilder with the given options (one arg per opt, in order) */
         template <typename... TArgs>
-            requires(sizeof...(TArgs) == sizeof...(TOptions)) && (sizeof...(TArgs) > 0) && (!(sizeof...(TOptions) == 1 && (detail::is_options_builder_v<std::remove_cvref_t<TArgs>> && ...))) &&
+            requires(sizeof...(TArgs) == sizeof...(TOptions)) && (sizeof...(TArgs) > 0) &&
+                    (!(sizeof...(TOptions) == 1 && (detail::is_options_builder_v<std::remove_cvref_t<TArgs>> && ...))) &&
                     (common::util::concepts::brace_constructible<TOptions, TArgs &&> && ...)
         explicit OptionsBuilder(TArgs &&...args) : TOptions{std::forward<TArgs>(args)}... {}
 
@@ -62,8 +58,8 @@ namespace lodestone::conversion::io::options {
          * NOTE: Creates a new builder (to satisfy all options) and then moves into another new builder (with correct option ordering)
          */
         template <typename... TArgs>
-            requires(sizeof...(TArgs) >= 2 && sizeof...(TArgs) < sizeof...(TOptions)) && (OptionPart<TArgs, TOptions...> && ...) && (common::util::concepts::has_unique_derivative_v<TOptions, TArgs...> && ...) &&
-                    (std::move_constructible<TOptions> && ...)
+            requires(sizeof...(TArgs) >= 2 && sizeof...(TArgs) < sizeof...(TOptions)) && (OptionPart<TArgs, TOptions...> && ...) &&
+                    (common::util::concepts::has_unique_derivative_v<TOptions, TArgs...> && ...) && (std::move_constructible<TOptions> && ...)
         explicit OptionsBuilder(TArgs &&...args) : OptionsBuilder(OptionsBuilder<std::remove_cvref_t<TArgs>...>(std::forward<TArgs>(args)...)) {}
 
         /** Gets an option by type */
@@ -96,7 +92,9 @@ namespace lodestone::conversion::io::options {
         template <Option T> static constexpr bool contains() { return std::derived_from<OptionsBuilder, T>; }
 
         /** @returns A new builder with the given options added */
-        template <Option... TAddedOptions> auto with(TAddedOptions &&...opts) const { return OptionsBuilder<TOptions..., std::remove_cvref_t<TAddedOptions>...>(this->get<TOptions>()..., std::forward<TAddedOptions>(opts)...); }
+        template <Option... TAddedOptions> auto with(TAddedOptions &&...opts) const {
+            return OptionsBuilder<TOptions..., std::remove_cvref_t<TAddedOptions>...>(this->get<TOptions>()..., std::forward<TAddedOptions>(opts)...);
+        }
 
         /** @returns A new builder with the given options added, or the same builder if the option already exists */
         template <Option TAddedOptions> auto withIfNotPresent(TAddedOptions &&opt) const {
@@ -115,7 +113,7 @@ namespace lodestone::conversion::io::options {
         }
 
         /** Performs the given action on option of type T */
-        template <Option T, std::invocable<T&> TAction>
+        template <Option T, std::invocable<T &> TAction>
             requires std::derived_from<OptionsBuilder, T>
         OptionsBuilder &transform(TAction &&action) {
             std::invoke(std::forward<TAction>(action), this->get<T>());
@@ -124,7 +122,9 @@ namespace lodestone::conversion::io::options {
     };
 
     /** Used for chaining builders */
-    template <Option... TLeftOptions, Option... TRightOptions> auto operator|(const OptionsBuilder<TLeftOptions...> &lhs, const OptionsBuilder<TRightOptions...> &rhs) { return lhs.with(rhs.template get<TRightOptions>()...); }
+    template <Option... TLeftOptions, Option... TRightOptions> auto operator|(const OptionsBuilder<TLeftOptions...> &lhs, const OptionsBuilder<TRightOptions...> &rhs) {
+        return lhs.with(rhs.template get<TRightOptions>()...);
+    }
 
     template <Option... TOptions> OptionsBuilder(TOptions &&...) -> OptionsBuilder<std::remove_cvref_t<TOptions>...>;
 } // namespace lodestone::conversion::io::options

@@ -8,11 +8,11 @@
 
 #include <Lodestone.Minecraft.Common/player/MinecraftPlayer.h>
 
-namespace lodestone::minecraft::java::alpha::player {
+namespace lodestone::minecraft::java::support::alpha {
     class AlphaPlayer final : public common::player::MinecraftPlayer {
       public:
         explicit AlphaPlayer(const std::string &name);
     };
-} // namespace lodestone::minecraft::java::alpha::player
+} // namespace lodestone::minecraft::java::support::alpha
 
 #endif // LODESTONE_JAVA_ALPHAPLAYER_H

@@ -5,16 +5,14 @@
 #define LODESTONE_MCREGIONREGION_H
 #include <Lodestone.Minecraft.Common/region/Region.h>
 
-namespace lodestone::minecraft::java::mcregion::region {
+namespace lodestone::minecraft::java::support::mcregion {
     class McRegionRegion : public common::region::Region {
       public:
-        explicit McRegionRegion(const level::coords::ChunkCoordinates &coords)
-            : Region(coords) {}
+        explicit McRegionRegion(const level::coords::ChunkCoordinates &coords) : Region(coords) {}
 
         std::string getFilename() const;
-        static level::coords::ChunkCoordinates
-        getCoordsFromFilename(const std::string &name);
+        static level::coords::ChunkCoordinates getCoordsFromFilename(const std::string &name);
     };
-} // namespace lodestone::minecraft::java::mcregion::region
+} // namespace lodestone::minecraft::java::support::mcregion
 
 #endif // LODESTONE_MCREGIONREGION_H

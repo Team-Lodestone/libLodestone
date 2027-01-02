@@ -3,4 +3,4 @@
 //
 #include "Lodestone.Minecraft.Java/support/mcregion/McRegionChunk.h"
 
-namespace lodestone::minecraft::java::mcregion {}
+namespace lodestone::minecraft::java::support::mcregion {}
