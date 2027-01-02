@@ -9,7 +9,7 @@
 
 namespace lodestone::level::entity {
     class WorldSpaceObject {
-    public:
+      public:
         WorldSpaceObject();
         virtual ~WorldSpaceObject() = default;
 
@@ -20,6 +20,6 @@ namespace lodestone::level::entity {
         types::Vec3d position = types::VEC3_ZERO<double>;
         types::Vec2f rotation = types::VEC2_ZERO<float>;
     };
-}
+} // namespace lodestone::level::entity
 
 #endif // LODESTONE_WORLDSPACEOBJECT_H

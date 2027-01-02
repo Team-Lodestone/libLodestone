@@ -2,50 +2,50 @@
 // Created by DexrnZacAttack on 10/14/25 using zPc-i2.
 //
 
-#include <filesystem>
-#include <iostream>
-#include <ostream>
-#include <print>
+#include "Lodestone.Tests/LodestoneTests.h"
+
+#include "Lodestone.Tests/suites/BlockInstanceTests.h"
+
+#include <TestFramework/ui/headless/HeadlessUserInterface.h>
+#include <TestFramework/ui/tui/TerminalUserInterface.h>
+
 #include <BinaryIO/Exports.h>
 #include <Lodestone.Common/LodestoneCommon.h>
 #include <Lodestone.Core/loader/NativeExtensionLoader.h>
 #include <Lodestone.Level/chunk/Chunk.h>
 #include <Lodestone.Minecraft.Java/LodestoneJava.h>
+#include <filesystem>
 
-#include "Lodestone.Tests/util.h"
-#include "Lodestone.Tests/tests/AlphaTests.h"
-#include "Lodestone.Tests/tests/BetaTests.h"
-#include "Lodestone.Tests/tests/ClassicTests.h"
-#include "Lodestone.Tests/tests/IndevTests.h"
-#include "Lodestone.Tests/tests/Infdev624Tests.h"
-#include "Lodestone.Tests/tests/InfdevTests.h"
-#include "Lodestone.Tests/tests/PreclassicTests.h"
-#include "Lodestone.Tests/tests/ReleaseTests.h"
+#include "Lodestone.Tests/suites/ParserTests.h"
+#include "Lodestone.Tests/suites/conversion/ConversionTests.h"
+#include <TestFramework/TestFramework.h>
 
 int main(const int argc, char **argv) {
-    LOG_INFO(lodestone::common::lodestone_get_library_string());
-    LOG_INFO(bio::bio_get_library_string());
+    using lodestone::tests::LOGGER;
+
+    LOGGER->info(lodestone::common::lodestone_get_library_string());
+    LOGGER->info(bio::bio_get_library_string());
 
     lodestone::core::loader::NativeExtensionLoader l("./extensions", lodestone::core::Lodestone::getInstance());
-    l.extensionLoadedEvent += [](const lodestone::core::LodestoneExtension *ext) {
-        std::print("Initialized extension '{}' {}\n", ext->getIdentifier(), ext->getVersion().toString());
-    };
+    l.extensionLoadedEvent +=
+        [](const lodestone::core::LodestoneExtension *ext) { LOGGER->info("Initialized extension '{}' {}\n", ext->getIdentifier(), ext->getVersion().to_string()); };
 
     l.loadExtension(lodestone::minecraft::java::lodestoneInit);
 
-    std::filesystem::create_directories(lodestone::tests::util::INPUT_FOLDER);
-    std::filesystem::create_directories(lodestone::tests::util::OUTPUT_FOLDER);
+    std::filesystem::create_directories(lodestone::tests::INPUT_FOLDER);
+    std::filesystem::create_directories(lodestone::tests::OUTPUT_FOLDER);
 
-    const auto tfw = tfw::TestFramework::initFromArgs(argc, argv);
+    tfw::ui::util::UserInterfaceRegistry registry;
+    registry.addDefault<tfw::ui::headless::HeadlessUserInterface>();
+    registry.add<tfw::ui::tui::TerminalUserInterface>();
 
-    ADD_TESTS(RUN_PRECLASSIC_TESTS, lodestone::tests::test::PreclassicTests::add);
-    ADD_TESTS(RUN_CLASSIC_TESTS, lodestone::tests::test::ClassicTests::add);
-    ADD_TESTS(RUN_INDEV_TESTS, lodestone::tests::test::IndevTests::add);
-    ADD_TESTS(RUN_INFDEV_TESTS, lodestone::tests::test::InfdevTests::add);
-    ADD_TESTS(RUN_INFDEV624_TESTS, lodestone::tests::test::Infdev624Tests::add);
-    ADD_TESTS(RUN_ALPHA_TESTS, lodestone::tests::test::AlphaTests::add);
-    ADD_TESTS(RUN_BETA_TESTS, lodestone::tests::test::BetaTests::add);
-    ADD_TESTS(RUN_RELEASE_TESTS, lodestone::tests::test::ReleaseTests::add);
+    const auto tfw = tfw::TestFramework::initFromArgs(argc, argv, registry);
+    const auto &mgr = tfw->testManager();
+    auto *suite = mgr.rootSuite();
+
+    suite->addSuite<lodestone::tests::tests::ConversionTests>();
+    suite->addSuite<PARSER_TEST_SUITE, lodestone::tests::suites::ParserTests>();
+    suite->addSuite<BLOCK_INSTANCE_TEST_SUITE, lodestone::tests::suites::BlockInstanceTests>();
 
     tfw->run();
 

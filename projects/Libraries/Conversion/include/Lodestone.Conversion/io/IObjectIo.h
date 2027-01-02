@@ -10,8 +10,8 @@ namespace lodestone::conversion::io {
     struct IObjectIO : types::ReadableAdapter, types::WritableAdapter {
         constexpr IObjectIO() = default;
 
-        ~IObjectIO() override = default;
+        constexpr ~IObjectIO() override = default;
     };
-}
+} // namespace lodestone::conversion::io
 
 #endif // LODESTONE_IOBJECTIO_H

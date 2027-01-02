@@ -11,8 +11,8 @@ namespace lodestone::conversion::io::options::fs::file {
     struct FileWriterOptions : IOptions {
         std::ostream &output;
 
-        FileWriterOptions(std::ostream &output) : output(output) {}
+        explicit(false) FileWriterOptions(std::ostream &output) : output(output) {}
     };
-}
+} // namespace lodestone::conversion::io::options::fs::file
 
 #endif // LODESTONE_FILEWRITEROPTIONS_H

@@ -6,63 +6,71 @@
 
 #include "Lodestone.Level/block/BlockRegistry.h"
 #include "Lodestone.Level/properties/AbstractProperty.h"
+#include "Lodestone.Level/properties/TemplatedProperty.h"
+
+#include <generator>
 #include <gtl/phmap.hpp>
 #include <string>
+#include <utility>
 
 namespace lodestone::level::block {
     class Block;
 }
 
 namespace lodestone::level::block::instance {
+    using PropertyPair = std::pair<const common::registry::Identifier &, std::shared_ptr<const level::properties::AbstractProperty>>;
+    using BlockProperties = map_t<common::registry::Identifier, std::shared_ptr<const level::properties::AbstractProperty>>;
+
     /** Wraps a block with runtime-modifiable properties */
-    class BlockInstance
-        : public lodestone::common::string::StringSerializable {
+    class BlockInstance : public lodestone::common::string::StringSerializable {
       public:
-        static const map_t<common::registry::Identifier, level::properties::AbstractProperty *>
-            EMPTY_PROPERTIES;
+        static const BlockProperties EMPTY_PROPERTIES;
 
-        BlockInstance(const Block *block) : m_block(block) {};
-
-        ~BlockInstance() override;
-
-        explicit BlockInstance(const common::registry::Identifier *id)
-            : BlockInstance(BlockRegistry::getInstance().getBlock(id)) {};
-
+        explicit(false) BlockInstance(const Block *block) : m_block(block) {}
+        explicit BlockInstance(const common::registry::Identifier *id) : BlockInstance(BlockRegistry::getInstance().getBlock(id)) {}
         BlockInstance() : BlockInstance(BlockRegistry::s_defaultBlock) {}
 
-        const map_t<common::registry::Identifier, level::properties::AbstractProperty *> &
-        getProperties() const;
+        BlockInstance(const BlockInstance &) = default;
+        BlockInstance &operator=(const BlockInstance &) = default;
+        BlockInstance(BlockInstance &&) noexcept = default;
+        BlockInstance &operator=(BlockInstance &&) noexcept = default;
+        ~BlockInstance() override = default;
+
+        std::generator<PropertyPair> properties() const;
+
+        bool propertiesEmpty() const noexcept;
+        std::size_t propertyCount() const noexcept;
 
         virtual bool hasProperty(const common::registry::Identifier &id) const;
+        virtual std::shared_ptr<const level::properties::AbstractProperty> getProperty(const common::registry::Identifier &id) const;
+        virtual void setProperty(const common::registry::Identifier &id, std::shared_ptr<const level::properties::AbstractProperty> property);
 
-        virtual const level::properties::AbstractProperty *
-        getProperty(const common::registry::Identifier &id) const;
+        template <typename T>
+            requires(!std::convertible_to<T, std::shared_ptr<const level::properties::AbstractProperty>>)
+        void setProperty(const common::registry::Identifier &id, T property) {
+            setProperty(id, std::static_pointer_cast<const level::properties::AbstractProperty>(
+                                std::make_shared<properties::TemplatedProperty<std::decay_t<T>>>(std::forward<T>(property))));
+        }
+
+        virtual std::shared_ptr<const level::properties::AbstractProperty> operator[](const common::registry::Identifier &id) const;
 
         const Block *getBlock() const { return m_block; }
 
-        virtual void setProperty(const common::registry::Identifier &id,
-                                 level::properties::AbstractProperty *property);
-
-        virtual const level::properties::AbstractProperty *
-        operator[](const common::registry::Identifier &id) const;
-
-        bool operator==(const BlockInstance &b) const {
-            return m_block == b.m_block && m_properties == b.m_properties;
-        }
+        bool operator==(const BlockInstance &b) const;
 
         std::string toString() const override {
             if (this->m_block)
-                return std::format("BlockInstance[block={}]",
-                                   m_block->getID()->getString());
+                return std::format("BlockInstance[block={}]", m_block->getID()->getString());
 
             return "BlockInstance";
         };
 
       private:
-        const Block *m_block = nullptr;
-        map_t<common::registry::Identifier, level::properties::AbstractProperty *> *m_properties =
-            nullptr;
+        const Block *m_block;
+        std::shared_ptr<BlockProperties> m_properties = nullptr;
     };
-} // namespace lodestone::level::block::properties
+
+    inline const BlockProperties BlockInstance::EMPTY_PROPERTIES{};
+} // namespace lodestone::level::block::instance
 
 #endif // LODESTONE_BLOCKSTATE_H

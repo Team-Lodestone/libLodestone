@@ -3,7 +3,7 @@ project(Lodestone VERSION 1.0.0)
 
 # after we hit full 1.0.0, we should version all 4 libs.
 set(PROJECT_VERSION_DEV 57) # used for dev versions, otherwise blank
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 23)
 
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
@@ -19,25 +19,25 @@ if (NOT TARGET bio)
     )
 
     FetchContent_MakeAvailable(bio)
-endif()
+endif ()
 
 # GTL
 include(FetchContent)
 FetchContent_Declare(
         gtl
         GIT_REPOSITORY https://github.com/greg7mdp/gtl.git
-        GIT_TAG        main
+        GIT_TAG main
 )
 FetchContent_MakeAvailable(gtl)
 
 if (NOT TARGET zlib)
     FetchContent_Declare(
-        zlib
-        GIT_REPOSITORY "https://github.com/madler/zlib.git"
-        FIND_PACKAGE_ARGS NAMES ZLIB
+            zlib
+            GIT_REPOSITORY "https://github.com/madler/zlib.git"
+            FIND_PACKAGE_ARGS NAMES ZLIB
     )
     FetchContent_MakeAvailable(zlib)
-endif()
+endif ()
 
 #add_library(ZLIB::ZLIB ALIAS zlibstatic)
 
@@ -56,28 +56,9 @@ add_subdirectory(Common)
 add_subdirectory(Level)
 add_subdirectory(Conversion)
 
-set(VERSIONS
-        MAJOR
-        MINOR
-        PATCH
-        DEV
-)
-
-foreach(k IN LISTS VERSIONS)
-    if (DEFINED PROJECT_VERSION_${k})
-        target_compile_definitions(Lodestone.Common PUBLIC
-                LODESTONE_${k}_VERSION=${PROJECT_VERSION_${k}}
-        )
-    else()
-        target_compile_definitions(Lodestone.Common PUBLIC
-                LODESTONE_${k}_VERSION=-1
-        )
-    endif()
-endforeach ()
-
-if (DEFINED PROJECT_VERSION_DEV)
-    set(PROJECT_VERSION_SUFFIX -dev.${PROJECT_VERSION_DEV})
-endif()
+addVersionDefinitions(Lodestone.Common LODESTONE)
+addVersionPart(PROJECT_VERSION_DEV_SUFFIX "-" "dev" "${PROJECT_VERSION_DEV}")
+addVersionPart(PROJECT_VERSION_GIT_SUFFIX "+" "${LODESTONE_GIT_HASH}")
 
 # DEFINITIONS
 target_compile_definitions(Lodestone.Common PUBLIC
@@ -85,7 +66,9 @@ target_compile_definitions(Lodestone.Common PUBLIC
         LODESTONE_COMPILER_NAME="${CMAKE_CXX_COMPILER_ID}"
         LODESTONE_PLATFORM_NAME="${CMAKE_SYSTEM_NAME}"
         LODESTONE_PLATFORM_ARCH="${CMAKE_SYSTEM_PROCESSOR}"
-        LODESTONE_VERSION="${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}.${PROJECT_VERSION_PATCH}${PROJECT_VERSION_SUFFIX}"
+        LODESTONE_GIT_HASH="${LODESTONE_GIT_HASH}"
+        LODESTONE_DEV_VERSION_STR="${PROJECT_VERSION_DEV_SUFFIX_RAW}"
+        LODESTONE_VERSION="${PROJECT_VERSION}${PROJECT_VERSION_DEV_SUFFIX}${PROJECT_VERSION_GIT_SUFFIX}"
 )
 
 add_custom_target(Lodestone.Libraries ALL DEPENDS

@@ -8,13 +8,9 @@
 namespace lodestone::level::item::block {
     class BlockItem final : public Item {
       public:
-        constexpr BlockItem(const common::registry::Identifier *id,
-                            const level::block::Block *block)
-            : Item(id, nullptr, 64), m_block(block) {};
+        constexpr BlockItem(const common::registry::Identifier *id, const level::block::Block *block) : Item(id, nullptr, 64), m_block(block) {};
 
-        constexpr const level::block::Block *getBlock() const {
-            return m_block;
-        };
+        constexpr const level::block::Block *getBlock() const { return m_block; };
 
       private:
         const lodestone::level::block::Block *m_block;

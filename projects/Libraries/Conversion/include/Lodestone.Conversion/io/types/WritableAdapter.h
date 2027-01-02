@@ -6,11 +6,11 @@
 
 namespace lodestone::conversion::io::types {
     class WritableAdapter {
-    public:
-        virtual ~WritableAdapter() = default;
+      public:
+        constexpr virtual ~WritableAdapter() = default;
 
-        virtual void baseWrite(void *obj, void *options) const = 0;
+        virtual lodestone::common::safety::Status<> baseWrite(void *obj, void *options) const = 0;
     };
-}
+} // namespace lodestone::conversion::io::types
 
 #endif // LODESTONE_WRITABLEADAPTER_H

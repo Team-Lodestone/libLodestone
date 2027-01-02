@@ -11,8 +11,8 @@ namespace lodestone::conversion::io::options::fs {
     struct FilesystemPathOptions : public IOptions {
         std::filesystem::path path;
 
-        FilesystemPathOptions(const std::filesystem::path &path) : path(path) {}
+        explicit(false) FilesystemPathOptions(const std::filesystem::path &path) : path(path) {}
     };
-}
+} // namespace lodestone::conversion::io::options::fs
 
 #endif // LODESTONE_FILESYSTEMPATHOPTIONS_H

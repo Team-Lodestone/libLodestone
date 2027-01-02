@@ -54,6 +54,10 @@ namespace lodestone::minecraft::common::block {
         ADD_BLOCK(GRAY_WOOL, "gray_wool");
         ADD_BLOCK(LIGHT_GRAY_WOOL, "light_gray_wool");
         ADD_BLOCK(WHITE_WOOL, "white_wool");
+        ADD_BLOCK(GREEN_WOOL, "green_wool");
+        ADD_BLOCK(BLUE_WOOL, "blue_wool");
+        ADD_BLOCK(BROWN_WOOL, "brown_wool");
+        ADD_BLOCK(BLACK_WOOL, "black_wool");
         // endregion
         // region PLANTS
         ADD_BLOCK(DANDELION, "dandelion");
@@ -83,6 +87,8 @@ namespace lodestone::minecraft::common::block {
         ADD_BLOCK(QUARTZ_PILLAR, "quartz_pillar");
         ADD_BLOCK(CRATE, "crate"); // cpe exclusive
         ADD_BLOCK(STONE_BRICKS, "stone_bricks");
+        ADD_BLOCK(CHISELED_STONE_BRICKS, "chiseled_stone_bricks");
+        ADD_BLOCK(REDSTONE_LAMP, "redstone_lamp");
         ADD_BLOCK(TORCH, "torch");
         ADD_BLOCK(CHEST,
                   "chest"); // mmm tile entity, how do we want to do this?
@@ -123,6 +129,10 @@ namespace lodestone::minecraft::common::block {
         ADD_BLOCK(NETHER_PORTAL, "nether_portal");
         ADD_BLOCK(BIRCH_LEAVES, "birch_leaves");
         ADD_BLOCK(BIRCH_LOG, "birch_log");
+        ADD_BLOCK(SPRUCE_LOG, "spruce_log");
+        ADD_BLOCK(JUNGLE_LOG, "jungle_log");
+        ADD_BLOCK(SPRUCE_LEAVES, "spruce_log");
+        ADD_BLOCK(JUNGLE_LEAVES, "jungle_leaves");
         ADD_BLOCK(CAKE, "cake");
         ADD_BLOCK(DISPENSER, "dispenser");
         ADD_BLOCK(LAPIS_BLOCK, "lapis_block");
@@ -133,8 +143,8 @@ namespace lodestone::minecraft::common::block {
         ADD_BLOCK(PETRIFIED_OAK_SLAB, "petrified_oak_slab");
         ADD_BLOCK(SANDSTONE_SLAB, "sandstone_slab");
         ADD_BLOCK(SEAMLESS_STONE_SLAB,
-                  "seamless_stone_slab"); // apparently took like 50 metadata
-                                          // values, fun!
+                  "seamless_stone_slab");                  // apparently took like 50 metadata
+                                                           // values, fun!
         ADD_BLOCK(APRIL_FOOLS_CHEST, "april_fools_chest"); // locked chest
         ADD_BLOCK(BIRCH_SAPLING, "birch_sapling");
         ADD_BLOCK(COBWEB, "cobweb");

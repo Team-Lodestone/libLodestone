@@ -8,8 +8,6 @@
 
 #include <Lodestone.Common/registry/Identifier.h>
 
-
-
 #include "Lodestone.Level/properties/definition/ObjectDefinition.h"
 
 namespace lodestone::level::block {
@@ -20,22 +18,16 @@ namespace lodestone::level::item {
     // cant wait to make io for this mmmmm
     class Item : public common::string::StringSerializable {
       public:
-        explicit constexpr Item(
-            const lodestone::common::registry::Identifier *id, const properties::definition::ObjectDefinition *definition,
-            const int maxStack = 64)
+        explicit constexpr Item(const lodestone::common::registry::Identifier *id, const properties::definition::ObjectDefinition *definition, const int maxStack = 64)
             : m_id(id), m_maxStack(maxStack), m_definition(definition) {};
 
         constexpr ~Item() override = default;
 
-        constexpr const lodestone::common::registry::Identifier *getID() const {
-            return m_id;
-        };
+        constexpr const lodestone::common::registry::Identifier *getID() const { return m_id; };
 
         constexpr std::string getIDString() const { return m_id->getString(); };
 
-        std::string toString() const override {
-            return std::format("Item[id={}]", *m_id);
-        };
+        std::string toString() const override { return std::format("Item[id={}]", *m_id); };
 
         constexpr int getMaxStack() const { return m_maxStack; }
 

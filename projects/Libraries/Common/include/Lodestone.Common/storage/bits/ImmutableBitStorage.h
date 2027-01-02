@@ -17,6 +17,6 @@ namespace lodestone::common::storage::bits {
         int getNibble(unsigned int x, unsigned int y, unsigned int z) const override;
         void setNibble(unsigned int x, unsigned int y, unsigned int z, unsigned int value) override;
     };
-} // namespace lodestone::level::types
+} // namespace lodestone::common::storage::bits
 
 #endif // LODESTONE_IMMUTABLEBITSTORAGE_H

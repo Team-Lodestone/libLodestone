@@ -13,6 +13,6 @@ namespace lodestone::minecraft::common::conversion::io::options {
 
         McRegionOptions(const region::RegionCompression &compression) : compression(compression) {}
     };
-}
+} // namespace lodestone::minecraft::common::conversion::io::options
 
 #endif // LODESTONE_CHUNKOPTIONS_H

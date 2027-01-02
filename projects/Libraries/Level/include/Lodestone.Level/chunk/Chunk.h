@@ -4,9 +4,9 @@
 #ifndef LODESTONE_CHUNK_H
 #define LODESTONE_CHUNK_H
 
-#include <Lodestone.Common/util/IHasDerivedTypes.h>
 #include "Lodestone.Level/block/instance/BlockInstance.h"
 #include <Lodestone.Common/Constants.h>
+#include <Lodestone.Common/util/IHasDerivedTypes.h>
 
 #include "Lodestone.Level/block/BlockRegistry.h"
 #include "Lodestone.Level/chunk/section/ImmutableSection.h"
@@ -22,8 +22,7 @@ namespace lodestone::level::chunk {
 namespace lodestone::level::chunk {
     enum class ChunkType { LevelChunk, ImmutableChunk };
 
-    class LODESTONE_API Chunk
-        : public lodestone::common::string::StringSerializable, public properties::ReflectiveProperties, public common::util::IHasDerivedTypes<ChunkType> {
+    class LODESTONE_API Chunk : public lodestone::common::string::StringSerializable, public properties::ReflectiveProperties, public common::util::IHasDerivedTypes<ChunkType> {
       public:
         static constexpr int TOTAL_CHUNK_2D_SIZE = common::constants::CHUNK_WIDTH * common::constants::CHUNK_DEPTH;
 
@@ -36,7 +35,7 @@ namespace lodestone::level::chunk {
             return std::format("Chunk");
         };
 
-        Chunk(const coords::ChunkCoordinates &coords, ChunkContainer *container = nullptr);
+        explicit(false) Chunk(const coords::ChunkCoordinates &coords, ChunkContainer *container = nullptr);
 
         ~Chunk() override;
 
@@ -61,32 +60,27 @@ namespace lodestone::level::chunk {
 
         virtual const int16_t *getHeightmap() const;
 
-        virtual const block::instance::BlockInstance &getBlock(int localX, int y,
-                                                             int localZ) const = 0;
+        virtual const block::instance::BlockInstance &getBlock(int localX, int y, int localZ) const = 0;
 
         /** Sets a block at the given X, Y, and Z coordinates.
          *
          * Also updates the blockmap and heightmap
          */
-        virtual void setBlock(block::instance::BlockInstance &&block, int localX,
-                              int y, int localZ) = 0;
+        virtual void setBlock(block::instance::BlockInstance &&block, int localX, int y, int localZ) = 0;
 
         /** Sets a block at the given X, Y, and Z coordinates.
          *
          * Does not update blockmap
          */
-        virtual void setBlockRaw(block::instance::BlockInstance &&block,
-                                 int localX, int y, int localZ) = 0;
+        virtual void setBlockRaw(block::instance::BlockInstance &&block, int localX, int y, int localZ) = 0;
 
         virtual int16_t getHeightAt(int localX, int localZ) const;
 
         virtual void setHeightAt(int16_t height, int localX, int localZ);
 
-        virtual const block::instance::BlockInstance &
-        getBlockAtHeight(int localX, int localZ) const;
+        virtual const block::instance::BlockInstance &getBlockAtHeight(int localX, int localZ) const;
 
-        virtual void setBlockAtHeight(block::instance::BlockInstance &&block,
-                                        int localX, int localZ);
+        virtual void setBlockAtHeight(block::instance::BlockInstance &&block, int localX, int localZ);
 
         bool hasCoords() const;
 
@@ -122,7 +116,7 @@ namespace lodestone::level::chunk {
          *
          * Each x and z coord corresponds to the Y coordinate above the topmost block(height)
          */
-        int16_t *m_heightMap = new int16_t[TOTAL_CHUNK_2D_SIZE] {};
+        int16_t *m_heightMap = new int16_t[TOTAL_CHUNK_2D_SIZE]{};
 
         // TODO or maybe these should be held in Level with references to them from Chunk
         // map_t<Vec3i, TileEntity> mTileEntities;

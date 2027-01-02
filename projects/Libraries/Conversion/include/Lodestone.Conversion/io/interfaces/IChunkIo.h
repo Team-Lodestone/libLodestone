@@ -6,8 +6,7 @@
 #include "Lodestone.Conversion/io/IObjectIo.h"
 
 namespace lodestone::conversion::io::interfaces {
-    class IChunkIO : virtual public IObjectIO {
-    };
-}
+    class IChunkIO : virtual public IObjectIO {};
+} // namespace lodestone::conversion::io::interfaces
 
 #endif // LODESTONE_ICHUNKIO_H

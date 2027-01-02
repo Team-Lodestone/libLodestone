@@ -3,40 +3,34 @@
 //
 #ifndef LODESTONE_UTIL_H
 #define LODESTONE_UTIL_H
-#include <cstring>
+
+#include <cstddef>
 
 namespace lodestone::common::util {
-    class Util {
-    public:
-        Util() = delete;
 
-#define SWITCH_STRING(s) switch(lodestone::common::util::Math::fnv1a64(s))
+#define SWITCH_STRING(s) switch (lodestone::common::util::math::fnv1a64(s))
 
-        static constexpr bool strcmpConstexpr(const char *lhs, const char *rhs) {
-            while (*lhs || *rhs) {
-                if (*lhs++ != *rhs++)
-                    return false;
-            }
-
-            return true;
+    constexpr bool strcmpConstexpr(const char *lhs, const char *rhs) {
+        while (*lhs || *rhs) {
+            if (*lhs++ != *rhs++)
+                return false;
         }
 
-        static constexpr size_t strlenConstexpr(const char *s) {
-            size_t l = 0;
-            while (*s++) {
-                ++l;
-            }
+        return true;
+    }
 
-            return l;
+    constexpr size_t strlenConstexpr(const char *s) {
+        size_t l = 0;
+        while (*s++) {
+            ++l;
         }
 
-        template <size_t Len>
-        static consteval size_t strlenCompileTime(const char (&)[Len]) {
-            return Len-1;
-        }
+        return l;
+    }
 
-        static unsigned long long getCurrentTimeMillis();
-    };
-}
+    template <std::size_t Len> consteval size_t strlenCompileTime(const char (&)[Len]) { return Len - 1; }
+
+    unsigned long long getCurrentTimeMillis();
+} // namespace lodestone::common::util
 
 #endif // LODESTONE_UTIL_H

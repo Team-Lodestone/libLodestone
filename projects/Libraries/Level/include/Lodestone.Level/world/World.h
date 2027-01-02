@@ -18,85 +18,59 @@ namespace lodestone::conversion::world {
 }
 
 namespace lodestone::level::world {
-    class World : public common::string::StringSerializable,
-                  public properties::ReflectiveProperties {
+    class World : public common::string::StringSerializable, public properties::ReflectiveProperties {
       public:
-        class Dimension {
+        class LevelIdentifiers {
             // just a class full of constants for now
           public:
-            static constexpr const common::registry::Identifier
-                OVERWORLD = {"lodestone", "overworld"};
-            static constexpr const common::registry::Identifier
-                NETHER = {"lodestone", "nether"};
-            static constexpr const common::registry::Identifier END =
-                {"lodestone", "end"};
-            static constexpr const common::registry::Identifier
-                UNKNOWN = {"lodestone",
-                           "unknown"}; // todo we can make level type registry
+            static constexpr const common::registry::Identifier PRIMARY = {"lodestone", "primary"};
+            static constexpr const common::registry::Identifier NETHER = {"lodestone", "nether"};
+            static constexpr const common::registry::Identifier END = {"lodestone", "end"};
+            static constexpr const common::registry::Identifier UNKNOWN = {"lodestone", "unknown"}; // todo we can make level type registry
         };
 
         explicit World(const std::string &name = "New World") : m_name(name) {}
 
-        World(std::unique_ptr<Level> overworldLevel,
-              const std::string &name = "New World")
-            : World(name) {
-            this->addLevel(Dimension::OVERWORLD, std::move(overworldLevel));
+        explicit World(std::unique_ptr<Level> primaryLevel, const std::string &name = "New World") : World(name) {
+            this->addLevel(LevelIdentifiers::PRIMARY, std::move(primaryLevel));
         }
 
-        World(const std::string &name,
-              map_t<common::registry::Identifier,
-                    std::unique_ptr<Level>> &&levels)
-            : m_name(std::move(name)), m_levels(std::move(levels)) {}
+        World(const std::string &name, map_t<common::registry::Identifier, std::unique_ptr<Level>> &&levels) : m_name(std::move(name)), m_levels(std::move(levels)) {}
 
         // TODO world constructor with abstract generator class that provides level
 
-        const map_t<common::registry::Identifier,
-                    std::unique_ptr<Level>> &
-        getLevels() const;
+        const map_t<common::registry::Identifier, std::unique_ptr<Level>> &getLevels() const;
 
-        Level *addLevel(const common::registry::Identifier &id,
-                        std::unique_ptr<Level> level);
-        Level *
-        getLevel(const common::registry::Identifier &id) const;
+        Level *addLevel(const common::registry::Identifier &id, std::unique_ptr<Level> level);
+        Level *getLevel(const common::registry::Identifier &id) const;
         void removeLevel(const common::registry::Identifier &id);
         bool hasLevel(const common::registry::Identifier &id) const;
 
-        std::string toString() const override {
-            return std::format("World[name={}]", this->getName());
-        };
+        std::string toString() const override { return std::format("World[name={}]", this->getName()); };
 
         std::string getName() const;
         void setName(const std::string &n);
 
         virtual Level *getDefaultLevel() const;
 
-        const map_t<std::string, std::unique_ptr<entity::Player>> &
-        getPlayers() const;
+        const map_t<std::string, std::unique_ptr<entity::Player>> &getPlayers() const;
         size_t getPlayerCount() const;
 
-        entity::Player *addPlayer(std::unique_ptr<entity::Player> player,
-                                  bool resetCoords = true);
+        entity::Player *addPlayer(std::unique_ptr<entity::Player> player, bool resetCoords = true);
         entity::Player *getPlayer(const std::string &id) const;
         std::unique_ptr<entity::Player> removePlayer(const std::string &id);
         bool hasPlayer(const std::string &id) const;
 
-
-        void movePlayerToLevel(const std::string &id,
-                               const common::registry::Identifier &level,
-                               const bool resetCoords = true) {
+        void movePlayerToLevel(const std::string &id, const common::registry::Identifier &level, const bool resetCoords = true) {
             const auto it = m_players.find(id);
             if (it == m_players.end())
-                throw std::runtime_error(std::format(
-                    "Attempted to move nonexistent player '{}' to level '{}'",
-                    id, level));
+                throw std::runtime_error(std::format("Attempted to move nonexistent player '{}' to level '{}'", id, level));
 
             entity::Player &plr = *it->second;
 
             Level *lvl = getLevel(level);
             if (!lvl)
-                throw std::runtime_error(std::format(
-                    "Tried to move player '{}' to nonexistent level '{}'",
-                    plr.getId(), level));
+                throw std::runtime_error(std::format("Tried to move player '{}' to nonexistent level '{}'", plr.getId(), level));
 
             plr.setLevel(lvl, resetCoords);
         }
@@ -104,9 +78,7 @@ namespace lodestone::level::world {
         void movePlayerToWorld(const std::string &id, World *target) {
             std::unique_ptr<entity::Player> plr = removePlayer(id);
             if (!plr)
-                throw std::runtime_error(std::format(
-                        "Attempted to move nonexistent player '{}' to world '{}'",
-                        id, target->toString()));
+                throw std::runtime_error(std::format("Attempted to move nonexistent player '{}' to world '{}'", id, target->toString()));
 
             target->addPlayer(std::move(plr));
         }
@@ -114,9 +86,9 @@ namespace lodestone::level::world {
         /** Gets the creation time of the world, which would be the earliest level's creation time. */
         uint64_t getCreationTime();
 
-        std::unique_ptr<properties::AbstractProperty>
-        getProperty(const std::string &name) override;
-    protected:
+        std::unique_ptr<properties::AbstractProperty> getProperty(const std::string &name) override;
+
+      protected:
         /** World name */
         std::string m_name;
 
@@ -125,8 +97,7 @@ namespace lodestone::level::world {
          * @tparam ID The level ID
          * @tparam Level The level
          */
-        map_t<common::registry::Identifier, std::unique_ptr<Level>>
-            m_levels;
+        map_t<common::registry::Identifier, std::unique_ptr<Level>> m_levels;
 
         map_t<std::string, std::unique_ptr<entity::Player>> m_players;
     };

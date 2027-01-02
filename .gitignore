@@ -48,3 +48,5 @@ cmake-**
 /projects/Utilities/Tests/input
 /projects/Utilities/Tests/output
 /profiler
+projects/Utilities/Viewer3D/
+projects/Converters/Minecraft/Java/include/Lodestone.Minecraft.Java/versioning/History.g.h

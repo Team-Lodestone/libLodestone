@@ -5,10 +5,8 @@
 #define LODESTONE_IPLAYERIO_H
 #include "Lodestone.Conversion/io/IObjectIo.h"
 
-
 namespace lodestone::conversion::io::interfaces {
-    class IPlayerIO : virtual public IObjectIO {
-    };
-}
+    class IPlayerIO : virtual public IObjectIO {};
+} // namespace lodestone::conversion::io::interfaces
 
 #endif // LODESTONE_IPLAYERIO_H

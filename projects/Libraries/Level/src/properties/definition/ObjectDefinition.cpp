@@ -5,6 +5,6 @@
 
 namespace lodestone::level::properties::definition {
     ObjectDefinition::ObjectDefinition(const common::registry::Identifier *identifier,
-    const map_t<common::registry::Identifier, properties::AbstractProperty *> &defaultProperties) : identifier(identifier), defaultProperties(defaultProperties) {
-    }
-}
+                                       const map_t<common::registry::Identifier, std::shared_ptr<const properties::AbstractProperty>> &defaultProperties)
+        : identifier(identifier), defaultProperties(defaultProperties) {}
+} // namespace lodestone::level::properties::definition

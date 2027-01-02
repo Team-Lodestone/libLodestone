@@ -13,6 +13,6 @@ namespace lodestone::minecraft::common::conversion::io::options {
 
         NbtOutputOptions(nbt::tag_compound &output) : output(output) {};
     };
-}
+} // namespace lodestone::minecraft::common::conversion::io::options
 
 #endif // LODESTONE_NBTREADEROPTIONS_H

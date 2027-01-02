@@ -7,7 +7,7 @@
 
 namespace lodestone::minecraft::common::region {
     /** A container which holds 32x32 chunks */
-    class LODESTONE_API Region : public  lodestone::level::FiniteLevel {
+    class LODESTONE_API Region : public lodestone::level::FiniteLevel {
       public:
         static constexpr lodestone::level::types::Vec2i MAX_BOUNDS = {32, 32};
 

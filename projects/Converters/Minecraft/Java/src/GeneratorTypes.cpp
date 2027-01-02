@@ -7,10 +7,8 @@
 
 namespace lodestone::minecraft::java {
 
-    const lodestone::common::registry::Identifier &
-    GeneratorTypes::generatorIdToIdentifier(const std::string &id) {
-        switch (
-            lodestone::common::util::Math::fnv1a64(id.data(), id.length())) {
+    const lodestone::common::registry::Identifier &GeneratorTypes::generatorIdToIdentifier(const std::string &id) {
+        switch (lodestone::common::util::math::fnv1a64(id.data(), id.length())) {
         default:
         case "default"_hash:
             return GeneratorTypes::DEFAULT;
@@ -21,16 +19,14 @@ namespace lodestone::minecraft::java {
         }
     }
 
-    std::string GeneratorTypes::identifierToGeneratorId(
-        const lodestone::common::registry::Identifier &id, int version) {
-        switch (lodestone::common::util::Math::fnv1a64(id.getString())) {
+    std::string GeneratorTypes::identifierToGeneratorId(const lodestone::common::registry::Identifier &id, int version) {
+        switch (lodestone::common::util::math::fnv1a64(id.getString())) {
         default:
-        case lodestone::common::util::Math::fnv1a64(GeneratorTypes::DEFAULT.getString()):
+        case lodestone::common::util::math::fnv1a64(GeneratorTypes::DEFAULT.getString()):
             return "default";
-        case lodestone::common::util::Math::fnv1a64(GeneratorTypes::FLAT.getString()):
+        case lodestone::common::util::math::fnv1a64(GeneratorTypes::FLAT.getString()):
             return "flat";
-        case lodestone::common::util::Math::fnv1a64(
-            GeneratorTypes::LARGE_BIOMES.getString()):
+        case lodestone::common::util::math::fnv1a64(GeneratorTypes::LARGE_BIOMES.getString()):
             return "largeBiomes";
         }
     }

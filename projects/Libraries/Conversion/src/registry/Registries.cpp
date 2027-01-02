@@ -2,7 +2,7 @@
  *
  * @author DexrnZacAttack
  * @date 3/7/26
- * 
+ *
  * @device zPc-i2
  *
  * @copyright Copyright (c) 2026 Team Lodestone
@@ -24,4 +24,4 @@ namespace lodestone::conversion::registry {
     LODESTONE_IMPLEMENT_REGISTRY_ALIAS(SingletonRegistry<&identifiers::CHUNK_IO_REGISTRY, const io::interfaces::IChunkIO>);
     LODESTONE_IMPLEMENT_REGISTRY_ALIAS(SingletonRegistry<&identifiers::WORLD_IO_REGISTRY, const io::interfaces::IWorldIO>);
     LODESTONE_IMPLEMENT_REGISTRY_ALIAS(SingletonRegistry<&identifiers::IO_REGISTRY, const io::interfaces::IDelegateIO>);
-}
+} // namespace lodestone::conversion::registry

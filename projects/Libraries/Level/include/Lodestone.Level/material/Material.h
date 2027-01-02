@@ -8,18 +8,14 @@
 #include <Lodestone.Common/string/StringSerializable.h>
 
 namespace lodestone::level::material {
+    // TODO we need to turn this into something better
     class Material : public common::string::StringSerializable {
       public:
-        constexpr Material(const types::Color &color) : m_color(color) {};
-
-        template <typename... Args>
-        explicit constexpr Material(Args&&... args) : m_color(std::forward<Args>(args)...) {}
+        constexpr explicit(false) Material(const types::Color &color) : m_color(color){};
 
         constexpr const types::Color &getColor() const { return m_color; }
 
-        std::string toString() const override {
-            return "Material[color=" + m_color.toString() + "]";
-        };
+        std::string toString() const override { return "Material[color=" + m_color.toString() + "]"; };
 
       private:
         const types::Color m_color;

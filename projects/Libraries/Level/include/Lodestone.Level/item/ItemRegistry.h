@@ -25,36 +25,23 @@ namespace lodestone::level::item {
 
         static ItemRegistry &getInstance();
 
-        void registerItem(const lodestone::common::registry::Identifier *id,
-                          const Item *item);
+        void registerItem(const lodestone::common::registry::Identifier *id, const Item *item);
 
         // couldn't come up with a better name
-        bool registerItemIfNonExistent(
-            const lodestone::common::registry::Identifier *id,
-            const Item *item) noexcept;
+        bool registerItemIfNonExistent(const lodestone::common::registry::Identifier *id, const Item *item) noexcept;
 
-        const Item *
-        getItem(const lodestone::common::registry::Identifier *id) const;
+        const Item *getItem(const lodestone::common::registry::Identifier *id) const;
 
-        const Item *
-        operator[](const lodestone::common::registry::Identifier *id) const;
+        const Item *operator[](const lodestone::common::registry::Identifier *id) const;
 
-        map_t<const lodestone::common::registry::Identifier *,
-              const Item *>::iterator
-        begin() {
-            return m_items.begin();
-        }
+        map_t<const lodestone::common::registry::Identifier *, const Item *>::iterator begin() { return m_items.begin(); }
 
-        map_t<const lodestone::common::registry::Identifier *,
-              const Item *>::iterator
-        end() {
-            return m_items.end();
-        }
+        map_t<const lodestone::common::registry::Identifier *, const Item *>::iterator end() { return m_items.end(); }
 
         common::event::Event<const lodestone::common::registry::Identifier *, const Item *> itemRegisteredEvent;
+
       private:
-        map_t<const lodestone::common::registry::Identifier *, const Item *>
-            m_items = {REGISTER_ITEM(&Items::NONE, nullptr)};
+        map_t<const lodestone::common::registry::Identifier *, const Item *> m_items = {REGISTER_ITEM(&Items::NONE, nullptr)};
     };
 } // namespace lodestone::level::item
 

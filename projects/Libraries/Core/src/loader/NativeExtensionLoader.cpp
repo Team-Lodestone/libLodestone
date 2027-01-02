@@ -2,7 +2,7 @@
  *
  * @author DexrnZacAttack
  * @date 3/12/26
- * 
+ *
  * @device zPc-i2
  *
  * @copyright Copyright (c) 2026 Team Lodestone
@@ -17,30 +17,18 @@
 #include "Lodestone.Core/loader/exception/LoadLibraryException.h"
 
 namespace lodestone::core::loader {
-    static constexpr std::array<std::string_view, 3> VALID_EXTENSIONS = {
-        ".so",
-        ".dylib",
-        ".dll"
-    };
-
     void NativeExtensionLoader::load() {
 #ifdef LODESTONE_BUILD_SHARED_LIBS
         if (!std::filesystem::exists(this->m_extensionsDirectory)) {
-            if (std::error_code ec; !std::filesystem::create_directories(
-                this->m_extensionsDirectory, ec)) {
-                throw std::filesystem::filesystem_error(
-                    "Couldn't create extensions folder", this->m_extensionsDirectory, ec);
+            if (std::error_code ec; !std::filesystem::create_directories(this->m_extensionsDirectory, ec)) {
+                throw std::filesystem::filesystem_error("Couldn't create extensions folder", this->m_extensionsDirectory, ec);
             }
         }
 
-        if (std::error_code ec; !std::filesystem::is_directory(
-            this->m_extensionsDirectory, ec))
-            throw std::filesystem::filesystem_error(
-                "Extensions folder path is not a directory", this->m_extensionsDirectory,
-                ec);
+        if (std::error_code ec; !std::filesystem::is_directory(this->m_extensionsDirectory, ec))
+            throw std::filesystem::filesystem_error("Extensions folder path is not a directory", this->m_extensionsDirectory, ec);
 
-        for (const auto &p: std::filesystem::directory_iterator(
-                 this->m_extensionsDirectory)) {
+        for (const auto &p : std::filesystem::directory_iterator(this->m_extensionsDirectory)) {
             if (!std::filesystem::is_regular_file(p))
                 continue;
 
@@ -49,9 +37,7 @@ namespace lodestone::core::loader {
             if (filename.starts_with("."))
                 continue;
 
-            const bool isLibrary = std::ranges::any_of(VALID_EXTENSIONS, [&](const std::string_view ext) {
-                return filename.ends_with(ext);
-            });
+            const bool isLibrary = std::ranges::any_of(VALID_EXTENSIONS, [&](const std::string_view ext) { return filename.ends_with(ext); });
 
             if (!isLibrary) {
                 continue;
@@ -74,8 +60,7 @@ namespace lodestone::core::loader {
 
             const LodestoneInit init = h.getFunction<LodestoneInit>(ENTRYPOINT);
             if (init == nullptr) {
-                std::cerr << "Library '" << p.path() <<
-                        "' does not contain entrypoint '" << ENTRYPOINT << "'" << std::endl;
+                std::cerr << "Library '" << p.path() << "' does not contain entrypoint '" << ENTRYPOINT << "'" << std::endl;
                 continue;
             }
 
@@ -88,4 +73,4 @@ namespace lodestone::core::loader {
         }
 #endif
     }
-}
+} // namespace lodestone::core::loader

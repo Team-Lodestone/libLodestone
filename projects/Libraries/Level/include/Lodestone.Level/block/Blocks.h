@@ -8,11 +8,8 @@
 
 namespace lodestone::level::block {
     struct Blocks {
-#define ADD_BLOCK(name, id)                                                    \
-    static constexpr const lodestone::common::registry::Identifier name =      \
-        lodestone::common::registry::Identifier {                              \
-        "lodestone", "block/" id                                               \
-    }
+#define ADD_BLOCK(name, id)                                                                                                                                                        \
+    static constexpr const lodestone::common::registry::Identifier name = lodestone::common::registry::Identifier { "lodestone", "block/" id }
 
         // todo we can replace with builtin EMPTY block since Air might not be what we want across games
         ADD_BLOCK(NONE, "none");

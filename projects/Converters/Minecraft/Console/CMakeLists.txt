@@ -4,7 +4,7 @@ set(PROJECT_VERSION_DEV 1) # used for dev versions, otherwise blank
 
 set(LODESTONE_PROJECT_DESCRIPTION "Minecraft: Legacy Console Edition converters")
 
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 23)
 
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
@@ -16,9 +16,9 @@ set(FILES
 
 if (BUILD_SHARED_LIBS)
     add_library(Lodestone.Minecraft.Console SHARED ${FILES})
-else()
+else ()
     add_library(Lodestone.Minecraft.Console STATIC ${FILES})
-endif()
+endif ()
 target_include_directories(Lodestone.Minecraft.Console
         PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 )
@@ -26,24 +26,18 @@ target_include_directories(Lodestone.Minecraft.Console
 target_link_libraries(Lodestone.Minecraft.Console PRIVATE Lodestone.Level Lodestone.Conversion nbt++ bio-cpp20)
 target_link_libraries(Lodestone.Minecraft.Console PUBLIC Lodestone.Core Lodestone.Minecraft.Common Lodestone.Threading)
 
-set(VERSIONS
-        MAJOR
-        MINOR
-        PATCH
-        DEV
-)
+getGitHash(LODESTONE_MINECRAFT_CONSOLE_GIT_HASH)
 
-foreach(k IN LISTS VERSIONS)
-    if (DEFINED PROJECT_VERSION_${k})
-        target_compile_definitions(Lodestone.Minecraft.Console PUBLIC
-                LODESTONE_MINECRAFT_CONSOLE_${k}_VERSION=${PROJECT_VERSION_${k}}
-        )
-    else()
-        target_compile_definitions(Lodestone.Minecraft.Console PUBLIC
-                LODESTONE_MINECRAFT_CONSOLE_${k}_VERSION=-1
-        )
-    endif()
-endforeach ()
+addVersionDefinitions(Lodestone.Minecraft.Console LODESTONE_MINECRAFT_CONSOLE)
+addVersionPart(PROJECT_VERSION_DEV_SUFFIX "-" "dev" "${PROJECT_VERSION_DEV}")
+addVersionPart(PROJECT_VERSION_GIT_SUFFIX "+" "" "${LODESTONE_MINECRAFT_JAVA_GIT_HASH}")
+
+# DEFINITIONS
+target_compile_definitions(Lodestone.Minecraft.Console PUBLIC
+        LODESTONE_MINECRAFT_CONSOLE_GIT_HASH="${LODESTONE_MINECRAFT_CONSOLE_GIT_HASH}"
+        LODESTONE_MINECRAFT_CONSOLE_DEV_VERSION_STR="${PROJECT_VERSION_DEV_SUFFIX_RAW}"
+        LODESTONE_MINECRAFT_CONSOLE_VERSION="${PROJECT_VERSION}${PROJECT_VERSION_DEV_SUFFIX}${PROJECT_VERSION_GIT_SUFFIX}"
+)
 
 option(ENABLE_RISKY_OPTIMIZATIONS "Enable risky optimizations" ON)
 if (ENABLE_RISKY_OPTIMIZATIONS STREQUAL ON)

@@ -1,0 +1,37 @@
+{
+  "name": "Release",
+  "versions": {
+    "1.0.0": { "save_format_version": 19132 },
+    "1.0.1": { "save_format_version": 19132 }, //SERVER-ONLY
+    "11w47a": { "type": "snapshot", "save_format_version": 19132  },
+    "11w48a": { "type": "snapshot", "save_format_version": 19132 },
+    "11w49a": { "type": "snapshot", "save_format_version": 19132 },
+    "11w50a": { "type": "snapshot", "save_format_version": 19132 },
+    "12w01a": { "type": "snapshot", "save_format_version": 19132 },
+    "1.1": { "save_format_version": 19132 },
+    "12w03a": { "type": "snapshot", "save_format_version": 19132 },
+    "12w04a": { "type": "snapshot", "save_format_version": 19132 },
+    "12w05a": { "type": "snapshot", "save_format_version": 19132 },
+    "12w05b": { "type": "snapshot", "save_format_version": 19132 },
+    "12w06a": { "type": "snapshot", "save_format_version": 19132 },
+    "12w07a": { "type": "snapshot", "save_format_version": 19133 }, //FORMAT CHANGE
+    "12w07b": { "type": "snapshot", "save_format_version": 19133 },
+    "12w08a": { "type": "snapshot", "save_format_version": 19133 },
+    "1.2": { "save_format_version": 19133 },
+    "1.2.1": { "save_format_version": 19133 },
+    "1.2.2": { "save_format_version": 19133 },
+    "1.2.3": { "save_format_version": 19133 },
+    "1.2.4": { "save_format_version": 19133 },
+    "1.2.5": { "save_format_version": 19133 },
+    "1.3.1": { "save_format_version": 19133 },
+    "1.3.2": { "save_format_version": 19133 },
+    "1.4.2": { "save_format_version": 19133 },
+    "1.4.4": { "save_format_version": 19133 },
+    "1.4.5": { "save_format_version": 19133 },
+    "1.4.6": { "save_format_version": 19133 },
+    "1.4.7": { "save_format_version": 19133 },
+    "1.5": { "save_format_version": 19133 },
+    "1.5.1": { "save_format_version": 19133 },
+    "1.5.2": { "save_format_version": 19133 }
+  }
+}

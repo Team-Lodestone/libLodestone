@@ -14,18 +14,17 @@ namespace lodestone::level::block::instance {
       public:
         static ImmutableBlockInstance *getInstance();
 
+        ImmutableBlockInstance(const ImmutableBlockInstance &) = delete;
+        ImmutableBlockInstance &operator=(const ImmutableBlockInstance &) = delete;
+
         bool hasProperty(const common::registry::Identifier &id) const override;
 
-        const level::properties::AbstractProperty *
-        getProperty(const common::registry::Identifier &id) const override;
+        std::shared_ptr<const properties::AbstractProperty> getProperty(const common::registry::Identifier &id) const override;
 
-        void
-        setProperty(const common::registry::Identifier &id,
-                    level::properties::AbstractProperty *property) override;
+        void setProperty(const common::registry::Identifier &id, std::shared_ptr<const properties::AbstractProperty> property) override;
 
-        const level::properties::AbstractProperty *
-        operator[](const common::registry::Identifier &id) const override;
+        std::shared_ptr<const properties::AbstractProperty> operator[](const common::registry::Identifier &id) const override;
     };
-} // namespace lodestone::level::block::properties
+} // namespace lodestone::level::block::instance
 
 #endif // LODESTONE_ImmutableBlockInstance_H

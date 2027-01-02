@@ -3,77 +3,73 @@
 //
 #ifndef LODESTONE_OPTIONPRESETS_H
 #define LODESTONE_OPTIONPRESETS_H
-#include <Lodestone.Conversion/io/options/fs/FilesystemPathOptions.h>
-#include <Lodestone.Conversion/io/options/fs/file/FileReaderOptions.h>
-#include <Lodestone.Conversion/io/options/fs/file/FileWriterOptions.h>
 #include "Lodestone.Minecraft.Common/conversion/io/options/ChunkOptions.h"
 #include "Lodestone.Minecraft.Common/conversion/io/options/NbtOutputOptions.h"
 #include "Lodestone.Minecraft.Common/conversion/io/options/NbtReaderOptions.h"
+#include <Lodestone.Conversion/io/options/fs/FilesystemPathOptions.h>
+#include <Lodestone.Conversion/io/options/fs/file/FileReaderOptions.h>
+#include <Lodestone.Conversion/io/options/fs/file/FileWriterOptions.h>
 
 #include <Lodestone.Conversion/io/options/OptionsBuilder.h>
 #include <Lodestone.Conversion/io/options/versioned/VersionedOptions.h>
 
 namespace lodestone::minecraft::common::conversion::io::options {
-    class OptionPresets {
-        OptionPresets() = delete;
-    public:
-        // I/O
-        using CommonReadOptions = lodestone::conversion::io::options::OptionsBuilder<
-            lodestone::conversion::io::options::fs::file::FileReaderOptions,
-            lodestone::conversion::io::options::versioned::VersionedOptions
-        >;
+    using lodestone::conversion::io::options::OptionsBuilder;
 
-        using CommonWriteOptions = lodestone::conversion::io::options::OptionsBuilder<
-            lodestone::conversion::io::options::fs::file::FileWriterOptions,
-            lodestone::conversion::io::options::versioned::VersionedOptions
-        >;
+    namespace presets {
+        // I/O
+        template <typename TVersion>
+            requires std::three_way_comparable<std::remove_cvref_t<TVersion>>
+        using CommonReadOptions =
+            OptionsBuilder<lodestone::conversion::io::options::fs::file::FileReaderOptions, lodestone::conversion::io::options::versioned::VersionedOptions<TVersion>>;
+
+        template <typename TVersion>
+            requires std::three_way_comparable<std::remove_cvref_t<TVersion>>
+        using CommonWriteOptions =
+            OptionsBuilder<lodestone::conversion::io::options::fs::file::FileWriterOptions, lodestone::conversion::io::options::versioned::VersionedOptions<TVersion>>;
 
         // FS
-        using CommonFilesystemOptions = lodestone::conversion::io::options::OptionsBuilder<
-            lodestone::conversion::io::options::fs::FilesystemPathOptions,
-            lodestone::conversion::io::options::versioned::VersionedOptions
-        >;
+        template <typename TVersion>
+            requires std::three_way_comparable<std::remove_cvref_t<TVersion>>
+        using CommonFilesystemOptions =
+            OptionsBuilder<lodestone::conversion::io::options::fs::FilesystemPathOptions, lodestone::conversion::io::options::versioned::VersionedOptions<TVersion>>;
 
         // NBT
-        using CommonNbtReadOptions = lodestone::conversion::io::options::OptionsBuilder<
-            NbtReaderOptions,
-            lodestone::conversion::io::options::versioned::VersionedOptions
-        >;
+        template <typename TVersion>
+            requires std::three_way_comparable<std::remove_cvref_t<TVersion>>
+        using CommonNbtReadOptions = OptionsBuilder<NbtReaderOptions, lodestone::conversion::io::options::versioned::VersionedOptions<TVersion>>;
 
-        template <typename WO = lodestone::conversion::io::options::versioned::VersionedOptions>
-        requires std::is_base_of_v<lodestone::conversion::io::options::IOptions, WO>
-        using NbtOutputWriteOptions = lodestone::conversion::io::options::OptionsBuilder<
-                 WO,
-                 NbtOutputOptions
-             >;
+        template <typename TVersion>
+            requires std::three_way_comparable<std::remove_cvref_t<TVersion>>
+        using CommonNbtFilesystemReadOptions = OptionsBuilder<NbtReaderOptions, lodestone::conversion::io::options::versioned::VersionedOptions<TVersion>,
+                                                              lodestone::conversion::io::options::fs::FilesystemPathOptions>;
 
-        using CommonNbtFilesystemReadOptions = lodestone::conversion::io::options::OptionsBuilder<
-            CommonNbtReadOptions,
-            lodestone::conversion::io::options::fs::FilesystemPathOptions
-        >;
+        template <typename WO>
+            requires std::is_base_of_v<lodestone::conversion::io::options::IOptions, WO>
+        using NbtOutputWriteOptions = OptionsBuilder<WO, NbtOutputOptions>;
 
         // Chunk
-        using CommonChunkOptions = lodestone::conversion::io::options::OptionsBuilder<
-            ChunkOptions,
-            lodestone::conversion::io::options::versioned::VersionedOptions
-        >;
+        template <typename TVersion>
+            requires std::three_way_comparable<std::remove_cvref_t<TVersion>>
+        using CommonChunkOptions = OptionsBuilder<ChunkOptions, lodestone::conversion::io::options::versioned::VersionedOptions<TVersion>>;
 
-        using CommonChunkWriteOptions = lodestone::conversion::io::options::OptionsBuilder<
-            ChunkOptions,
-            CommonWriteOptions
-        >;
+        template <typename TVersion>
+            requires std::three_way_comparable<std::remove_cvref_t<TVersion>>
+        using CommonChunkWriteOptions = OptionsBuilder<ChunkOptions, lodestone::conversion::io::options::fs::file::FileWriterOptions,
+                                                       lodestone::conversion::io::options::versioned::VersionedOptions<TVersion>>;
 
-        using CommonChunkReadOptions = lodestone::conversion::io::options::OptionsBuilder<
-            ChunkOptions,
-            CommonReadOptions
-        >;
+        template <typename TVersion>
+            requires std::three_way_comparable<std::remove_cvref_t<TVersion>>
+        using CommonChunkReadOptions = OptionsBuilder<ChunkOptions, lodestone::conversion::io::options::fs::file::FileReaderOptions,
+                                                      lodestone::conversion::io::options::versioned::VersionedOptions<TVersion>>;
 
         // Player
-        using CommonPlayerReadOptions = lodestone::conversion::io::options::OptionsBuilder<
-            CommonReadOptions,
-            lodestone::conversion::io::options::fs::FilesystemPathOptions
-        >;
-    };
-}
+        template <typename TVersion>
+            requires std::three_way_comparable<std::remove_cvref_t<TVersion>>
+        using CommonPlayerReadOptions =
+            OptionsBuilder<lodestone::conversion::io::options::fs::file::FileReaderOptions, lodestone::conversion::io::options::versioned::VersionedOptions<TVersion>,
+                           lodestone::conversion::io::options::fs::FilesystemPathOptions>;
+    } // namespace presets
+} // namespace lodestone::minecraft::common::conversion::io::options
 
 #endif // LODESTONE_OPTIONPRESETS_H

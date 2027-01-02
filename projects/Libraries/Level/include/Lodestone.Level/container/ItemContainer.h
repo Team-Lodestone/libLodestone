@@ -19,8 +19,7 @@ namespace lodestone::level::container {
         const item::ItemInstance *getItems() const;
 
         item::ItemInstance *getItem(int slot) const;
-        void setItem(int slot,
-                     std::unique_ptr<item::ItemInstance> item) const;
+        void setItem(int slot, std::unique_ptr<item::ItemInstance> item) const;
         bool slotHasItem(int slot) const;
 
         bool operator==(const ItemContainer &rhs) const {
@@ -28,11 +27,12 @@ namespace lodestone::level::container {
                 return false;
 
             for (size_t i = 0; i < m_count; ++i) {
-                const std::unique_ptr<item::ItemInstance>& a = m_slots[i];
-                const std::unique_ptr<item::ItemInstance>& b = rhs.m_slots[i];
+                const std::unique_ptr<item::ItemInstance> &a = m_slots[i];
+                const std::unique_ptr<item::ItemInstance> &b = rhs.m_slots[i];
 
                 if (a && b) {
-                    if (*a != *b) return false;
+                    if (*a != *b)
+                        return false;
                 } else if (!a && !b) {
                     continue;
                 } else {
@@ -49,15 +49,10 @@ namespace lodestone::level::container {
     };
 } // namespace lodestone::level::container
 
-namespace std {
-    template <>
-    struct hash<lodestone::level::container::ItemContainer> {
-        size_t operator()(
-            const lodestone::level::container::ItemContainer &s) const noexcept {
-            return std::hash<int>{}(s.getCount())
-                 ^ std::hash<const lodestone::level::item::ItemInstance *>{}(s.getItems()) << 8;
-        }
-    };
-}
+template <> struct std::hash<lodestone::level::container::ItemContainer> {
+    size_t operator()(const lodestone::level::container::ItemContainer &s) const noexcept {
+        return std::hash<int>{}(s.getCount()) ^ std::hash<const lodestone::level::item::ItemInstance *>{}(s.getItems()) << 8;
+    }
+};
 
 #endif // LODESTONE_ITEMCONTAINER_H

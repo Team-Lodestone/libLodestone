@@ -1,25 +1,13 @@
 cmake_minimum_required(VERSION VERSION 3.30)
 project(Lodestone.Conversion)
 
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 23)
 
 OPTION(USE_FALLBACK_BLOCK "Use fallback block when conversion of a block fails" ON)
 
 set(FILES
-        include/Lodestone.Conversion/block/VersionedBlockIO.h
-        include/Lodestone.Conversion/block/BlockIO.h
-        src/block/BlockIO.cpp
-        include/Lodestone.Conversion/block/data/NumericBlockData.h
-        include/Lodestone.Conversion/block/data/ClassicBlockData.h
-        src/block/data/ClassicBlockData.cpp
-        include/Lodestone.Conversion/block/data/FlattenedBlockData.h
-        src/block/data/FlattenedBlockData.cpp
         include/Lodestone.Conversion/block/data/AbstractBlockData.h
-        src/block/data/NumericBlockData.cpp
-        src/block/VersionedBlockIO.cpp
         include/Lodestone.Conversion/Identifiers.h
-        src/block/data/ExtendedNumericBlockData.cpp
-        include/Lodestone.Conversion/block/data/ExtendedNumericBlockData.h
         include/Lodestone.Conversion/registry/SimpleRegistry.h
         include/Lodestone.Conversion/registry/SimpleRegistry.tpp
         include/Lodestone.Conversion/io/AbstractObjectIo.h
@@ -43,21 +31,27 @@ set(FILES
         include/Lodestone.Conversion/io/ObjectIOs.h
         src/registry/Registries.cpp
         include/Lodestone.Conversion/io/interfaces/IDelegateIO.h
+        include/Lodestone.Conversion/pipeline/ConversionRule.h
+        include/Lodestone.Conversion/pipeline/ConversionPipeline.h
+        include/Lodestone.Conversion/pipeline/block/BlockConversionPipeline.h
+        include/Lodestone.Conversion/pipeline/ConversionRule.Rules.h
+        include/Lodestone.Conversion/registry/RegistryRelationTypes.h
+        include/Lodestone.Conversion/io/options/LoggerOptions.h
 )
 
 if (BUILD_SHARED_LIBS)
     add_library(Lodestone.Conversion SHARED ${FILES})
-else()
+else ()
     add_library(Lodestone.Conversion STATIC ${FILES})
-endif()
+endif ()
 target_include_directories(Lodestone.Conversion
         PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 )
 
 target_link_libraries(Lodestone.Conversion PUBLIC Lodestone.Common Lodestone.Level msft_proxy4::proxy)
 
-if (USE_FALLBACK_BLOCK STREQUAL ON)
-    target_compile_definitions(Lodestone.Conversion PRIVATE USE_FALLBACK_BLOCK)
+if (USE_FALLBACK_BLOCK)
+    target_compile_definitions(Lodestone.Conversion PUBLIC USE_FALLBACK_BLOCK)
 endif ()
 setupLinter(Lodestone.Conversion)
 setupDoxygen()

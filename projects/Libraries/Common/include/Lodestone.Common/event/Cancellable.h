@@ -2,7 +2,7 @@
  *
  * @author DexrnZacAttack
  * @date 3/12/26
- * 
+ *
  * @device zPc-i2
  *
  * @copyright Copyright (c) 2026 Team Lodestone
@@ -12,9 +12,9 @@
 #define LODESTONE_CANCELLABLE_H
 
 namespace lodestone::common::event {
-  struct Cancellable {
-    bool cancelled = false;
-  };
-}
+    struct Cancellable {
+        bool cancelled = false;
+    };
+} // namespace lodestone::common::event
 
 #endif // LODESTONE_CANCELLABLE_H

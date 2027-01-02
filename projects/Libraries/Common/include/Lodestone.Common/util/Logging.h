@@ -3,66 +3,35 @@
 //
 #ifndef LODESTONE_LOGGING_H
 #define LODESTONE_LOGGING_H
-#include <iostream>
 
-#ifdef CMAKE_BUILD_DEBUG
-/** Only gets the filename instead of full file path */
-#define FILE_NAME (__FILE__ + std::string(__FILE__).find_last_of("\\/") + 1)
+#include <memory>
 
-#define LOG_INFO(...)                                                          \
-    std::cout << "[" << FILE_NAME << ":" << __LINE__ << " | " << __func__      \
-              << "/INFO] " << __VA_ARGS__ << std::endl
+#include <spdlog/fmt/std.h> //dont remove adds formatting for std types
+#include <spdlog/spdlog.h>
 
-#define LOG_INFO_WIDE(...)                                                     \
-    std::wcout << L"[" << FILE_NAME << L":" << __LINE__ << L" | " << __func__  \
-               << L"/INFO] " << __VA_ARGS__ << std::endl
+namespace spdlog {
+    class logger;
+}
 
-#define LOG_WARNING(...)                                                       \
-    std::cout << "[" << FILE_NAME << ":" << __LINE__ << " | " << __func__      \
-              << "/WARN] " << __VA_ARGS__ << std::endl
+namespace lodestone::common::util::logging {
+    std::shared_ptr<spdlog::logger> get();
 
-#define LOG_WARNING_WIDE(...)                                                  \
-    std::cout << L"[" << FILE_NAME << L":" << __LINE__ << L" | " << __func__   \
-              << L"/WARN] " << __VA_ARGS__ << std::endl
-
-#define LOG_ERROR(...)                                                         \
-    std::cerr << "[" << FILE_NAME << ":" << __LINE__ << " | " << __func__      \
-              << "/ERROR] " << __VA_ARGS__ << std::endl
-
-#define LOG_ERROR_WIDE(...)                                                    \
-    std::cerr << L"[" << FILE_NAME << L":" << __LINE__ << L" | " << __func__   \
-              << L"/ERROR] " << __VA_ARGS__ << std::endl
-
-#define LOG_DEBUG(...)                                                         \
-    std::cout << "[" << FILE_NAME << ":" << __LINE__ << " | " << __func__      \
-              << "/DEBUG] " << __VA_ARGS__ << std::endl
-
-#define LOG_DEBUG_WIDE(...)                                                    \
-    std::wcout << L"[" << FILE_NAME << L":" << __LINE__ << L" | " << __func__  \
-               << L"/DEBUG] " << __VA_ARGS__ << std::endl
-
+#if SPDLOG_ACTIVE_LEVEL <= SPDLOG_LEVEL_DEBUG
+#define SPDLOG_LOGGER_DEBUG_WARN(logger, ...) SPDLOG_LOGGER_CALL(logger, spdlog::level::warn, __VA_ARGS__)
+#define SPDLOG_DEBUG_WARN(...) SPDLOG_LOGGER_DEBUG_WARN(spdlog::default_logger_raw(), __VA_ARGS__)
 #else
-
-#define LOG_INFO(...)                                                          \
-    std::cout << "[" << __func__ << "/INFO] " << __VA_ARGS__ << std::endl
-
-#define LOG_INFO_WIDE(...)                                                     \
-    std::wcout << L"[" << __func__ << L"/INFO] " << __VA_ARGS__ << std::endl
-
-#define LOG_WARNING(...)                                                       \
-    std::cout << "[" << __func__ << "/WARN] " << __VA_ARGS__ << std::endl
-
-#define LOG_WARNING_WIDE(...)                                                  \
-    std::cout << L"[" << __func__ << L"/WARN] " << __VA_ARGS__ << std::endl
-
-#define LOG_ERROR(...)                                                         \
-    std::cerr << "[" << __func__ << "/ERROR] " << __VA_ARGS__ << std::endl
-
-#define LOG_ERROR_WIDE(...)                                                    \
-    std::cerr << L"[" << __func__ << L"/ERROR] " << __VA_ARGS__ << std::endl
-
-#define LOG_DEBUG(...)
-#define LOG_DEBUG_WIDE(...)
+#define SPDLOG_LOGGER_DEBUG_WARN(logger, ...) (void)0
+#define SPDLOG_DEBUG_WARN(...) (void)0
 #endif
+
+#define LODESTONE_TRACE(...) SPDLOG_LOGGER_TRACE(::lodestone::common::util::logging::get(), __VA_ARGS__)
+#define LODESTONE_DEBUG(...) SPDLOG_LOGGER_DEBUG(::lodestone::common::util::logging::get(), __VA_ARGS__)
+#define LODESTONE_DEBUG_WARN(...) SPDLOG_LOGGER_DEBUG_WARN(::lodestone::common::util::logging::get(), __VA_ARGS__)
+#define LODESTONE_INFO(...) SPDLOG_LOGGER_INFO(::lodestone::common::util::logging::get(), __VA_ARGS__)
+#define LODESTONE_WARN(...) SPDLOG_LOGGER_WARN(::lodestone::common::util::logging::get(), __VA_ARGS__)
+#define LODESTONE_ERROR(...) SPDLOG_LOGGER_ERROR(::lodestone::common::util::logging::get(), __VA_ARGS__)
+#define LODESTONE_CRITICAL(...) SPDLOG_LOGGER_CRITICAL(::lodestone::common::util::logging::get(), __VA_ARGS__)
+
+} // namespace lodestone::common::util::logging
 
 #endif // LODESTONE_LOGGING_H

@@ -2,7 +2,7 @@
  *
  * @author DexrnZacAttack
  * @date 3/12/26
- * 
+ *
  * @device zPc-i2
  *
  * @copyright Copyright (c) 2026 Team Lodestone
@@ -19,24 +19,24 @@
 
 namespace lodestone::core::loader {
     class ExtensionLoader {
-    public:
-      using LodestoneInit = lodestone::core::LodestoneExtension *(*)(void);
-      static constexpr auto ENTRYPOINT = "lodestoneInit";
+      public:
+        using LodestoneInit = lodestone::core::LodestoneExtension *(*)(void);
+        static constexpr auto ENTRYPOINT = "lodestoneInit";
 
-      virtual ~ExtensionLoader() = default;
+        virtual ~ExtensionLoader() = default;
 
-      explicit ExtensionLoader(core::Lodestone *core);
+        explicit ExtensionLoader(core::Lodestone *core);
 
-      virtual void load() = 0;
-      virtual void loadExtension(LodestoneInit entrypoint);
+        virtual void load() = 0;
+        virtual void loadExtension(LodestoneInit entrypoint);
 
-    public:
-      common::event::CancellableEvent<const std::filesystem::path &> extensionLoadingEvent;
-      common::event::Event<core::LodestoneExtension *> extensionLoadedEvent;
+      public:
+        common::event::CancellableEvent<const std::filesystem::path &> extensionLoadingEvent;
+        common::event::Event<core::LodestoneExtension *> extensionLoadedEvent;
 
-    protected:
-      core::Lodestone *m_core;
+      protected:
+        core::Lodestone *m_core;
     };
-}
+} // namespace lodestone::core::loader
 
 #endif // LODESTONE_LIBRARYLOADER_H

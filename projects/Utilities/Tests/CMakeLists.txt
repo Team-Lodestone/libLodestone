@@ -1,35 +1,46 @@
 cmake_minimum_required(VERSION VERSION 3.30)
 project(Lodestone.Tests)
 
+include(${CMAKE_CURRENT_SOURCE_DIR}/../../../scripts/cmake/tests.cmake)
+
 set(CMAKE_CXX_STANDARD 23)
 
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
+set(NBT_BUILD_SHARED ${BUILD_SHARED_LIBS} CACHE BOOL "" FORCE)
+
+
 set(FILES
         src/LodestoneTests.cpp
-        include/Lodestone.Tests/util.h
+        include/Lodestone.Tests/util/util.h
         include/Lodestone.Tests/LodestoneTests.h
-        include/Lodestone.Tests/test/Test.h
-        include/Lodestone.Tests/tests/AlphaTests.h
-        src/tests/AlphaTests.cpp
-        src/tests/ReleaseTests.cpp
-        src/tests/InfdevTests.cpp
-        src/tests/Infdev624Tests.cpp
-        src/tests/IndevTests.cpp
-        src/tests/ClassicTests.cpp
-        src/tests/PreclassicTests.cpp
-        src/tests/BetaTests.cpp
-        include/Lodestone.Tests/tests/BetaTests.h
-        include/Lodestone.Tests/tests/ClassicTests.h
-        include/Lodestone.Tests/tests/PreclassicTests.h
-        include/Lodestone.Tests/tests/ReleaseTests.h
-        include/Lodestone.Tests/tests/Infdev624Tests.h
-        include/Lodestone.Tests/tests/InfdevTests.h
-        include/Lodestone.Tests/tests/IndevTests.h
-        include/Lodestone.Tests/tests/InternalTests.h
-        src/tests/InternalTests.cpp
+        include/Lodestone.Tests/suites/conversion/AlphaTests.h
+        src/suites/conversion/AlphaTests.cpp
+        src/suites/conversion/ReleaseTests.cpp
+        src/suites/conversion/InfdevTests.cpp
+        src/suites/conversion/Infdev624Tests.cpp
+        src/suites/conversion/IndevTests.cpp
+        src/suites/conversion/ClassicTests.cpp
+        src/suites/conversion/PreClassicTests.cpp
+        src/suites/conversion/BetaTests.cpp
+        include/Lodestone.Tests/suites/conversion/BetaTests.h
+        include/Lodestone.Tests/suites/conversion/ClassicTests.h
+        include/Lodestone.Tests/suites/conversion/PreClassicTests.h
+        include/Lodestone.Tests/suites/conversion/ReleaseTests.h
+        include/Lodestone.Tests/suites/conversion/Infdev624Tests.h
+        include/Lodestone.Tests/suites/conversion/InfdevTests.h
+        include/Lodestone.Tests/suites/conversion/IndevTests.h
+        include/Lodestone.Tests/suites/InternalTests.h
+        src/suites/InternalTests.cpp
         include/Lodestone.Tests/util/ZipUtils.h
         src/util/ZipUtils.cpp
+        src/suites/conversion/ConversionTests.cpp
+        include/Lodestone.Tests/suites/conversion/ConversionTests.h
+        src/suites/ParserTests.cpp
+        include/Lodestone.Tests/suites/ParserTests.h
+        src/util/util.cpp
+        src/suites/BlockInstanceTests.cpp
+        include/Lodestone.Tests/suites/BlockInstanceTests.h
 )
 
 # NBT
@@ -49,7 +60,7 @@ if (NOT TARGET tfw)
     FetchContent_Declare(
             tfw
             GIT_REPOSITORY https://codeberg.org/Dexrn/tfw.git
-            GIT_TAG 1.2.3
+            GIT_TAG 1.3.0
             GIT_SHALLOW TRUE
     )
     FetchContent_MakeAvailable(tfw)
@@ -109,8 +120,8 @@ target_include_directories(Lodestone.Tests
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 )
 
-target_link_libraries(Lodestone.Tests PRIVATE Lodestone.Level nbt++ bio-cpp20 tfw)
-target_link_libraries(Lodestone.Tests PRIVATE Lodestone.Minecraft.Java Lodestone.Conversion Lodestone.Viewer)
+target_link_libraries(Lodestone.Tests PRIVATE Lodestone.Level nbt++ bio-cpp20 tfw tfw::ui::headless tfw::ui::tui)
+target_link_libraries(Lodestone.Tests PRIVATE Lodestone.Minecraft.Java Lodestone.Conversion Lodestone.Visualizer)
 
 get_filename_component(INPUT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/TestResources/input" ABSOLUTE)
 get_filename_component(OUTPUT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/TestResources/output" ABSOLUTE)
@@ -124,44 +135,53 @@ target_compile_definitions(Lodestone.Tests PRIVATE
 target_compile_definitions(Lodestone.Tests PRIVATE
         ALLOW_THROW=true)
 
-# ENABLE TEST GROUPS HERE
-target_compile_definitions(Lodestone.Tests PRIVATE
-        RUN_PRECLASSIC_TESTS=true
-        RUN_CLASSIC_TESTS=true
-        RUN_INDEV_TESTS=true
-        RUN_INFDEV_TESTS=true
-        RUN_INFDEV624_TESTS=true
-        RUN_ALPHA_TESTS=true
-        RUN_BETA_TESTS=true
-        RUN_RELEASE_TESTS=true
+#TEST DEFINITIONS HERE
+addTestSuite(Lodestone.Tests RUN_PRECLASSIC_TESTS
+        READ_PRECLASSIC_WORLD_ZERO=true
 )
 
-# ENABLE INDIVIDUAL TESTS HERE
-target_compile_definitions(Lodestone.Tests PRIVATE
-        # Preclassic tests
-        READ_PRECLASSIC_WORLD_ZERO=false
+addTestSuite(Lodestone.Tests RUN_CLASSIC_TESTS
+        READ_CLASSIC_WORLD_ZERO=true
+        READ_CLASSIC_WORLD_MCA=true
+)
 
-        # Classic tests
-        READ_CLASSIC_WORLD_ZERO=false
+addTestSuite(Lodestone.Tests RUN_INDEV_TESTS
+        READ_INDEV_HUGE_FLOATING=true
+        WRITE_CLASSIC_WORLD_ZERO=true
+)
 
-        # Indev tests
-        READ_INDEV_HUGE_FLOATING=false
-        WRITE_CLASSIC_WORLD_ZERO=false
+addTestSuite(Lodestone.Tests RUN_INFDEV624_TESTS
+        READ_INFDEV_624_WORLD4=true
+        WRITE_INFDEV_624_SUPERFLAT_WORLD_ZERO=true
+)
 
-        # Infdev 624 tests
-        READ_INFDEV_624_WORLD4=false
-        WRITE_INFDEV_624_SUPERFLAT_WORLD_ZERO=false
-
-        # Infdev/Alpha tests
+addTestSuite(Lodestone.Tests RUN_INFDEV_TESTS
         READ_SNOW_WORLD_ZERO=true
-        READ_NETHER_WORLD_ZERO=false
+        READ_NETHER_WORLD_ZERO=true
+)
 
-        # Beta tests
-        READ_BETA_SERVER_WORLD=false
-        WRITE_BETA_SUPERFLAT_WORLD=false
+addTestSuite(Lodestone.Tests RUN_ALPHA_TESTS
+        READ_SNOW_WORLD_ZERO=true
+        READ_NETHER_WORLD_ZERO=true
+)
 
-        # Release tests
-        READ_SNOW_RELEASE_WORLD_ZERO=false
+addTestSuite(Lodestone.Tests RUN_BETA_TESTS
+        READ_BETA_SERVER_WORLD=true
+        WRITE_BETA_SUPERFLAT_WORLD=true
+)
+
+addTestSuite(Lodestone.Tests RUN_RELEASE_TESTS
+        READ_SNOW_RELEASE_WORLD_ZERO=true
+        READ_LOG_BLOCKSTATE_WORLD=true
+)
+
+addTestSuite(Lodestone.Tests PARSER_TEST_SUITE
+        FLATTENED_BLOCKSTATE_TESTS=true
+)
+
+addTestSuite(Lodestone.Tests BLOCK_INSTANCE_TEST_SUITE
+        CREATE_WITH_PROPERTIES=true
+        CREATE_WITH_PROPERTIES_MUTATE=true
 )
 
 setupLinter(Lodestone.Tests)

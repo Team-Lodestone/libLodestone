@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION VERSION 3.30)
 project(Lodestone.Minecraft.Common)
 
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 23)
 
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
@@ -32,13 +32,15 @@ set(FILES
         include/Lodestone.Minecraft.Common/conversion/io/interfaces/IRegionIo.h
         include/Lodestone.Minecraft.Common/material/Materials.h
         include/Lodestone.Minecraft.Common/item/Items.h
+        include/Lodestone.Minecraft.Common/pipeline/BlockPipelineRuleFactory.h
+        include/Lodestone.Minecraft.Common/registrar/BlockRuleRegistrar.h
 )
 
 if (BUILD_SHARED_LIBS)
     add_library(Lodestone.Minecraft.Common SHARED ${FILES})
-else()
+else ()
     add_library(Lodestone.Minecraft.Common STATIC ${FILES})
-endif()
+endif ()
 target_include_directories(Lodestone.Minecraft.Common
         PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 )

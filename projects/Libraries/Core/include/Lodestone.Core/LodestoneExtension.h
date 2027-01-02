@@ -3,9 +3,9 @@
 //
 #ifndef LODESTONE_LODESTONEEXTENSION_H
 #define LODESTONE_LODESTONEEXTENSION_H
-#include <Lodestone.Common/util/Semver.h>
 
 #include <Lodestone.Common/registry/Identifier.h>
+#include <semver.hpp>
 
 namespace lodestone::core {
     class LodestoneExtension {
@@ -14,7 +14,9 @@ namespace lodestone::core {
 
         // CHANGING VTABLE ORDER MAY BREAK OLDER LIBRARY BUILDS.
         virtual constexpr common::registry::Identifier getIdentifier() const = 0;
-        virtual constexpr common::util::Semver getVersion() const = 0;
+        virtual constexpr semver::version<> getVersion() const = 0;
+
+        virtual void initialize() = 0;
     };
 } // namespace lodestone::core
 

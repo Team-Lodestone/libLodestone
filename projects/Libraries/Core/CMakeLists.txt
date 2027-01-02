@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.30)
 project(Lodestone.Core)
 
-set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD 23)
 
 set(FILES
         include/Lodestone.Core/Lodestone.h
@@ -28,9 +28,9 @@ set(FILES
 
 if (BUILD_SHARED_LIBS)
     add_library(Lodestone.Core SHARED ${FILES})
-else()
+else ()
     add_library(Lodestone.Core STATIC ${FILES})
-endif()
+endif ()
 target_include_directories(Lodestone.Core PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 )

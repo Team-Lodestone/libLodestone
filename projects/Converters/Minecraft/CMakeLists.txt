@@ -9,7 +9,7 @@ if (NOT TARGET nbt++)
             GIT_TAG master
     )
     FetchContent_MakeAvailable(nbt++)
-endif()
+endif ()
 
 # PROJECTS
 add_subdirectory(Common)

@@ -1,6 +1,10 @@
 cmake_minimum_required(VERSION 3.30)
 project(Lodestone)
 
+include(${CMAKE_CURRENT_SOURCE_DIR}/scripts/cmake/git.cmake)
+
+getGitHash(LODESTONE_GIT_HASH)
+
 option(LODESTONE_DOCS_TARGET "Create documentation target" ON)
 if (LODESTONE_DOCS_TARGET STREQUAL "ON")
     set(LODESTONE_ROOT_SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR})
@@ -37,6 +41,9 @@ if (NOT TARGET bio)
 
     FetchContent_MakeAvailable(bio)
 endif()
+
+include(${CMAKE_CURRENT_SOURCE_DIR}/scripts/cmake/versioning.cmake)
+
 
 # PROJECTS
 add_subdirectory(projects/Libraries)

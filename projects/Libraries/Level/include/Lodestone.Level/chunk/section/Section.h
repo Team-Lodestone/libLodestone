@@ -6,8 +6,8 @@
 #include <Lodestone.Common/Constants.h>
 #include <Lodestone.Common/util/IHasDerivedTypes.h>
 
-#include <Lodestone.Common/storage/palette/PalletizedStorage.h>
 #include <Lodestone.Common/storage/bits/BitStorage.h>
+#include <Lodestone.Common/storage/palette/PalletizedStorage.h>
 
 namespace lodestone::level::block {
     namespace instance {
@@ -33,11 +33,9 @@ namespace lodestone::level::chunk::section {
 
         virtual void setSkyLight(int localX, int localY, int localZ, uint8_t lightLevel) = 0;
 
-        virtual const block::instance::BlockInstance &
-        getBlock(const int localX, const int localY, const int localZ) const = 0;
+        virtual const block::instance::BlockInstance &getBlock(const int localX, const int localY, const int localZ) const = 0;
 
-        virtual void setBlock(block::instance::BlockInstance &&block, int localX,
-                              int localY, int localZ) = 0;
+        virtual void setBlock(block::instance::BlockInstance &&block, int localX, int localY, int localZ) = 0;
 
         // todo make section have reference to chunk
 

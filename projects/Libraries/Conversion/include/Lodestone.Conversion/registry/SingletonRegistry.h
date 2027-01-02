@@ -3,24 +3,24 @@
 //
 #ifndef LODESTONE_SINGLETONREGISTRY_H
 #define LODESTONE_SINGLETONREGISTRY_H
-#include <Lodestone.Common/registry/Identifier.h>
 #include "Lodestone.Conversion/registry/SimpleRegistry.h"
+#include <Lodestone.Common/registry/Identifier.h>
 
 namespace lodestone::conversion::registry {
     template <const common::registry::Identifier *Identifier, typename Type, typename Stored = std::unique_ptr<const Type>>
     class LODESTONE_API SingletonRegistry : public SimpleRegistry<Identifier, Type, Stored> {
-    public:
+      public:
         static LODESTONE_API SingletonRegistry &getInstance();
 
-        SingletonRegistry(const SingletonRegistry&) = delete;
-        SingletonRegistry& operator=(const SingletonRegistry&) = delete;
-        SingletonRegistry(SingletonRegistry&&) = delete;
-        SingletonRegistry& operator=(SingletonRegistry&&) = delete;
+        SingletonRegistry(const SingletonRegistry &) = delete;
+        SingletonRegistry &operator=(const SingletonRegistry &) = delete;
+        SingletonRegistry(SingletonRegistry &&) = delete;
+        SingletonRegistry &operator=(SingletonRegistry &&) = delete;
 
-    protected:
+      protected:
         SingletonRegistry() = default;
         ~SingletonRegistry() = default;
     };
-}
+} // namespace lodestone::conversion::registry
 
 #endif // LODESTONE_SINGLETONREGISTRY_H

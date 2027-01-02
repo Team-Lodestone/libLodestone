@@ -9,51 +9,37 @@
 #include <Lodestone.Common/registry/Identifier.h>
 #include <Lodestone.Common/string/StringSerializable.h>
 
-#include "Lodestone.Level/properties/definition/ObjectDefinition.h"
 #include "Lodestone.Level/item/block/BlockItem.h"
+#include "Lodestone.Level/properties/definition/ObjectDefinition.h"
 
 namespace lodestone::level::block {
-    class BlockState;
-
     class Block : public common::string::StringSerializable {
       public:
-        constexpr Block(const common::registry::Identifier *id,
-                        const material::Material &material, const properties::definition::ObjectDefinition *definition)
+        constexpr Block(const common::registry::Identifier *id, const material::Material &material, const properties::definition::ObjectDefinition *definition)
             : m_id(id), m_material(material), definition(definition) {
             this->m_item = new item::block::BlockItem(id, this);
         };
 
         constexpr ~Block() override = default;
 
-        constexpr const common::registry::Identifier *getID() const {
-            return m_id;
-        };
+        constexpr const common::registry::Identifier *getID() const { return m_id; };
 
         constexpr std::string getIDString() const { return m_id->getString(); };
 
         constexpr material::Material getMaterial() const { return m_material; }
 
-        std::string toString() const override {
-            return std::format("Block[id={}, material={}]", *m_id, m_material.toString());
-        };
+        std::string toString() const override { return std::format("Block[id={}, material={}]", *m_id, m_material.toString()); };
 
-        constexpr const item::block::BlockItem *getItem() const {
-            return m_item;
-        }
+        constexpr const item::block::BlockItem *getItem() const { return m_item; }
 
-        constexpr virtual bool isTransparent() const {
-            return false;
-        }
+        constexpr virtual bool isTransparent() const { return false; }
 
-        constexpr virtual bool heightmapShouldIgnore() const {
-            return false;
-        }
+        constexpr virtual bool heightmapShouldIgnore() const { return false; }
 
-        constexpr virtual bool hasCollision() const {
-            return true;
-        }
+        constexpr virtual bool hasCollision() const { return true; }
 
         const properties::definition::ObjectDefinition *definition;
+
       private:
         const lodestone::common::registry::Identifier *m_id;
         const item::block::BlockItem *m_item;

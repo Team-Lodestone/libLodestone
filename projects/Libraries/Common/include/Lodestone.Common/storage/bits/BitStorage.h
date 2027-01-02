@@ -32,6 +32,6 @@ namespace lodestone::common::storage::bits {
         bool m_owned;
     };
 
-} // namespace lodestone::level::types
+} // namespace lodestone::common::storage::bits
 
 #endif // LODESTONE_BITSTORAGE_H
